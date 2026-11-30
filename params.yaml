@@ -1,0 +1,106 @@
+# Parâmetros do pipeline — FONTE ÚNICA DA VERDADE.
+# Cada estágio em dvc.yaml declara as chaves de que depende; mudar uma chave invalida apenas os
+# estágios afetados. Toda mudança metodológica relevante deve ser registrada em projeto/decisoes/.
+
+seed: 20261130  # semente-mestra; sementes derivadas por nome (provbias.utils.seeds.derive_seed)
+
+build:
+  # Versão do texto do Fake.br usada como `text` principal. A outra fica em `text_alt`.
+  # size_normalized = versão truncada por par publicada pelos autores (e usada pelo FakenewsBR).
+  fakebr_text_version: size_normalized   # size_normalized | full
+  # Campo do LLM4BR-300 usado como `text`. `Texto_Original` = conteúdo checado (usado pelos autores
+  # do dataset); `text` = artigo de checagem para as falsas (contém o veredito) -> fica em `text_alt`.
+  llm4br_text_field: Texto_Original
+  # Verificadores cujas alegações estão em português europeu (variedade inferida pelo verificador).
+  pt_pt_publishers: [poligrafo.sapo.pt, observador.pt]
+
+audit:
+  min_tokens: 5          # mesmo limiar do FakenewsBR (min_tokens=5)
+  prefix_tokens: 20      # chave de prefixo para detectar versões truncadas do mesmo texto
+  near_dup:
+    char_ngram: 5        # mesmos shingles do FakenewsBR (5-gramas de caracteres)
+    num_perm: 128
+    seed: 3
+    lsh_threshold: 0.5   # geração de candidatos (frouxa); pares são verificados com Jaccard exato
+    report_thresholds: [0.5, 0.6, 0.7, 0.8, 0.9]
+    cluster_threshold: 0.7  # pares com Jaccard >= 0.7 entram no mesmo cluster (agrupamento dos splits)
+  policies:
+    drop_too_short: true
+    drop_exact_dup_within_source: true    # mantém a primeira ocorrência (ordem de rid)
+    drop_exact_label_conflicts: true      # textos idênticos com rótulos opostos são inavaliáveis
+  # Contagens publicadas no artigo do FakenewsBR (DSW 2026, Tabela 4).
+  fakenewsbr_reported:
+    selau_pfn: {"fake": 20364, "true": 2717}
+    fakebr: {"fake": 7180, "true": 7179}
+    fakewhatsapp_br: {"fake": 3055, "true": 3328}
+    covid19br: {"fake": 1723, "true": 2554}
+    mumin_pt: {"fake": 2680, "true": 126}
+    llm4br300: {"fake": 148, "true": 151}
+  # Contagens dos artigos originais de cada corpus (quando reportadas).
+  original_reported:
+    fakebr: {"fake": 3600, "true": 3600, ref: "Monteiro et al. 2018"}
+    covid19br: {"fake": 865, "true": 1178, ref: "Martins et al. 2021"}
+    fakewhatsapp_br: {"fake": 2193, "true": 3091, ref: "Cabral et al. 2021"}
+    llm4br300: {"fake": 148, "true": 152, ref: "Gôlo et al. 2024"}
+
+splits:
+  n_folds: 5
+  val_fraction: 0.1
+  min_per_class_intrasource: 30   # fonte precisa de >= N itens por classe para ter splits intrafonte (IF)
+  # Grupos para leave-one-platform-out (LOPO). Definidos pelo GÊNERO TEXTUAL observado na auditoria
+  # (não pelo rótulo de plataforma do FakenewsBR). Candidato a congelamento no pré-registro.
+  platform_groups:
+    news_article: [fakebr]
+    whatsapp_message: [covid19br, fakewhatsapp_br]
+    factcheck_claim: [mumin_pt, selau_pfn]
+  lopo_always_train: [llm4br300]  # fonte de gênero misto (verdadeiras = notícias; falsas = posts)
+  within_platform_pairs:          # treino -> teste, mesmo gênero, pipelines de coleta distintos
+    - [covid19br, fakewhatsapp_br]
+    - [fakewhatsapp_br, covid19br]
+    - [mumin_pt, selau_pfn]
+    - [selau_pfn, mumin_pt]
+  temporal:
+    sources: [selau_pfn, fakebr, fakewhatsapp_br]
+    test_quantile: 0.7            # itens com data >= quantil 0,7 da fonte vão para teste
+    min_date_coverage: 0.8        # fonte só entra se >= 80% dos itens tiverem data
+
+# ------------------------------------------------------------------------------------------------
+# E1/E2 e critérios de decisão: CONGELADOS junto com projeto/preregistro.yaml. Mudanças depois do
+# congelamento são DESVIOS (registrar em projeto/preregistro.md §7).
+# ------------------------------------------------------------------------------------------------
+e1:
+  protocol: RG
+  features: word12+char25         # TF-IDF palavras 1–2 + caracteres 2–5
+  estimator: svm                  # LinearSVC (class_weight=balanced); C escolhido por macro-F1 na validação
+  c_grid: [0.1, 0.3, 1.0]           # C=10 descartado: custo (~2 min/ajuste) e raramente ótimo em TF-IDF sublinear
+  window_tokens: 12               # L5/L6
+  class_map: {mumin_pt: claims, selau_pfn: claims}   # tarefa principal prov5 (E0-F5)
+  tasks:
+    - {task: prov5, variant: all, levels: [L0, L1, L2, L3, L4, L5, L6]}
+    - {task: prov5, variant: fake_only, levels: [L0, L4]}
+    - {task: prov5, variant: true_only, levels: [L0, L4]}
+    - {task: src6, variant: all, levels: [L0, L4]}
+    - {task: "pair:covid19br|fakewhatsapp_br", variant: all, levels: [L0, L4, L5]}
+    - {task: "pair:mumin_pt|selau_pfn", variant: all, levels: [L0, L4]}
+
+e2:
+  protocols: [R, RG, LODO, LOPO, WP, IF, T]
+  models: [B0, B1, B2, B3, B4, F1]
+  features: word12                # detector F1 e motores de B2/B4
+  c_grid: [0.25, 1.0, 4.0]        # regressão logística (class_weight=balanced); limiar 0,5
+  n_boot: 1000
+  provenance_baselines: [B1, B2, B4]
+  sensitivity:                    # S1–S5 (pré-registro §5)
+    protocols: [RG, LODO]
+    models: [B0, B1, B4, F1]
+
+hypotheses:
+  n_boot: 1000
+  h1a: {task: prov5, variant: all, level: L4, support: 0.80, refute: 0.50}
+  h1b: {task: prov5, variants: [fake_only, true_only], level: L4, support: 0.80, refute: 0.50}
+  h1c: {task: "pair:covid19br|fakewhatsapp_br", variant: all, level: L4, support: 0.75, refute: 0.60}
+  h1d: {task: "pair:mumin_pt|selau_pfn", variant: all, level: L4}
+  h1e: {task: prov5, variant: all, level: L5, support: 0.60, refute: 0.40}
+  h2: {b_prov: B4, metric: auroc, support: 0.50, support_ci_low: 0.35, refute: 0.20}
+  h3a: {metric: macro_f1, support: 0.15, refute: 0.05, min_per_class: 50}
+  h3b: {alpha: 0.05, min_per_class: 50}

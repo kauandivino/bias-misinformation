@@ -1,0 +1,32 @@
+{
+  "clusters": {
+    "clusters_mixed_label": 103,
+    "clusters_multi_source": 1197,
+    "max_cluster_size": 83,
+    "n_clusters": 36636,
+    "n_singletons": 33763,
+    "rows_in_mixed_label_clusters": 420,
+    "size_quantiles": {
+      "0.5": 1.0,
+      "0.9": 1.0,
+      "0.99": 4.0,
+      "0.999": 13.0
+    }
+  },
+  "drop_reasons": {
+    "dup_within_source": 1158,
+    "label_conflict_exact": 70,
+    "too_short": 771
+  },
+  "label_prior_kept": {
+    "covid19br": 0.3841986455981941,
+    "fakebr": 0.5000694540908459,
+    "fakewhatsapp_br": 0.47716819973718794,
+    "llm4br300": 0.48639455782312924,
+    "mumin_pt": 0.9641288433382138,
+    "selau_pfn": 0.8813529540962003
+  },
+  "n_rows_kept": 39927,
+  "n_rows_raw": 41926,
+  "near_dup_pairs_at_cluster_threshold": 7935
+}

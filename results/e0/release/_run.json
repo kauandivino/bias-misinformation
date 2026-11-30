@@ -1,0 +1,82 @@
+{
+  "duration_s": 23.0,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-11-30T05:16:22+00:00",
+  "git": {
+    "branch": "main",
+    "commit": "1b3697a19bee7d389a617886dfccc4010dc0a1b4",
+    "dirty": true
+  },
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/raw/fakenewsbr_release/FakenewsBR_factchecked.csv": "6c7f7e69b8e1fcfe6ae9e4449131a5e4bda29ba1a039939c4d111fb662133e36"
+  },
+  "notes": {
+    "columns": [
+      "rid",
+      "dataset_name",
+      "source_type",
+      "source_description",
+      "label",
+      "date_iso",
+      "url_review",
+      "text",
+      "text_clean",
+      "text_no_url",
+      "extracted_urls",
+      "is_duplicated",
+      "is_null",
+      "too_short",
+      "factcheck_rating",
+      "factcheck_claimant",
+      "factcheck_url"
+    ],
+    "duplicates": {
+      "redundant_rows_exact": 12178,
+      "rows": 51205,
+      "rows_in_label_conflict_groups": 120,
+      "share_redundant_rows": 0.23782833707645737
+    },
+    "naive_split_leakage_mean": 0.37142857142857144,
+    "rows": 51205
+  },
+  "outputs": {
+    "results/e0/release/release_composition.csv": "a7a303baff21aa36fb26accd3f79cb1c0e939a386c124e2bbb1ac302dc85a800",
+    "results/e0/release/release_composition.md": "120b0dc64747cec67944ba8ff8b73415e76a901dee7019a756a05f899175f58b",
+    "results/e0/release/release_coverage_by_audited_corpus.csv": "f0c6ad6c91fb7b2871cad8a208d5e4648114a425a663247cf0b7bb33d90011e5",
+    "results/e0/release/release_coverage_by_audited_corpus.md": "9a3f692b45efc2591bb2049c98c75d4e9f44245916d4306c3f6a142098a31d6f",
+    "results/e0/release/release_duplicates_by_dataset_name.csv": "8d03d7e5a4c756d5a63aa48d7f2d2704d99769c9018c2557f87467dd18e3c0d2",
+    "results/e0/release/release_duplicates_by_dataset_name.md": "bbc0099c0684b47a7b4f89c7ea93d6cf9cef7ad1443deff48c844a97e9b01d9e",
+    "results/e0/release/release_duplicates_shared_pairs.csv": "971729d52ede7930e13ae6a4ae3ebe9cc68c60f74e0f3eb3d0c6ce7b460e98f7",
+    "results/e0/release/release_duplicates_shared_pairs.md": "b6a351a0645f78b4454bf9ac31cd230ea207130d0b3138b05777a7174b8cd1f7",
+    "results/e0/release/release_llm4br_metatext.csv": "41176c28cebc2713046e3993cf705c6f2b2201ef89ac90ab88ecfdb78c6edf45",
+    "results/e0/release/release_llm4br_metatext.md": "98c8f4d0d6af1ebe7f15e745c4be8dad59b7b1d5fcd04f5c7c01de807643dafb",
+    "results/e0/release/release_metadata_leakage.csv": "7fc9abf85dff32553005efefc5f26f1e324dab7540257d0cc18e2c0f3f0a16b2",
+    "results/e0/release/release_metadata_leakage.md": "55937d37d86f3144a0646118bc004dd03d8d5df58f5b652ea1063e9cd35e1b75",
+    "results/e0/release/release_metadata_values.csv": "9803925bef5c7bc6ffce2edc6d81e7591cce6a5595737d870df3d6cfb56a2df7",
+    "results/e0/release/release_metadata_values.md": "8a43acbdbe69d28a6addcdb49be98d45d6711fd50715099492109a50b58e663d",
+    "results/e0/release/release_naive_split_leakage.csv": "836a0a52f4a74fe8a5e3d15fec5ac474e039322834c24ffcbc81226d5873a8b2",
+    "results/e0/release/release_naive_split_leakage.md": "e4ab78c7d1df18323283fa602b2fc43338ceb964659880ce74ca223f65e24af7",
+    "results/e0/release/release_summary.json": "9a8ff2a10610373a131aa92f526b475096823cb4c88dee0f1218e634095b0b28"
+  },
+  "params": {
+    "seed": 20261130
+  },
+  "stage": "reconcile",
+  "started_utc": "2026-11-30T05:15:59+00:00",
+  "status": "ok"
+}

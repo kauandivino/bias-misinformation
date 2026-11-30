@@ -1,0 +1,9 @@
+# Finais de linha LF em TODOS os sistemas. O DVC calcula hashes sobre os bytes dos arquivos (código,
+# params.yaml, resultados); a conversão para CRLF no Windows mudaria esses hashes e faria o dvc.lock
+# acusar mudanças inexistentes após um clone.
+* text=auto eol=lf
+
+*.png binary
+*.parquet binary
+*.zip binary
+*.pdf binary

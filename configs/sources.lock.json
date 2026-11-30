@@ -1,0 +1,81 @@
+{
+  "fakebr/corpus_archive": {
+    "hash_scope": "content of extracted members",
+    "kind": "zip",
+    "locked_utc": "2026-11-30T03:31:19+00:00",
+    "n_members": 21602,
+    "sha256": "abde406487c641203253ab1650a3860480a39a77adfe82068a87581db8a4d410",
+    "url": "https://github.com/roneysco/Fake.br-Corpus/archive/780f5516c4ae070761632d98ac3368f3ded09d35.zip"
+  },
+  "fakenewsbr_release/factchecked_csv": {
+    "bytes": 95643029,
+    "kind": "file",
+    "locked_utc": "2026-11-30T05:04:50+00:00",
+    "sha256": "6c7f7e69b8e1fcfe6ae9e4449131a5e4bda29ba1a039939c4d111fb662133e36",
+    "url": "https://huggingface.co/datasets/kauandivino/FakenewsBR/resolve/e30191221ccc7c8c60cd6d4ab7d6f8f7617cd055/FakenewsBR_factchecked.csv"
+  },
+  "fakewhatsapp_br/messages_2018": {
+    "bytes": 60570352,
+    "kind": "file",
+    "locked_utc": "2026-11-30T03:31:32+00:00",
+    "sha256": "e8127d0e0d69792e672085ff81728489d15ad40c0a80e22b036b2ffd75f60716",
+    "url": "https://raw.githubusercontent.com/cabrau/FakeWhatsApp.Br/9c6bf19b2a8a24c9ed6db4afdb3fbd9f2f971b94/data/2018/fakeWhatsApp.BR_2018.csv"
+  },
+  "hf_pfc/covid19br_processed": {
+    "bytes": 3321428,
+    "kind": "file",
+    "locked_utc": "2026-11-30T03:31:23+00:00",
+    "sha256": "0ab33d74e5718c0461fe5e2e32674751dac086e7b680d46d3b0a60f82f794769",
+    "url": "https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/COVID19.BR.parquet"
+  },
+  "hf_pfc/covid19br_raw": {
+    "bytes": 1285133,
+    "kind": "file",
+    "locked_utc": "2026-11-30T03:31:21+00:00",
+    "sha256": "09d82a98d1e0e76ca0c30185e311ae0b1f04274314ec7864f0f39f734a4e0f29",
+    "url": "https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/COVID19.BR_raw.parquet"
+  },
+  "hf_pfc/fakebr_processed": {
+    "bytes": 32475674,
+    "kind": "file",
+    "locked_utc": "2026-11-30T03:31:31+00:00",
+    "sha256": "f0eff3a6ee33c7285e7192267f76026ffade74615c197ceeeed6e5b1f3758698",
+    "url": "https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/Fake.br.parquet"
+  },
+  "hf_pfc/fakebr_raw": {
+    "bytes": 5120928,
+    "kind": "file",
+    "locked_utc": "2026-11-30T03:31:28+00:00",
+    "sha256": "2d717a94812e9ab228f1eee810146376fff9695aa57b08478115f40a719292e9",
+    "url": "https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/Fake.br_raw.parquet"
+  },
+  "hf_pfc/mumin_processed": {
+    "bytes": 1844806,
+    "kind": "file",
+    "locked_utc": "2026-11-30T03:31:26+00:00",
+    "sha256": "c6d6494992951a5ee8a1ed24e64799e4b878c7596ec2b7db3bc6f9f3041f6e99",
+    "url": "https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/MuMiN-PT.parquet"
+  },
+  "hf_pfc/mumin_raw": {
+    "bytes": 121922,
+    "kind": "file",
+    "locked_utc": "2026-11-30T03:31:24+00:00",
+    "sha256": "a806ef285acbe9d9d1eb54f9e586e4069d9bf71c1acd1696ceb28e575d3e8d08",
+    "url": "https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/MuMiN-PT_raw.parquet"
+  },
+  "llm4br300/news_300": {
+    "bytes": 1960728,
+    "kind": "file",
+    "locked_utc": "2026-11-30T03:31:32+00:00",
+    "sha256": "53c78bbf084ca3a70cb4710c8f6d9612e9f5506c348367d05230865baceb2998",
+    "url": "https://raw.githubusercontent.com/GoloMarcos/LLM4BrazilianFakeNews/b2e6acb0301b8472dee608f74c6c9c3ffef9ee2e/300-noticias-v2-filtradas.csv"
+  },
+  "selau_pfn/kaggle_bundle_v1": {
+    "hash_scope": "content of extracted members",
+    "kind": "zip",
+    "locked_utc": "2026-11-30T03:31:34+00:00",
+    "n_members": 2,
+    "sha256": "1ce561c4253e05c9b83aeac137684581db510ca678aae5a7fcd7e61693df817c",
+    "url": "https://www.kaggle.com/api/v1/datasets/download/fabioselau/fakes-news-portuguese?datasetVersionNumber=1"
+  }
+}

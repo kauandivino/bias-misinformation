@@ -1,1 +1,109 @@
-# bias-misinformation
+# bias-misinformation — viés de proveniência em detectores de fake news (PT-BR)
+
+Repositório da dissertação de mestrado (PPGCC/INF-UFG · AKCIT) que investiga se detectores de fake
+news aprendem **veracidade** ou apenas a **proveniência** dos dados (fonte, plataforma, pipeline de
+coleta). O repositório é um **pipeline de pesquisa reprodutível**: cada número de um resultado pode
+ser rastreado até o commit do código, os parâmetros e os hashes das fontes que o produziram.
+
+| Documento | Para quê |
+|---|---|
+| [projeto/pre-projeto.md](projeto/pre-projeto.md) | Pergunta de pesquisa, lacunas, hipóteses, metodologia (o "porquê") |
+| [projeto/preregistro.md](projeto/preregistro.md) | Hipóteses, limiares e análises congeladas **antes** dos estudos confirmatórios |
+| [projeto/decisoes/](projeto/decisoes/) | Registro de decisões metodológicas (ADRs) |
+| [achados/](achados/) | Caderno de achados datado — base para a redação de artigos |
+| [reports/](reports/) · [research_notes/](research_notes/) | Revisão de literatura e notas de pesquisa |
+| [results/](results/) | Saídas versionadas (tabelas CSV/MD, figuras) com manifesto `_run.json` |
+
+## Estado atual (30/11/2026)
+
+- [x] Estrutura do pipeline (aquisição verificada por hash → build → auditoria → splits), DVC + manifestos
+- [x] **Estudo 0 (auditoria) executado** — ver [achados/2026-11-30_E0_auditoria.md](achados/2026-11-30_E0_auditoria.md)
+- [x] Protocolos de avaliação gerados e verificados (R, RG, LODO, LOPO, WP, IF, T)
+- [x] Biblioteca de avaliação (PSR, AUROC intrafonte, bootstrap estratificado, permutação intrafonte) validada em dados sintéticos com verdade conhecida
+- [ ] **Congelar o pré-registro** (`projeto/preregistro.yaml`) — bloqueia E1/E2 confirmatórios até lá
+- [ ] E1 (identificabilidade) e E2 (dependência) — código pronto, execução após o congelamento
+- [ ] E3–E6
+
+## Como reproduzir
+
+Requisitos: Python ≥ 3.11, git. Nenhuma credencial é necessária (todas as fontes são públicas).
+
+```bash
+python -m venv .venv
+# Windows: .venv\Scripts\activate   |   Linux/macOS: source .venv/bin/activate
+pip install -e ".[dev,pipeline]"
+
+dvc repro          # roda o pipeline inteiro (≈20 min em CPU; o estágio de splits é o mais lento)
+pytest             # testes (inclui validação da metodologia em dados sintéticos)
+```
+
+Sem DVC, os estágios podem ser rodados na ordem, um a um:
+
+```bash
+python -m provbias acquire   # baixa as fontes fixadas e verifica contra configs/sources.lock.json
+python -m provbias build     # integra no esquema canônico -> data/interim/corpus_raw.parquet
+python -m provbias audit     # Estudo 0 -> data/processed/corpus.parquet + results/e0/audit/
+python -m provbias splits    # protocolos -> data/processed/splits.parquet + results/e0/splits/
+python -m provbias e1        # exige pré-registro congelado (ou --exploratory)
+python -m provbias e2        # idem
+```
+
+```mermaid
+graph LR
+  S[configs/sources.yaml<br/>+ sources.lock.json] --> A[acquire]
+  A --> B[build]
+  B --> C[audit · E0]
+  C --> D[splits]
+  D --> G{pré-registro<br/>congelado?}
+  G -- sim --> E1[E1 identificabilidade]
+  G -- sim --> E2[E2 dependência]
+  P[params.yaml] -.-> B & C & D & E1 & E2
+```
+
+## Princípios de reprodutibilidade e rigor
+
+1. **Fontes fixadas e verificadas.** Toda fonte aponta para uma versão imutável (commit, revisão do
+   Hugging Face, versão do Kaggle). O primeiro download grava o SHA-256 em
+   `configs/sources.lock.json`; downloads posteriores que divergirem **falham**.
+2. **Parâmetros em um só lugar.** `params.yaml` é a fonte única; cada estágio do `dvc.yaml` declara
+   as chaves de que depende.
+3. **Manifesto de execução.** Cada estágio grava `results/<estudo>/<estágio>/_run.json` com commit
+   (e se a árvore estava suja), ambiente, parâmetros e hashes de entradas e saídas.
+4. **Sementes derivadas por nome** (`provbias.utils.seeds.derive_seed`): cada procedimento aleatório
+   é reprodutível isoladamente.
+5. **Políticas reversíveis.** A auditoria não apaga linhas: marca `keep`/`drop_reason`; o arquivo
+   guarda tudo, e qualquer política pode ser revista.
+6. **Splits com invariantes verificados** (sem vazamento por quase-duplicatas; checados a cada execução).
+7. **Pré-registro com portão.** E1+ não rodam em modo confirmatório sem `projeto/preregistro.yaml`
+   congelado e com os hashes de corpus/splits batendo.
+8. **Seleção de modelo só na validação ID.** Nunca no teste ou no OOD.
+
+## Estrutura
+
+```
+configs/            fontes (URLs fixadas) e lock de hashes
+params.yaml         parâmetros de todos os estágios
+dvc.yaml            DAG do pipeline
+src/provbias/
+  data/             aquisição verificada e carregadores por fonte -> esquema canônico
+  text/             normalizações, atributos superficiais, léxicos de marcadores
+  audit/            Estudo 0: duplicatas, reconciliação com o FakenewsBR, inventário de artefatos
+  splits/           protocolos de avaliação e seus invariantes
+  eval/             métricas (PSR, AUROC intrafonte, ECE), bootstrap, testes, permutação
+  models/           baselines de proveniência (B0–B4) e TF-IDF+LR
+  experiments/      E1, E2, escada de normalização, portão do pré-registro
+tests/              testes unitários + validação metodológica sintética
+results/            saídas pequenas, versionadas (CSV/MD/PNG + _run.json)
+data/               (fora do git) raw/ interim/ processed/ — reconstruível com `dvc repro`
+achados/            caderno de achados (datado)
+projeto/            pré-projeto, pré-registro, decisões
+notebooks/          exploração livre (nunca fonte de resultado)
+```
+
+## Dados e licenças
+
+Os textos **não são redistribuídos** aqui: as licenças das fontes são heterogêneas (Selau: "Unknown";
+Fake.br e LLM4BR-300: não declaradas; FakeWhatsApp.BR: GPL-3.0; HF Portuguese Fact-Checking: MIT).
+O pipeline baixa cada fonte do local original. Resultados publicados contêm apenas estatísticas
+agregadas e identificadores. Arquivos de revisão manual com textos ficam em `data/processed/review/`
+(fora do git).

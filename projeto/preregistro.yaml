@@ -1,0 +1,9 @@
+# Estado máquina-legível do pré-registro (lido por provbias.experiments.gate).
+# Para congelar: commit -> `python -m provbias prereg-hashes` -> copie os valores aqui ->
+# status: frozen -> commit novamente.
+status: draft            # draft | frozen
+frozen_utc: null
+frozen_commit: null
+studies: [e1, e2]
+corpus_sha256: null      # sha256 de data/processed/corpus.parquet no momento do congelamento
+splits_sha256: null      # sha256 de data/processed/splits.parquet no momento do congelamento

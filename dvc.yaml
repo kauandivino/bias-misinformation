@@ -1,0 +1,159 @@
+# Pipeline reprodutível (DAG). Reproduzir tudo:      dvc repro
+# Ver o grafo:                                         dvc dag
+# Ver o que está desatualizado:                        dvc status
+# Cada estágio é um subcomando de `python -m provbias` e pode ser rodado isoladamente.
+# Pré-requisito: ambiente virtual ativado com `pip install -e ".[dev,pipeline]"`.
+#
+# Convenções:
+#  - dados brutos (data/raw) não vão para o cache do DVC: são re-obtidos das fontes e verificados
+#    contra configs/sources.lock.json (versionado no git);
+#  - cada estágio depende APENAS dos subdiretórios de data/raw que lê;
+#  - artefatos intermediários/processados vão para o cache do DVC (restauráveis com `dvc checkout`);
+#  - resultados (results/**) são pequenos e versionados no GIT (cache: false), com manifesto _run.json;
+#  - e1/e2 só rodam com projeto/preregistro.yaml congelado (portão em provbias.experiments.gate).
+
+stages:
+  acquire:
+    cmd: python -m provbias acquire
+    deps:
+      - configs/sources.yaml
+      - src/provbias/data/acquire.py
+      - src/provbias/utils
+    outs:
+      - data/raw:
+          cache: false
+          persist: true
+      - configs/sources.lock.json:
+          cache: false
+          persist: true
+      - results/e0/acquire:
+          cache: false
+
+  build:
+    cmd: python -m provbias build
+    deps:
+      - data/raw/fakebr
+      - data/raw/hf_pfc
+      - data/raw/fakewhatsapp_br
+      - data/raw/llm4br300
+      - data/raw/selau_pfn
+      - src/provbias/data
+      - src/provbias/utils
+      - src/provbias/config.py
+      - src/provbias/paths.py
+    params:
+      - build
+    outs:
+      - data/interim/corpus_raw.parquet
+      - results/e0/build:
+          cache: false
+
+  audit:
+    cmd: python -m provbias audit
+    deps:
+      - data/interim/corpus_raw.parquet
+      - data/raw/hf_pfc
+      - data/raw/fakewhatsapp_br
+      - data/raw/llm4br300
+      - data/raw/selau_pfn
+      - src/provbias/audit/duplicates.py
+      - src/provbias/audit/figures.py
+      - src/provbias/audit/inventory.py
+      - src/provbias/audit/replication.py
+      - src/provbias/audit/run.py
+      - src/provbias/text
+      - src/provbias/utils
+    params:
+      - seed
+      - audit
+    outs:
+      - data/processed/corpus.parquet
+      - data/processed/review
+      - results/e0/audit:
+          cache: false
+
+  reconcile:
+    cmd: python -m provbias reconcile
+    deps:
+      - data/raw/fakenewsbr_release
+      - data/processed/corpus.parquet
+      - src/provbias/audit/release.py
+      - src/provbias/text
+    params:
+      - seed
+    outs:
+      - results/e0/release:
+          cache: false
+
+  splits:
+    cmd: python -m provbias splits
+    deps:
+      - data/processed/corpus.parquet
+      - src/provbias/splits
+      - src/provbias/utils
+    params:
+      - seed
+      - splits
+    outs:
+      - data/processed/splits.parquet
+      - results/e0/splits:
+          cache: false
+
+  # ---- estudos confirmatórios: exigem projeto/preregistro.yaml congelado (o portão recusa se não estiver)
+  e1:
+    cmd: python -m provbias e1
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - projeto/preregistro.yaml
+      - src/provbias/experiments
+      - src/provbias/models
+      - src/provbias/eval
+      - src/provbias/text
+    params:
+      - seed
+      - e1
+      - hypotheses
+    outs:
+      - results/e1:
+          cache: false
+
+  e2:
+    cmd: python -m provbias e2
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - projeto/preregistro.yaml
+      - src/provbias/experiments
+      - src/provbias/models
+      - src/provbias/eval
+      - src/provbias/text
+    params:
+      - seed
+      - e2
+      - hypotheses
+    outs:
+      - data/processed/predictions/e2.parquet
+      - results/e2/main:
+          cache: false
+
+  e2_sensitivity:
+    foreach: [S1, S2, S3, S4, S5]
+    do:
+      cmd: python -m provbias e2 --scenario ${item}
+      deps:
+        - data/processed/corpus.parquet
+        - data/processed/splits.parquet
+        - projeto/preregistro.yaml
+        - src/provbias/experiments
+        - src/provbias/models
+        - src/provbias/eval
+        - src/provbias/text
+      params:
+        - seed
+        - e2
+        - hypotheses
+      outs:
+        - data/processed/predictions/e2_${item}.parquet
+        - results/e2/sensitivity/${item}:
+            cache: false

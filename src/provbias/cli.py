@@ -1,0 +1,178 @@
+"""Interface de linha de comando: um subcomando por estágio do pipeline.
+
+    python -m provbias acquire            # baixa e verifica as fontes (lock de hashes)
+    python -m provbias build              # integra no esquema canônico
+    python -m provbias audit              # Estudo 0: auditoria + corpus auditado
+    python -m provbias splits             # protocolos de avaliação
+    python -m provbias e1 | e2            # estudos confirmatórios (exigem pré-registro congelado)
+
+Cada estágio grava um manifesto ``results/<estudo>/_run_<estágio>.json``.
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+
+from provbias.config import load_params, load_sources, subset
+from provbias.paths import Paths
+from provbias.utils.logging import get_logger, setup_logging
+from provbias.utils.manifest import RunManifest
+
+log = get_logger("provbias")
+
+
+def _cmd_acquire(args, paths: Paths) -> None:
+    from provbias.data.acquire import acquire
+
+    sources = load_sources(paths)
+    manifest = paths.results_for("e0", "acquire") / "_run.json"
+    with RunManifest(paths.root, "acquire", manifest, params={"sources": sorted(sources)}) as run:
+        report = acquire(paths, sources, only=args.only, refresh_lock=args.refresh_lock)
+        run.add_outputs([paths.sources_lock])
+        run.note("files", report)
+
+
+def _cmd_build(args, paths: Paths) -> None:
+    from provbias.data.build import run_build
+
+    params, sources = load_params(paths), load_sources(paths)
+    manifest = paths.results_for("e0", "build") / "_run.json"
+    used = subset(params, "build.fakebr_text_version", "build.llm4br_text_field", "build.pt_pt_publishers")
+    with RunManifest(paths.root, "build", manifest, params=used, inputs=[paths.sources_lock]) as run:
+        outputs, notes = run_build(paths, params, sources)
+        run.add_outputs(outputs)
+        for k, v in notes.items():
+            run.note(k, v)
+
+
+def _cmd_audit(args, paths: Paths) -> None:
+    from provbias.audit.run import run_audit
+
+    params, sources = load_params(paths), load_sources(paths)
+    manifest = paths.results_for("e0", "audit") / "_run.json"
+    used = {"seed": params["seed"], "audit": params["audit"]}
+    with RunManifest(paths.root, "audit", manifest, params=used, inputs=[paths.corpus_raw]) as run:
+        outputs, notes = run_audit(paths, params, sources)
+        run.add_outputs(outputs)
+        for k, v in notes.items():
+            run.note(k, v)
+
+
+def _cmd_reconcile(args, paths: Paths) -> None:
+    from provbias.audit.release import reconcile_release
+
+    params, sources = load_params(paths), load_sources(paths)
+    manifest = paths.results_for("e0", "release") / "_run.json"
+    release_file = paths.raw / sources["fakenewsbr_release"]["files"][0]["dest"]
+    with RunManifest(paths.root, "reconcile", manifest, params={"seed": params["seed"]},
+                     inputs=[release_file, paths.corpus]) as run:
+        outputs, notes = reconcile_release(paths, sources, params)
+        run.add_outputs(outputs)
+        for k, v in notes.items():
+            run.note(k, v)
+
+
+def _cmd_splits(args, paths: Paths) -> None:
+    from provbias.splits.build import run_splits
+
+    params = load_params(paths)
+    manifest = paths.results_for("e0", "splits") / "_run.json"
+    used = {"seed": params["seed"], "splits": params["splits"]}
+    with RunManifest(paths.root, "splits", manifest, params=used, inputs=[paths.corpus]) as run:
+        outputs, notes = run_splits(paths, params)
+        run.add_outputs(outputs)
+        for k, v in notes.items():
+            run.note(k, v)
+
+
+def _cmd_study(args, paths: Paths) -> None:
+    from provbias.experiments.common import e2_out_dir, results_dir
+    from provbias.experiments.gate import require_frozen_preregistration
+    from provbias.experiments.hypotheses import evaluate_e1, evaluate_e2
+
+    mode = require_frozen_preregistration(paths, study=args.cmd, allow_exploratory=args.exploratory)
+    params = load_params(paths)
+    scenario = getattr(args, "scenario", "main")
+    out_dir = (results_dir(paths, "e1", args.exploratory) if args.cmd == "e1"
+               else e2_out_dir(paths, args.exploratory, scenario))
+    manifest = out_dir / "_run.json"
+    with RunManifest(paths.root, f"{args.cmd}:{mode}:{scenario}", manifest, params=params,
+                     inputs=[paths.corpus, paths.splits, paths.root / "projeto" / "preregistro.yaml"]) as rm:
+        if args.cmd == "e1":
+            from provbias.experiments.e1_identifiability import run_e1
+
+            outputs, notes = run_e1(paths, params, exploratory=args.exploratory)
+            h_out, h_notes = evaluate_e1(paths, params, exploratory=args.exploratory)
+        else:
+            from provbias.experiments.e2_dependence import run_e2
+
+            outputs, notes = run_e2(paths, params, exploratory=args.exploratory, scenario=scenario)
+            h_out, h_notes = evaluate_e2(paths, params, exploratory=args.exploratory, scenario=scenario)
+        rm.add_outputs(outputs + h_out)
+        for k, v in {**notes, **h_notes}.items():
+            rm.note(k, v)
+        log.info("Decisões: %s", h_notes.get("decisions"))
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(prog="provbias", description=__doc__,
+                                formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--log-level", default="INFO")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    a = sub.add_parser("acquire", help="baixa e verifica as fontes")
+    a.add_argument("--only", nargs="*", help="ids de fontes (padrão: todas)")
+    a.add_argument("--refresh-lock", nargs="*", default=[],
+                   help="fontes cujo hash no lock pode ser atualizado (mudança consciente)")
+    a.set_defaults(func=_cmd_acquire)
+
+    sub.add_parser("build", help="integra as fontes no esquema canônico").set_defaults(func=_cmd_build)
+    sub.add_parser("audit", help="Estudo 0: auditoria").set_defaults(func=_cmd_audit)
+    sub.add_parser("reconcile", help="audita o FakenewsBR publicado contra o corpus auditado"
+                   ).set_defaults(func=_cmd_reconcile)
+    sub.add_parser("splits", help="gera os protocolos de avaliação").set_defaults(func=_cmd_splits)
+
+    for study in ("e1", "e2"):
+        s = sub.add_parser(study, help=f"Estudo {study.upper()} (exige pré-registro congelado)")
+        s.add_argument("--exploratory", action="store_true",
+                       help="roda em modo EXPLORATÓRIO (resultados marcados; não confirmatórios)")
+        if study == "e2":
+            s.add_argument("--scenario", default="main", choices=["main", "S1", "S2", "S3", "S4", "S5"],
+                           help="análise principal ou de sensibilidade pré-registrada")
+        s.set_defaults(func=_cmd_study)
+
+    sub.add_parser("prereg-hashes", help="imprime os valores para congelar projeto/preregistro.yaml"
+                   ).set_defaults(func=_cmd_prereg_hashes)
+    return p
+
+
+def _cmd_prereg_hashes(args, paths: Paths) -> None:
+    """Valores a copiar para projeto/preregistro.yaml no momento do congelamento."""
+    from datetime import UTC, datetime
+
+    from provbias.utils.hashing import sha256_file
+    from provbias.utils.manifest import git_state
+
+    g = git_state(paths.root)
+    if g["dirty"]:
+        log.warning("Árvore git suja: faça commit antes de congelar (frozen_commit deve ser reproduzível).")
+    print(f"frozen_utc: \"{datetime.now(UTC).isoformat(timespec='seconds')}\"")
+    print(f"frozen_commit: {g['commit']}")
+    print(f"corpus_sha256: {sha256_file(paths.corpus)}")
+    print(f"splits_sha256: {sha256_file(paths.splits)}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    args = build_parser().parse_args(argv)
+    setup_logging(args.log_level)
+    paths = Paths.discover()
+    try:
+        args.func(args, paths)
+    except Exception:
+        log.exception("Estágio '%s' falhou", args.cmd)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

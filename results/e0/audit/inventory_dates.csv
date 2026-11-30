@@ -1,0 +1,13 @@
+source,label,n,date_coverage,date_kind,min,p10,median,p90,max
+fakebr,fake,3600,0.9991666666666666,publication,2012-09-13,2016-02-01,2016-12-15,2017-10-15,2018-02-02
+fakebr,true,3599,0.9988885801611559,publication,2009-06-01,2017-01-02,2017-10-10,2018-03-10,2018-07-23
+covid19br,fake,851,0.0,,,,,,
+covid19br,true,1364,0.0,,,,,,
+fakewhatsapp_br,fake,2905,1.0,first_seen_message,2018-07-02,2018-08-24,2018-09-25,2018-10-21,2018-10-28
+fakewhatsapp_br,true,3183,1.0,first_seen_message,2018-07-02,2018-08-23,2018-09-20,2018-10-20,2018-10-28
+mumin_pt,fake,1317,0.0,,,,,,
+mumin_pt,true,49,0.0,,,,,,
+llm4br300,fake,143,0.0,,,,,,
+llm4br300,true,151,0.0,,,,,,
+selau_pfn,fake,20064,0.852372408293461,claim_review,2005-09-10,2018-10-23,2020-11-02,2022-04-27,2022-12-21
+selau_pfn,true,2701,0.9874120696038504,claim_review,2016-02-02,2018-09-20,2020-10-27,2022-05-03,2022-09-11

@@ -1,0 +1,109 @@
+# Registro das fontes de dados (upstream).
+#
+# Regras:
+#  - Toda URL aponta para uma versão IMUTÁVEL (commit do GitHub, revisão do Hugging Face, versão do Kaggle).
+#  - Os hashes SHA-256 observados ficam em configs/sources.lock.json (gerado na primeira aquisição,
+#    versionado no git). Execuções posteriores FALHAM se o conteúdo baixado divergir do lock.
+#  - Para arquivos .zip, o hash verificado é o "hash de conteúdo": SHA-256 da lista ordenada
+#    (caminho, sha256) dos membros extraídos — robusto a diferenças de metadados do zip.
+#  - Os textos NÃO são redistribuídos por este repositório (licenças heterogêneas; ver `license`).
+#
+# Para atualizar uma fonte: altere a URL/revisão aqui, rode `provbias acquire --refresh-lock <fonte>`
+# e registre a mudança em projeto/decisoes/.
+
+sources:
+  fakebr:
+    display_name: Fake.br
+    citation: "Monteiro et al. (2018), PROPOR; Silva et al. (2020), ESWA"
+    homepage: https://github.com/roneysco/Fake.br-Corpus
+    license: "não declarada no repositório (citação solicitada pelos autores)"
+    files:
+      - name: corpus_archive
+        url: https://github.com/roneysco/Fake.br-Corpus/archive/780f5516c4ae070761632d98ac3368f3ded09d35.zip
+        dest: fakebr/Fake.br-Corpus-780f551.zip
+        kind: zip
+
+  hf_pfc:
+    display_name: "Portuguese Automated Fact-Checking (Hugging Face)"
+    citation: "Gomes, Garcia & Galvão Filho (2025), FEVER Workshop"
+    homepage: https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking
+    license: MIT
+    note: >-
+      Fonte de COVID19.BR e MuMiN-PT usada pelo pipeline do FakenewsBR. As versões *_raw
+      preservam os rótulos originais; as versões processadas trazem limpeza e reanotação
+      (Gomes et al. 2025). Fake.br também está aqui, mas usamos a fonte canônica (fakebr).
+    files:
+      - name: covid19br_raw
+        url: https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/COVID19.BR_raw.parquet
+        dest: hf_pfc/COVID19.BR_raw.parquet
+        kind: file
+      - name: covid19br_processed
+        url: https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/COVID19.BR.parquet
+        dest: hf_pfc/COVID19.BR.parquet
+        kind: file
+      - name: mumin_raw
+        url: https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/MuMiN-PT_raw.parquet
+        dest: hf_pfc/MuMiN-PT_raw.parquet
+        kind: file
+      - name: mumin_processed
+        url: https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/MuMiN-PT.parquet
+        dest: hf_pfc/MuMiN-PT.parquet
+        kind: file
+      - name: fakebr_raw
+        url: https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/Fake.br_raw.parquet
+        dest: hf_pfc/Fake.br_raw.parquet
+        kind: file
+      - name: fakebr_processed
+        url: https://huggingface.co/datasets/ju-resplande/portuguese-fact-checking/resolve/2b0593e0636c7c117bce959b1efa176a38d2af15/Fake.br.parquet
+        dest: hf_pfc/Fake.br.parquet
+        kind: file
+
+  fakewhatsapp_br:
+    display_name: FakeWhatsApp.BR (2018)
+    citation: "Cabral et al. (2021), ICEIS"
+    homepage: https://github.com/cabrau/FakeWhatsApp.Br
+    license: GPL-3.0 (licença do repositório)
+    files:
+      - name: messages_2018
+        url: https://raw.githubusercontent.com/cabrau/FakeWhatsApp.Br/9c6bf19b2a8a24c9ed6db4afdb3fbd9f2f971b94/data/2018/fakeWhatsApp.BR_2018.csv
+        dest: fakewhatsapp_br/fakeWhatsApp.BR_2018.csv
+        kind: file
+
+  llm4br300:
+    display_name: LLM4BR-300
+    citation: "Gôlo et al. (2024), ENIAC"
+    homepage: https://github.com/GoloMarcos/LLM4BrazilianFakeNews
+    license: "não declarada no repositório"
+    files:
+      - name: news_300
+        url: https://raw.githubusercontent.com/GoloMarcos/LLM4BrazilianFakeNews/b2e6acb0301b8472dee608f74c6c9c3ffef9ee2e/300-noticias-v2-filtradas.csv
+        dest: llm4br300/300-noticias-v2-filtradas.csv
+        kind: file
+
+  fakenewsbr_release:
+    display_name: FakenewsBR (versão publicada, Hugging Face)
+    citation: "Mariano et al. (2026), DSW"
+    homepage: https://huggingface.co/datasets/kauandivino/FakenewsBR
+    license: "não declarada no cartão do dataset"
+    note: >-
+      Usado APENAS para reconciliação/auditoria (estágio `reconcile`). NÃO é fonte do corpus
+      auditado, que é reconstruído das fontes primárias (ADR 0002).
+    files:
+      - name: factchecked_csv
+        url: https://huggingface.co/datasets/kauandivino/FakenewsBR/resolve/e30191221ccc7c8c60cd6d4ab7d6f8f7617cd055/FakenewsBR_factchecked.csv
+        dest: fakenewsbr_release/FakenewsBR_factchecked.csv
+        kind: file
+
+  selau_pfn:
+    display_name: Fake news in Portuguese (Selau, Kaggle)
+    citation: "Selau (2021/2022), Kaggle fabioselau/fakes-news-portuguese, versão 1"
+    homepage: https://www.kaggle.com/datasets/fabioselau/fakes-news-portuguese
+    license: "Unknown (declarada no Kaggle) — não redistribuir"
+    note: >-
+      Apesar do nome, não é um corpus de notícias: são alegações (claims) checadas por agências
+      brasileiras e portuguesas, com metadados de verificador, alegante e data. Ver auditoria E0.
+    files:
+      - name: kaggle_bundle_v1
+        url: https://www.kaggle.com/api/v1/datasets/download/fabioselau/fakes-news-portuguese?datasetVersionNumber=1
+        dest: selau_pfn/fakes-news-portuguese-v1.zip
+        kind: zip

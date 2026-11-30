@@ -1,0 +1,19 @@
+| field | source | label | n | share_factcheck_verdict | share_factcheckers | share_outlets | share_factcheck_framing | share_quote_editing | share_platform_markers |
+|---|---|---|---|---|---|---|---|---|---|
+| text | fakebr | fake | 3600 | 0.012 | 0.003 | 0.173 | 0.011 | 0.365 | 0.124 |
+| text | fakebr | true | 3599 | 0.006 | 0.001 | 0.150 | 0.003 | 0.032 | 0.115 |
+| text | covid19br | fake | 851 | 0.008 | 0.004 | 0.114 | 0.001 | 0.011 | 0.165 |
+| text | covid19br | true | 1364 | 0.011 | 0.001 | 0.065 | 0.001 | 0.010 | 0.067 |
+| text | fakewhatsapp_br | fake | 2905 | 0.014 | 0.004 | 0.127 | 0.002 | 0.006 | 0.232 |
+| text | fakewhatsapp_br | true | 3183 | 0.009 | 0.003 | 0.052 | 0.000 | 0.011 | 0.133 |
+| text | mumin_pt | fake | 1317 | 0.002 | 0.009 | 0.014 | 0.005 | 0.044 | 0.017 |
+| text | mumin_pt | true | 49 | 0.020 | 0.000 | 0.000 | 0.000 | 0.510 | 0.000 |
+| text | llm4br300 | fake | 143 | 0.000 | 0.007 | 0.063 | 0.000 | 0.021 | 0.091 |
+| text | llm4br300 | true | 151 | 0.066 | 0.225 | 0.596 | 0.026 | 0.364 | 0.272 |
+| text | selau_pfn | fake | 20064 | 0.010 | 0.003 | 0.017 | 0.001 | 0.099 | 0.018 |
+| text | selau_pfn | true | 2701 | 0.034 | 0.002 | 0.000 | 0.000 | 0.190 | 0.002 |
+| text_alt | fakebr | fake | 3598 | 0.012 | 0.003 | 0.174 | 0.011 | 0.364 | 0.126 |
+| text_alt | fakebr | true | 3597 | 0.043 | 0.015 | 0.386 | 0.012 | 0.230 | 0.316 |
+| text_alt | llm4br300 | fake | 143 | 0.846 | 0.643 | 0.678 | 0.552 | 0.566 | 0.420 |
+| text_alt | selau_pfn | fake | 20064 | 0.297 | 0.006 | 0.024 | 0.006 | 0.000 | 0.007 |
+| text_alt | selau_pfn | true | 2701 | 0.082 | 0.013 | 0.047 | 0.000 | 0.002 | 0.010 |

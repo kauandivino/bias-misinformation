@@ -1,0 +1,318 @@
+schema: '2.0'
+stages:
+  acquire:
+    cmd: python -m provbias acquire
+    deps:
+    - path: configs/sources.yaml
+      hash: md5
+      md5: 1a9fbdaf0a5a6cf4debc78f964833266
+      size: 5642
+    - path: src/provbias/data/acquire.py
+      hash: md5
+      md5: 195b96d6e7a3bdc8cbd6ffa40e7fc2c3
+      size: 6035
+    - path: src/provbias/utils
+      hash: md5
+      md5: 9b112f3adc84874f0a43794648fc6564.dir
+      size: 29361
+      nfiles: 12
+    outs:
+    - path: configs/sources.lock.json
+      hash: md5
+      md5: 7482351aa37d66f06e586ef663b0bf0c
+      size: 3954
+    - path: data/raw
+      hash: md5
+      md5: 513032c197a5ce9e6d15c308959cef8e.dir
+      size: 305043281
+      nfiles: 21615
+    - path: results/e0/acquire
+      hash: md5
+      md5: 7cdeaec08bfbb0d322c3b9e290fa5eab.dir
+      size: 5573
+      nfiles: 1
+  build:
+    cmd: python -m provbias build
+    deps:
+    - path: data/raw/fakebr
+      hash: md5
+      md5: 1d6001e2a6cf61518a54d7c1fe24201a.dir
+      size: 91509988
+      nfiles: 21603
+    - path: data/raw/fakewhatsapp_br
+      hash: md5
+      md5: a833edbf609d74166e1b08a8f25d7edb.dir
+      size: 60570352
+      nfiles: 1
+    - path: data/raw/hf_pfc
+      hash: md5
+      md5: 7a9cd6e136aa9b540fdb50dbcf8bda8c.dir
+      size: 44169891
+      nfiles: 6
+    - path: data/raw/llm4br300
+      hash: md5
+      md5: cf6ca7a4f040853ba8c70ffa30745f4f.dir
+      size: 1960728
+      nfiles: 1
+    - path: data/raw/selau_pfn
+      hash: md5
+      md5: 8096b8686d8a00a00e2d24f2ecaae509.dir
+      size: 11189293
+      nfiles: 3
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/data
+      hash: md5
+      md5: 1c60ca196af57e46a4976929ea48137f.dir
+      size: 66475
+      nfiles: 10
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/utils
+      hash: md5
+      md5: 9b112f3adc84874f0a43794648fc6564.dir
+      size: 29361
+      nfiles: 12
+    params:
+      params.yaml:
+        build:
+          fakebr_text_version: size_normalized
+          llm4br_text_field: Texto_Original
+          pt_pt_publishers:
+          - poligrafo.sapo.pt
+          - observador.pt
+    outs:
+    - path: data/interim/corpus_raw.parquet
+      hash: md5
+      md5: 6fe1e30470126f5b24f9180e7efce971
+      size: 33070711
+    - path: results/e0/build
+      hash: md5
+      md5: 7b286ad2385d55fa1e681ee02e6afc4f.dir
+      size: 2017
+      nfiles: 3
+  audit:
+    cmd: python -m provbias audit
+    deps:
+    - path: data/interim/corpus_raw.parquet
+      hash: md5
+      md5: 6fe1e30470126f5b24f9180e7efce971
+      size: 33070711
+    - path: data/raw/fakewhatsapp_br
+      hash: md5
+      md5: a833edbf609d74166e1b08a8f25d7edb.dir
+      size: 60570352
+      nfiles: 1
+    - path: data/raw/hf_pfc
+      hash: md5
+      md5: 7a9cd6e136aa9b540fdb50dbcf8bda8c.dir
+      size: 44169891
+      nfiles: 6
+    - path: data/raw/llm4br300
+      hash: md5
+      md5: cf6ca7a4f040853ba8c70ffa30745f4f.dir
+      size: 1960728
+      nfiles: 1
+    - path: data/raw/selau_pfn
+      hash: md5
+      md5: 8096b8686d8a00a00e2d24f2ecaae509.dir
+      size: 11189293
+      nfiles: 3
+    - path: src/provbias/audit/duplicates.py
+      hash: md5
+      md5: 1205abcedcb901ebe2df6df0af631acb
+      size: 7089
+    - path: src/provbias/audit/figures.py
+      hash: md5
+      md5: e1b4f3797cee0623513649afc0d2b9ea
+      size: 2554
+    - path: src/provbias/audit/inventory.py
+      hash: md5
+      md5: a09aaf6f9a6f167b27136382e9b35d5d
+      size: 5421
+    - path: src/provbias/audit/replication.py
+      hash: md5
+      md5: 8ba1e7339249a082428b763a7ac58028
+      size: 6265
+    - path: src/provbias/audit/run.py
+      hash: md5
+      md5: 79c055afd126575327c01693ccb53dc0
+      size: 15589
+    - path: src/provbias/text
+      hash: md5
+      md5: 1e4d1fd870de24966b9b65867a61eafd.dir
+      size: 18744
+      nfiles: 8
+    - path: src/provbias/utils
+      hash: md5
+      md5: 9b112f3adc84874f0a43794648fc6564.dir
+      size: 29361
+      nfiles: 12
+    params:
+      params.yaml:
+        audit:
+          min_tokens: 5
+          prefix_tokens: 20
+          near_dup:
+            char_ngram: 5
+            num_perm: 128
+            seed: 3
+            lsh_threshold: 0.5
+            report_thresholds:
+            - 0.5
+            - 0.6
+            - 0.7
+            - 0.8
+            - 0.9
+            cluster_threshold: 0.7
+          policies:
+            drop_too_short: true
+            drop_exact_dup_within_source: true
+            drop_exact_label_conflicts: true
+          fakenewsbr_reported:
+            selau_pfn:
+              fake: 20364
+              'true': 2717
+            fakebr:
+              fake: 7180
+              'true': 7179
+            fakewhatsapp_br:
+              fake: 3055
+              'true': 3328
+            covid19br:
+              fake: 1723
+              'true': 2554
+            mumin_pt:
+              fake: 2680
+              'true': 126
+            llm4br300:
+              fake: 148
+              'true': 151
+          original_reported:
+            fakebr:
+              fake: 3600
+              'true': 3600
+              ref: Monteiro et al. 2018
+            covid19br:
+              fake: 865
+              'true': 1178
+              ref: Martins et al. 2021
+            fakewhatsapp_br:
+              fake: 2193
+              'true': 3091
+              ref: Cabral et al. 2021
+            llm4br300:
+              fake: 148
+              'true': 152
+              ref: Gôlo et al. 2024
+        seed: 20261130
+    outs:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/review
+      hash: md5
+      md5: 4465d2c25cda53756c44d6985d7e9d48.dir
+      size: 576789
+      nfiles: 2
+    - path: results/e0/audit
+      hash: md5
+      md5: 94a9de7a325e92b0f719f30b7c8987d0.dir
+      size: 120802
+      nfiles: 52
+  splits:
+    cmd: python -m provbias splits
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: src/provbias/splits
+      hash: md5
+      md5: 4e37b930f22fe9cf3fa65b559f239a17.dir
+      size: 34327
+      nfiles: 6
+    - path: src/provbias/utils
+      hash: md5
+      md5: 9b112f3adc84874f0a43794648fc6564.dir
+      size: 29361
+      nfiles: 12
+    params:
+      params.yaml:
+        seed: 20261130
+        splits:
+          n_folds: 5
+          val_fraction: 0.1
+          min_per_class_intrasource: 30
+          platform_groups:
+            news_article:
+            - fakebr
+            whatsapp_message:
+            - covid19br
+            - fakewhatsapp_br
+            factcheck_claim:
+            - mumin_pt
+            - selau_pfn
+          lopo_always_train:
+          - llm4br300
+          within_platform_pairs:
+          - - covid19br
+            - fakewhatsapp_br
+          - - fakewhatsapp_br
+            - covid19br
+          - - mumin_pt
+            - selau_pfn
+          - - selau_pfn
+            - mumin_pt
+          temporal:
+            sources:
+            - selau_pfn
+            - fakebr
+            - fakewhatsapp_br
+            test_quantile: 0.7
+            min_date_coverage: 0.8
+    outs:
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: results/e0/splits
+      hash: md5
+      md5: 0486a7694e43331971fd6014e8db8d83.dir
+      size: 34018
+      nfiles: 7
+  reconcile:
+    cmd: python -m provbias reconcile
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/raw/fakenewsbr_release
+      hash: md5
+      md5: 426a4d86b9d5f68422ba04d1bbd2df0b.dir
+      size: 95643029
+      nfiles: 1
+    - path: src/provbias/audit/release.py
+      hash: md5
+      md5: 6b27eecd048addaf501da801b62328d2
+      size: 8456
+    - path: src/provbias/text
+      hash: md5
+      md5: 1e4d1fd870de24966b9b65867a61eafd.dir
+      size: 18744
+      nfiles: 8
+    params:
+      params.yaml:
+        seed: 20261130
+    outs:
+    - path: results/e0/release
+      hash: md5
+      md5: d832eaa374a1b0bba1f85a1fa8efc70a.dir
+      size: 14557
+      nfiles: 18

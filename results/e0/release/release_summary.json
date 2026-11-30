@@ -1,0 +1,31 @@
+{
+  "notes": {
+    "columns": [
+      "rid",
+      "dataset_name",
+      "source_type",
+      "source_description",
+      "label",
+      "date_iso",
+      "url_review",
+      "text",
+      "text_clean",
+      "text_no_url",
+      "extracted_urls",
+      "is_duplicated",
+      "is_null",
+      "too_short",
+      "factcheck_rating",
+      "factcheck_claimant",
+      "factcheck_url"
+    ],
+    "duplicates": {
+      "redundant_rows_exact": 12178,
+      "rows": 51205,
+      "rows_in_label_conflict_groups": 120,
+      "share_redundant_rows": 0.23782833707645737
+    },
+    "naive_split_leakage_mean": 0.37142857142857144,
+    "rows": 51205
+  }
+}

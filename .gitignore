@@ -1,0 +1,39 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.python-version
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Dados (nunca versionados no git: são re-obtidos pelo pipeline e verificados por hash) ---
+/data/
+
+# --- Artefatos de modelos e caches pesados ---
+/models/
+/runs/
+*.ckpt
+*.safetensors
+*.bin
+
+# --- Notebooks: checkpoints ---
+.ipynb_checkpoints/
+
+# --- Segredos ---
+.env
+*.env
+.kaggle/
+
+# --- SO / IDE ---
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
