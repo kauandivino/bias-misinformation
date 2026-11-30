@@ -316,3 +316,1007 @@ stages:
       md5: d832eaa374a1b0bba1f85a1fa8efc70a.dir
       size: 14557
       nfiles: 18
+  e1:
+    cmd: python -m provbias e1
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro.yaml
+      hash: md5
+      md5: dd949d3b15f6fa247e9c603ace6c729a
+      size: 743
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e1:
+          protocol: RG
+          features: word12+char25
+          estimator: svm
+          c_grid:
+          - 0.1
+          - 0.3
+          - 1.0
+          window_tokens: 12
+          class_map:
+            mumin_pt: claims
+            selau_pfn: claims
+          tasks:
+          - task: prov5
+            variant: all
+            levels:
+            - L0
+            - L1
+            - L2
+            - L3
+            - L4
+            - L5
+            - L6
+          - task: prov5
+            variant: fake_only
+            levels:
+            - L0
+            - L4
+          - task: prov5
+            variant: true_only
+            levels:
+            - L0
+            - L4
+          - task: src6
+            variant: all
+            levels:
+            - L0
+            - L4
+          - task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            levels:
+            - L0
+            - L4
+            - L5
+          - task: pair:mumin_pt|selau_pfn
+            variant: all
+            levels:
+            - L0
+            - L4
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: results/e1
+      hash: md5
+      md5: 174ad02fdfffcd0344bd46e2d1935669.dir
+      size: 53478
+      nfiles: 11
+  e2:
+    cmd: python -m provbias e2
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro.yaml
+      hash: md5
+      md5: dd949d3b15f6fa247e9c603ace6c729a
+      size: 743
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e2:
+          protocols:
+          - R
+          - RG
+          - LODO
+          - LOPO
+          - WP
+          - IF
+          - T
+          models:
+          - B0
+          - B1
+          - B2
+          - B3
+          - B4
+          - F1
+          features: word12
+          c_grid:
+          - 0.25
+          - 1.0
+          - 4.0
+          n_boot: 1000
+          provenance_baselines:
+          - B1
+          - B2
+          - B4
+          sensitivity:
+            protocols:
+            - RG
+            - LODO
+            models:
+            - B0
+            - B1
+            - B4
+            - F1
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/predictions/e2.parquet
+      hash: md5
+      md5: 596a44ca2ba0db12f0b30a799ffe58c3
+      size: 8809905
+    - path: results/e2/main
+      hash: md5
+      md5: 7300976082232f2f19674bf61217caa2.dir
+      size: 270136
+      nfiles: 21
+  e2_sensitivity@S1:
+    cmd: python -m provbias e2 --scenario S1
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro.yaml
+      hash: md5
+      md5: dd949d3b15f6fa247e9c603ace6c729a
+      size: 743
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e2:
+          protocols:
+          - R
+          - RG
+          - LODO
+          - LOPO
+          - WP
+          - IF
+          - T
+          models:
+          - B0
+          - B1
+          - B2
+          - B3
+          - B4
+          - F1
+          features: word12
+          c_grid:
+          - 0.25
+          - 1.0
+          - 4.0
+          n_boot: 1000
+          provenance_baselines:
+          - B1
+          - B2
+          - B4
+          sensitivity:
+            protocols:
+            - RG
+            - LODO
+            models:
+            - B0
+            - B1
+            - B4
+            - F1
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/predictions/e2_S1.parquet
+      hash: md5
+      md5: 2b9987d55a2e4f9fcd40e3ab05e4c69e
+      size: 1616236
+    - path: results/e2/sensitivity/S1
+      hash: md5
+      md5: 8d8b86b89d59c2013773096277eb8625.dir
+      size: 50638
+      nfiles: 17
+  e2_sensitivity@S2:
+    cmd: python -m provbias e2 --scenario S2
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro.yaml
+      hash: md5
+      md5: dd949d3b15f6fa247e9c603ace6c729a
+      size: 743
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e2:
+          protocols:
+          - R
+          - RG
+          - LODO
+          - LOPO
+          - WP
+          - IF
+          - T
+          models:
+          - B0
+          - B1
+          - B2
+          - B3
+          - B4
+          - F1
+          features: word12
+          c_grid:
+          - 0.25
+          - 1.0
+          - 4.0
+          n_boot: 1000
+          provenance_baselines:
+          - B1
+          - B2
+          - B4
+          sensitivity:
+            protocols:
+            - RG
+            - LODO
+            models:
+            - B0
+            - B1
+            - B4
+            - F1
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/predictions/e2_S2.parquet
+      hash: md5
+      md5: 89de6e51905716cf0dad3a4bbb49e076
+      size: 1940123
+    - path: results/e2/sensitivity/S2
+      hash: md5
+      md5: 8cb42579c305fee43a8db50e78659da0.dir
+      size: 46943
+      nfiles: 17
+  e2_sensitivity@S3:
+    cmd: python -m provbias e2 --scenario S3
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro.yaml
+      hash: md5
+      md5: dd949d3b15f6fa247e9c603ace6c729a
+      size: 743
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e2:
+          protocols:
+          - R
+          - RG
+          - LODO
+          - LOPO
+          - WP
+          - IF
+          - T
+          models:
+          - B0
+          - B1
+          - B2
+          - B3
+          - B4
+          - F1
+          features: word12
+          c_grid:
+          - 0.25
+          - 1.0
+          - 4.0
+          n_boot: 1000
+          provenance_baselines:
+          - B1
+          - B2
+          - B4
+          sensitivity:
+            protocols:
+            - RG
+            - LODO
+            models:
+            - B0
+            - B1
+            - B4
+            - F1
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/predictions/e2_S3.parquet
+      hash: md5
+      md5: a9fe42f7b4ba773ad16ae86254114266
+      size: 1955027
+    - path: results/e2/sensitivity/S3
+      hash: md5
+      md5: d3b2fd2611ba0aa897f28044df6faaa6.dir
+      size: 50597
+      nfiles: 17
+  e2_sensitivity@S4:
+    cmd: python -m provbias e2 --scenario S4
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro.yaml
+      hash: md5
+      md5: dd949d3b15f6fa247e9c603ace6c729a
+      size: 743
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e2:
+          protocols:
+          - R
+          - RG
+          - LODO
+          - LOPO
+          - WP
+          - IF
+          - T
+          models:
+          - B0
+          - B1
+          - B2
+          - B3
+          - B4
+          - F1
+          features: word12
+          c_grid:
+          - 0.25
+          - 1.0
+          - 4.0
+          n_boot: 1000
+          provenance_baselines:
+          - B1
+          - B2
+          - B4
+          sensitivity:
+            protocols:
+            - RG
+            - LODO
+            models:
+            - B0
+            - B1
+            - B4
+            - F1
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/predictions/e2_S4.parquet
+      hash: md5
+      md5: 600432a456124122ad87d8a5204b79ff
+      size: 1858966
+    - path: results/e2/sensitivity/S4
+      hash: md5
+      md5: 5b9ea29eb3beec33bc297182a7223a23.dir
+      size: 50393
+      nfiles: 17
+  e2_sensitivity@S5:
+    cmd: python -m provbias e2 --scenario S5
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro.yaml
+      hash: md5
+      md5: dd949d3b15f6fa247e9c603ace6c729a
+      size: 743
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e2:
+          protocols:
+          - R
+          - RG
+          - LODO
+          - LOPO
+          - WP
+          - IF
+          - T
+          models:
+          - B0
+          - B1
+          - B2
+          - B3
+          - B4
+          - F1
+          features: word12
+          c_grid:
+          - 0.25
+          - 1.0
+          - 4.0
+          n_boot: 1000
+          provenance_baselines:
+          - B1
+          - B2
+          - B4
+          sensitivity:
+            protocols:
+            - RG
+            - LODO
+            models:
+            - B0
+            - B1
+            - B4
+            - F1
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/predictions/e2_S5.parquet
+      hash: md5
+      md5: d7a420d7bf2cc7a27cc94fe4094d0da5
+      size: 1954873
+    - path: results/e2/sensitivity/S5
+      hash: md5
+      md5: b3e71b75db2fb7a0a5a655c0de03b252.dir
+      size: 50611
+      nfiles: 17

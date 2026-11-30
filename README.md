@@ -20,8 +20,8 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **Estudo 0 (auditoria) executado** — ver [achados/2026-11-30_E0_auditoria.md](achados/2026-11-30_E0_auditoria.md)
 - [x] Protocolos de avaliação gerados e verificados (R, RG, LODO, LOPO, WP, IF, T)
 - [x] Biblioteca de avaliação (PSR, AUROC intrafonte, bootstrap estratificado, permutação intrafonte) validada em dados sintéticos com verdade conhecida
-- [ ] **Congelar o pré-registro** (`projeto/preregistro.yaml`) — bloqueia E1/E2 confirmatórios até lá
-- [ ] E1 (identificabilidade) e E2 (dependência) — código pronto, execução após o congelamento
+- [x] Pré-registro de E1/E2 congelado (revisão da orientação pendente)
+- [x] **E1 e E2 executados (confirmatórios)** — ver [achados/2026-11-30_E1_E2_primeiros_resultados.md](achados/2026-11-30_E1_E2_primeiros_resultados.md)
 - [ ] E3–E6
 
 ## Como reproduzir

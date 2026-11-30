@@ -1,0 +1,19 @@
+{
+  "decisions": [
+    {
+      "criterio": "PSR(B4,auroc) >= 0.5 e IC inf >= 0.35; refutação < 0.2",
+      "decisao": "suportada",
+      "estimativa": 0.5193753687341599,
+      "hipotese": "H2",
+      "ic95": "[0.506, 0.532]"
+    },
+    {
+      "criterio": "média de Δmacro_f1 (RG−LODO) >= 0.15; refutação < 0.05; fontes: covid19br, fakebr, fakewhatsapp_br, selau_pfn",
+      "decisao": "suportada",
+      "estimativa": 0.24006182986024416,
+      "hipotese": "H3A",
+      "ic95": "por fonte em h3a_per_source"
+    }
+  ],
+  "scenario": "S2"
+}

@@ -1,0 +1,361 @@
+{
+  "duration_s": 485.46,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-11-30T06:44:45+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "03b99e524ff39f0a4bed84b4f35be39e94fee5b3",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro.yaml": "ce6093d246d0d941053f83b73a4f95c9a020aa7a0dd89fbaf56ae242daaed6d4"
+  },
+  "notes": {
+    "decisions": {
+      "H2": "suportada",
+      "H3A": "suportada"
+    },
+    "mode": "confirmatory",
+    "n_folds": 11,
+    "scenario": "S3"
+  },
+  "outputs": {
+    "data/processed/predictions/e2_S3.parquet": "147e6f418a1102607035f8ccca3b6d506cadb4cca017def437a1afd2ab02e080",
+    "results/e2/sensitivity/S3/e2_metrics_by_fold.csv": "550e0defc805c7245765b4a86f7237e712bc9217daea564375fa0aa8f9ec0a2e",
+    "results/e2/sensitivity/S3/e2_metrics_by_fold.md": "687dddf55f67af9afe668ef5d504b809827812a8f04ac5dcbb5d255aaac853c1",
+    "results/e2/sensitivity/S3/e2_metrics_summary.csv": "e13fde7b3e039537b3f62660adee9a2a626cc7a3d44a0a23136b0dbf9eef9acb",
+    "results/e2/sensitivity/S3/e2_metrics_summary.md": "43d7c5c94773520bc9593b5ea2e999e5e65b727eb07e1affc9329a96dc31aa98",
+    "results/e2/sensitivity/S3/e2_psr_by_fold.csv": "8e71321a6e15530920013c03e2374ba747e2ba97ae9ebb499321ffafe78e0c61",
+    "results/e2/sensitivity/S3/e2_psr_by_fold.md": "3c20012468bbf5a4f5f2579e83cfa36924318839a0fee5ace31fb5fbc81e145f",
+    "results/e2/sensitivity/S3/e2_psr_summary.csv": "04a80324ee59567f5c44493ede3366429dee7e63922a2407cfb86c29c6071baa",
+    "results/e2/sensitivity/S3/e2_psr_summary.md": "d6a03b3a4947bdc971d971724462852cbd9b0a315dbe80e455ea49cb3b322fc1",
+    "results/e2/sensitivity/S3/hyp_h3a_per_source.csv": "a32c6704c4e38ac37d404c4aafd69102e707e03638e4a4da989756c5f699b56f",
+    "results/e2/sensitivity/S3/hyp_h3a_per_source.md": "472ab2fb74a8d4780b7e9e76dd89defff8d8376168f9654477b9dd5e5ceb34bf",
+    "results/e2/sensitivity/S3/hyp_psr_pooled_rg.csv": "315d26b024011498309b8333f4ebbd15d377ae4771d34c8d0b03958af03fe865",
+    "results/e2/sensitivity/S3/hyp_psr_pooled_rg.md": "23e2715ac6d5481d2d79179595e4c576534c39d97e41139e3dabb3b88f93ffac",
+    "results/e2/sensitivity/S3/hypotheses_e2.csv": "34fb2380ad30a7866004d934d2e1ddcd27624b040c98a2ac8db0b8f033793afb",
+    "results/e2/sensitivity/S3/hypotheses_e2.json": "811894290e8e643be2829563097f27429865dd7aede5b7e5b8cff21f87325dcf",
+    "results/e2/sensitivity/S3/hypotheses_e2.md": "b09fa8523d5d62421c28892a28af92c24a3f3a4f24951cb0a2cc6617e535bf31",
+    "results/e2/sensitivity/S3/hypotheses_e2_report.md": "f0e1a8963a8e55308d5e821042871d6f56de0f3b7f5239a565dea27bd0dafbe2"
+  },
+  "params": {
+    "audit": {
+      "fakenewsbr_reported": {
+        "covid19br": {
+          "fake": 1723,
+          "true": 2554
+        },
+        "fakebr": {
+          "fake": 7180,
+          "true": 7179
+        },
+        "fakewhatsapp_br": {
+          "fake": 3055,
+          "true": 3328
+        },
+        "llm4br300": {
+          "fake": 148,
+          "true": 151
+        },
+        "mumin_pt": {
+          "fake": 2680,
+          "true": 126
+        },
+        "selau_pfn": {
+          "fake": 20364,
+          "true": 2717
+        }
+      },
+      "min_tokens": 5,
+      "near_dup": {
+        "char_ngram": 5,
+        "cluster_threshold": 0.7,
+        "lsh_threshold": 0.5,
+        "num_perm": 128,
+        "report_thresholds": [
+          0.5,
+          0.6,
+          0.7,
+          0.8,
+          0.9
+        ],
+        "seed": 3
+      },
+      "original_reported": {
+        "covid19br": {
+          "fake": 865,
+          "ref": "Martins et al. 2021",
+          "true": 1178
+        },
+        "fakebr": {
+          "fake": 3600,
+          "ref": "Monteiro et al. 2018",
+          "true": 3600
+        },
+        "fakewhatsapp_br": {
+          "fake": 2193,
+          "ref": "Cabral et al. 2021",
+          "true": 3091
+        },
+        "llm4br300": {
+          "fake": 148,
+          "ref": "Gôlo et al. 2024",
+          "true": 152
+        }
+      },
+      "policies": {
+        "drop_exact_dup_within_source": true,
+        "drop_exact_label_conflicts": true,
+        "drop_too_short": true
+      },
+      "prefix_tokens": 20
+    },
+    "build": {
+      "fakebr_text_version": "size_normalized",
+      "llm4br_text_field": "Texto_Original",
+      "pt_pt_publishers": [
+        "poligrafo.sapo.pt",
+        "observador.pt"
+      ]
+    },
+    "e1": {
+      "c_grid": [
+        0.1,
+        0.3,
+        1.0
+      ],
+      "class_map": {
+        "mumin_pt": "claims",
+        "selau_pfn": "claims"
+      },
+      "estimator": "svm",
+      "features": "word12+char25",
+      "protocol": "RG",
+      "tasks": [
+        {
+          "levels": [
+            "L0",
+            "L1",
+            "L2",
+            "L3",
+            "L4",
+            "L5",
+            "L6"
+          ],
+          "task": "prov5",
+          "variant": "all"
+        },
+        {
+          "levels": [
+            "L0",
+            "L4"
+          ],
+          "task": "prov5",
+          "variant": "fake_only"
+        },
+        {
+          "levels": [
+            "L0",
+            "L4"
+          ],
+          "task": "prov5",
+          "variant": "true_only"
+        },
+        {
+          "levels": [
+            "L0",
+            "L4"
+          ],
+          "task": "src6",
+          "variant": "all"
+        },
+        {
+          "levels": [
+            "L0",
+            "L4",
+            "L5"
+          ],
+          "task": "pair:covid19br|fakewhatsapp_br",
+          "variant": "all"
+        },
+        {
+          "levels": [
+            "L0",
+            "L4"
+          ],
+          "task": "pair:mumin_pt|selau_pfn",
+          "variant": "all"
+        }
+      ],
+      "window_tokens": 12
+    },
+    "e2": {
+      "c_grid": [
+        0.25,
+        1.0,
+        4.0
+      ],
+      "features": "word12",
+      "models": [
+        "B0",
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "F1"
+      ],
+      "n_boot": 1000,
+      "protocols": [
+        "R",
+        "RG",
+        "LODO",
+        "LOPO",
+        "WP",
+        "IF",
+        "T"
+      ],
+      "provenance_baselines": [
+        "B1",
+        "B2",
+        "B4"
+      ],
+      "sensitivity": {
+        "models": [
+          "B0",
+          "B1",
+          "B4",
+          "F1"
+        ],
+        "protocols": [
+          "RG",
+          "LODO"
+        ]
+      }
+    },
+    "hypotheses": {
+      "h1a": {
+        "level": "L4",
+        "refute": 0.5,
+        "support": 0.8,
+        "task": "prov5",
+        "variant": "all"
+      },
+      "h1b": {
+        "level": "L4",
+        "refute": 0.5,
+        "support": 0.8,
+        "task": "prov5",
+        "variants": [
+          "fake_only",
+          "true_only"
+        ]
+      },
+      "h1c": {
+        "level": "L4",
+        "refute": 0.6,
+        "support": 0.75,
+        "task": "pair:covid19br|fakewhatsapp_br",
+        "variant": "all"
+      },
+      "h1d": {
+        "level": "L4",
+        "task": "pair:mumin_pt|selau_pfn",
+        "variant": "all"
+      },
+      "h1e": {
+        "level": "L5",
+        "refute": 0.4,
+        "support": 0.6,
+        "task": "prov5",
+        "variant": "all"
+      },
+      "h2": {
+        "b_prov": "B4",
+        "metric": "auroc",
+        "refute": 0.2,
+        "support": 0.5,
+        "support_ci_low": 0.35
+      },
+      "h3a": {
+        "metric": "macro_f1",
+        "min_per_class": 50,
+        "refute": 0.05,
+        "support": 0.15
+      },
+      "h3b": {
+        "alpha": 0.05,
+        "min_per_class": 50
+      },
+      "n_boot": 1000
+    },
+    "seed": 20261130,
+    "splits": {
+      "lopo_always_train": [
+        "llm4br300"
+      ],
+      "min_per_class_intrasource": 30,
+      "n_folds": 5,
+      "platform_groups": {
+        "factcheck_claim": [
+          "mumin_pt",
+          "selau_pfn"
+        ],
+        "news_article": [
+          "fakebr"
+        ],
+        "whatsapp_message": [
+          "covid19br",
+          "fakewhatsapp_br"
+        ]
+      },
+      "temporal": {
+        "min_date_coverage": 0.8,
+        "sources": [
+          "selau_pfn",
+          "fakebr",
+          "fakewhatsapp_br"
+        ],
+        "test_quantile": 0.7
+      },
+      "val_fraction": 0.1,
+      "within_platform_pairs": [
+        [
+          "covid19br",
+          "fakewhatsapp_br"
+        ],
+        [
+          "fakewhatsapp_br",
+          "covid19br"
+        ],
+        [
+          "mumin_pt",
+          "selau_pfn"
+        ],
+        [
+          "selau_pfn",
+          "mumin_pt"
+        ]
+      ]
+    }
+  },
+  "stage": "e2:confirmatory:S3",
+  "started_utc": "2026-11-30T06:36:40+00:00",
+  "status": "ok"
+}
