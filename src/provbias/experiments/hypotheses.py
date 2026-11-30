@@ -175,6 +175,6 @@ def evaluate_e2(paths: Paths, params: dict[str, Any], exploratory: bool = False,
     (out / "hypotheses_e2_report.md").write_text(
         f"# Hipóteses E2 — cenário {scenario}\n\n" + to_markdown(t) + "\n## PSR (RG agrupado)\n\n"
         + to_markdown(psr_t) + ("\n## H3a por fonte\n\n" + to_markdown(d_t) if not d_t.empty else ""),
-        encoding="utf-8")
+        encoding="utf-8", newline="\n")
     written.append(out / "hypotheses_e2_report.md")
     return written, {"decisions": dict(zip(t["hipotese"], t["decisao"], strict=True))}

@@ -110,6 +110,9 @@ stages:
       - src/provbias/models
       - src/provbias/eval
       - src/provbias/text
+      - src/provbias/utils
+      - src/provbias/config.py
+      - src/provbias/paths.py
     params:
       - seed
       - e1
@@ -128,6 +131,9 @@ stages:
       - src/provbias/models
       - src/provbias/eval
       - src/provbias/text
+      - src/provbias/utils
+      - src/provbias/config.py
+      - src/provbias/paths.py
     params:
       - seed
       - e2
@@ -149,6 +155,9 @@ stages:
         - src/provbias/models
         - src/provbias/eval
         - src/provbias/text
+        - src/provbias/utils
+        - src/provbias/config.py
+        - src/provbias/paths.py
       params:
         - seed
         - e2

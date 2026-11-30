@@ -84,5 +84,6 @@ def write_table(df: pd.DataFrame, base: Path, floatfmt: str = ".3f", index: bool
     csv_path = base.with_suffix(".csv")
     md_path = base.with_suffix(".md")
     (df.reset_index() if index else df).to_csv(csv_path, index=False, lineterminator="\n")
-    md_path.write_text(to_markdown(df, floatfmt=floatfmt, index=index), encoding="utf-8")
+    # newline="\n": bytes idênticos em qualquer SO (sem isso, o Windows grava CRLF e os hashes divergem)
+    md_path.write_text(to_markdown(df, floatfmt=floatfmt, index=index), encoding="utf-8", newline="\n")
     return [csv_path, md_path]

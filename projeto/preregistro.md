@@ -109,6 +109,8 @@ técnicas são registradas e o fold é reexecutado com a mesma semente.
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
 | 2026-11-30 | Ajuste técnico em `src/provbias/utils/manifest.py`: o estado do git passa a ser registrado no INÍCIO da execução e considera apenas arquivos versionados (antes, as próprias saídas novas marcavam a árvore como "suja"). | Registro de proveniência correto para as execuções confirmatórias. | Nenhum sobre dados, modelos, métricas ou decisões (o módulo só escreve `_run.json`). |
+| 2026-11-30 | Ajuste técnico de portabilidade: tabelas `.md` de resultados passam a ser gravadas com finais de linha LF em qualquer SO (`newline="
+"`); `dvc.yaml` passa a declarar `utils`, `config.py` e `paths.py` como dependências de E1/E2. | Bytes (e hashes) idênticos entre sistemas operacionais. | Nenhum sobre dados, modelos, métricas ou decisões. |
 
 ## 8. Congelamento
 Congelado em 30/11/2026 pelo assistente de pesquisa (Claude), por delegação explícita do discente
