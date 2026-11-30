@@ -1,9 +1,11 @@
 # Estado máquina-legível do pré-registro (lido por provbias.experiments.gate).
-# Para congelar: commit -> `python -m provbias prereg-hashes` -> copie os valores aqui ->
-# status: frozen -> commit novamente.
-status: draft            # draft | frozen
-frozen_utc: null
-frozen_commit: null
+# CONGELADO: mudanças em projeto/preregistro.md, params.yaml (e1, e2, hypotheses) ou nos dados com os
+# hashes abaixo são DESVIOS e devem ser registradas em projeto/preregistro.md §7.
+status: frozen
+frozen_utc: "2026-11-30T05:24:28+00:00"
+frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795   # commit com o texto, os parâmetros e o código congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-11-30"
+advisor_review: pending
 studies: [e1, e2]
-corpus_sha256: null      # sha256 de data/processed/corpus.parquet no momento do congelamento
-splits_sha256: null      # sha256 de data/processed/splits.parquet no momento do congelamento
+corpus_sha256: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+splits_sha256: 2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210
