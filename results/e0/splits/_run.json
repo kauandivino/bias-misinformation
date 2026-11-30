@@ -1,5 +1,5 @@
 {
-  "duration_s": 641.77,
+  "duration_s": 611.65,
   "environment": {
     "implementation": "CPython",
     "packages": {
@@ -15,12 +15,13 @@
     "platform": "Windows-11-10.0.22621-SP0",
     "python": "3.12.10"
   },
-  "finished_utc": "2026-11-30T04:34:53+00:00",
+  "finished_utc": "2026-11-30T07:24:39+00:00",
   "git": {
-    "branch": "main",
-    "commit": "1b3697a19bee7d389a617886dfccc4010dc0a1b4",
+    "branch": "pipeline-e0-e2",
+    "commit": "d09e03a24d13442671b5d5141a2c8388fa8f71cf",
     "dirty": true
   },
+  "git_dirty_at_end": true,
   "inputs": {
     "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06"
   },
@@ -50,11 +51,11 @@
   "outputs": {
     "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
     "results/e0/splits/splits_leakage.csv": "19ccbea3eb322ffc7f0d0b7498bf2951862e98a0c3fdd39990f9c0c2f940681a",
-    "results/e0/splits/splits_leakage.md": "3166fe38d2d5549c0d96eb9d0bfb588f446862550e6f3dd845b88dde71538cb5",
+    "results/e0/splits/splits_leakage.md": "772c94aa8815ad4c7273bac4fcd784535e088840d73c49ad5739164c634c67ad",
     "results/e0/splits/splits_purge.csv": "a63b312ba15ac3c97b3fa5f2b5d35154df8ae8cba3fb4fbffe6afb1e0ac260aa",
-    "results/e0/splits/splits_purge.md": "724082a91d41d2f1f5805e46b5b4665480908669365f590929d4e01dab893358",
+    "results/e0/splits/splits_purge.md": "fd1a49a1f9f97a4733c86e46f855443c2df020c9a2d86c3dd95a7844baab657e",
     "results/e0/splits/splits_summary.csv": "0aa68d73313533fc61e4c0e7cae4ee1661a1b320af0097b41cdf51824b2578b3",
-    "results/e0/splits/splits_summary.md": "4428e84b5fc3606712ad7ea8699cec43204bbb07da2d919a10a9f7606133be5d"
+    "results/e0/splits/splits_summary.md": "894a4af3c241192cec7324069b157e48c606a79374b3dc6a5f524ea7144d2b77"
   },
   "params": {
     "seed": 20261130,
@@ -108,6 +109,6 @@
     }
   },
   "stage": "splits",
-  "started_utc": "2026-11-30T04:24:11+00:00",
+  "started_utc": "2026-11-30T07:14:27+00:00",
   "status": "ok"
 }
