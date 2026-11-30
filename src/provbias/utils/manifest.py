@@ -33,8 +33,10 @@ def _git(root: Path, *args: str) -> str | None:
 
 
 def git_state(root: Path) -> dict[str, Any]:
+    """Commit atual e se há arquivos VERSIONADOS modificados (arquivos novos não contam: as próprias
+    saídas de uma execução são arquivos novos e não alteram o código que a produziu)."""
     commit = _git(root, "rev-parse", "HEAD")
-    status = _git(root, "status", "--porcelain")
+    status = _git(root, "status", "--porcelain", "--untracked-files=no")
     return {
         "commit": commit,
         "dirty": None if status is None else bool(status),
@@ -94,6 +96,7 @@ class RunManifest:
     def __enter__(self) -> RunManifest:
         self._t0 = time.perf_counter()
         self._started = datetime.now(UTC).isoformat(timespec="seconds")
+        self._git_start = git_state(self.root)  # estado do código NO INÍCIO da execução
         return self
 
     def add_outputs(self, paths: list[Path]) -> None:
@@ -109,7 +112,8 @@ class RunManifest:
             "started_utc": self._started,
             "finished_utc": datetime.now(UTC).isoformat(timespec="seconds"),
             "duration_s": round(time.perf_counter() - self._t0, 2),
-            "git": git_state(self.root),
+            "git": self._git_start,
+            "git_dirty_at_end": git_state(self.root)["dirty"],
             "environment": environment(),
             "params": self.params,
             "inputs": _hash_paths(self.root, self.inputs),

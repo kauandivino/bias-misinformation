@@ -108,7 +108,7 @@ técnicas são registradas e o fold é reexecutado com a mesma semente.
 ## 7. Desvios
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
-| | (nenhum até o momento) | | |
+| 2026-11-30 | Ajuste técnico em `src/provbias/utils/manifest.py`: o estado do git passa a ser registrado no INÍCIO da execução e considera apenas arquivos versionados (antes, as próprias saídas novas marcavam a árvore como "suja"). | Registro de proveniência correto para as execuções confirmatórias. | Nenhum sobre dados, modelos, métricas ou decisões (o módulo só escreve `_run.json`). |
 
 ## 8. Congelamento
 Congelado em 30/11/2026 pelo assistente de pesquisa (Claude), por delegação explícita do discente
