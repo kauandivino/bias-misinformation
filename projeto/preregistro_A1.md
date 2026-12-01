@@ -56,7 +56,12 @@ TF-IDF, e cada item é pareado entre as representações.
    idênticos aos da revisão fixada (diferença máxima de 0,0). Mesmo assim, o carregamento usa o
    arquivo da revisão fixada (`use_safetensors: false`);
 4. extração dos embeddings (estágio DVC `embed_bertimbau`), que não lê rótulos;
-5. testes do código só com dados sintéticos (`tests/test_encoders_*.py`).
+5. testes do código só com dados sintéticos (`tests/test_encoders_*.py`);
+6. verificação pós-extração (`provbias embed-verify`), também sem rótulos. Ela confere a
+   integridade (rids, formas, valores finitos) e o alinhamento rid → linha. Para isso, recodifica
+   sozinhos 30 itens por nível (25 sorteados e os 5 mais longos) e compara com a linha armazenada:
+   a diferença relativa máxima foi de 5 × 10⁻⁷, contra cerca de 1 numa linha trocada. Resultado em
+   `results/encoders/bertimbau_base/embed_verify/`.
 
 Nenhum classificador foi treinado com rótulos reais sobre a nova representação antes do congelamento.
 

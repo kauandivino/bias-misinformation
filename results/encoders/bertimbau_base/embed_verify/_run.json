@@ -1,0 +1,62 @@
+{
+  "duration_s": 130.91,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-01T10:54:19+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "52361bd980b5bf56ac10078efcdaf46de7d42cc0",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210"
+  },
+  "notes": {
+    "max_rel_diff_last": 5.016354975850845e-07,
+    "ok": true
+  },
+  "outputs": {
+    "results/encoders/bertimbau_base/embed_verify/embed_verify.json": "23d0c08c94cbf2c6f83e1dac9f0b3ab646937d7d19333a42cb4b3ebf7d4e98f2"
+  },
+  "params": {
+    "e1.window_tokens": 12,
+    "encoders": {
+      "bertimbau_base": {
+        "batch_tokens": 4096,
+        "chunk_tokens": 250000,
+        "hf_id": "neuralmind/bert-base-portuguese-cased",
+        "levels": [
+          "L5",
+          "L6",
+          "L0",
+          "L4"
+        ],
+        "max_length": 512,
+        "num_threads": 4,
+        "pooling": "mean",
+        "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+        "store_layers": true,
+        "use_safetensors": false
+      }
+    },
+    "seed": 20261130
+  },
+  "stage": "embed-verify:bertimbau_base",
+  "started_utc": "2026-12-01T10:52:08+00:00",
+  "status": "ok"
+}

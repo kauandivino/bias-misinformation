@@ -1,0 +1,63 @@
+{
+  "levels": [
+    {
+      "finite": true,
+      "level": "L5",
+      "max_abs_diff_last": 4.76837158203125e-07,
+      "max_abs_diff_layers_f16": 0.00048828125,
+      "max_rel_diff_last": 5.016354975850845e-07,
+      "n": 32416,
+      "n_checked": 30,
+      "ok": true,
+      "rids_match_level_texts": true,
+      "rids_unique": true,
+      "shape_ok": true,
+      "share_truncated": 0.0
+    },
+    {
+      "finite": true,
+      "level": "L6",
+      "max_abs_diff_last": 4.76837158203125e-07,
+      "max_abs_diff_layers_f16": 0.00048828125,
+      "max_rel_diff_last": 4.2915016251754423e-07,
+      "n": 32513,
+      "n_checked": 30,
+      "ok": true,
+      "rids_match_level_texts": true,
+      "rids_unique": true,
+      "shape_ok": true,
+      "share_truncated": 0.0
+    },
+    {
+      "finite": true,
+      "level": "L0",
+      "max_abs_diff_last": 2.980232238769531e-07,
+      "max_abs_diff_layers_f16": 0.0001220703125,
+      "max_rel_diff_last": 2.9109057209097955e-07,
+      "n": 39927,
+      "n_checked": 30,
+      "ok": true,
+      "rids_match_level_texts": true,
+      "rids_unique": true,
+      "shape_ok": true,
+      "share_truncated": 0.03651664287324367
+    },
+    {
+      "finite": true,
+      "level": "L4",
+      "max_abs_diff_last": 2.384185791015625e-07,
+      "max_abs_diff_layers_f16": 0.000244140625,
+      "max_rel_diff_last": 2.706423174458905e-07,
+      "n": 39927,
+      "n_checked": 30,
+      "ok": true,
+      "rids_match_level_texts": true,
+      "rids_unique": true,
+      "shape_ok": true,
+      "share_truncated": 0.02970421018358504
+    }
+  ],
+  "ok": true,
+  "rel_tol": 0.0001,
+  "representation": "bertimbau_base"
+}
