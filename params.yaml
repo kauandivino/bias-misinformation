@@ -104,3 +104,20 @@ hypotheses:
   h2: {b_prov: B4, metric: auroc, support: 0.50, support_ci_low: 0.35, refute: 0.20}
   h3a: {metric: macro_f1, support: 0.15, refute: 0.05, min_per_class: 50}
   h3b: {alpha: 0.05, min_per_class: 50}
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A1 — detector linear sobre representações pré-treinadas CONGELADAS
+# (projeto/preregistro_A1.md). Congelado junto com projeto/preregistro_A1.yaml; mudanças depois do
+# congelamento são DESVIOS (registrar em projeto/preregistro_A1.md §7).
+# ------------------------------------------------------------------------------------------------
+encoders:
+  bertimbau_base:
+    hf_id: neuralmind/bert-base-portuguese-cased
+    revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa   # commit fixado no Hugging Face Hub
+    max_length: 512          # contexto máximo do modelo; mantém o início (96% dos textos L0 cabem inteiros)
+    pooling: mean            # média da última camada sobre posições não-pad (inclui [CLS]/[SEP])
+    levels: [L5, L6, L0, L4] # níveis da escada usados pela família (ordem = processamento; baratos primeiro)
+    batch_tokens: 4096       # lotes por orçamento de tokens (ordem de comprimento decrescente)
+    chunk_tokens: 250000     # granularidade dos pontos de retomada
+    num_threads: 4
+    store_layers: true       # médias de TODAS as camadas (float16): subproduto para o E4; não usado no A1

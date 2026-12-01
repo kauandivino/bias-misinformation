@@ -5,6 +5,7 @@
     python -m provbias audit              # Estudo 0: auditoria + corpus auditado
     python -m provbias splits             # protocolos de avaliação
     python -m provbias e1 | e2            # estudos confirmatórios (exigem pré-registro congelado)
+    python -m provbias embed              # embeddings congelados de um encoder (adendo A1)
 
 Cada estágio grava um manifesto ``results/<estudo>/_run_<estágio>.json``.
 """
@@ -86,6 +87,21 @@ def _cmd_splits(args, paths: Paths) -> None:
             run.note(k, v)
 
 
+def _cmd_embed(args, paths: Paths) -> None:
+    from provbias.encoders.embed import results_root, run_embed
+
+    params = load_params(paths)
+    manifest = results_root(paths, args.rep) / "embed" / "_run.json"
+    used = {"seed": params["seed"], "e1.window_tokens": params["e1"]["window_tokens"],
+            "encoders": {args.rep: params["encoders"][args.rep]}}
+    with RunManifest(paths.root, f"embed:{args.rep}", manifest, params=used,
+                     inputs=[paths.corpus, paths.splits]) as run:
+        outputs, notes = run_embed(paths, params, args.rep, levels=args.levels)
+        run.add_outputs(outputs)
+        for k, v in notes.items():
+            run.note(k, v)
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -141,6 +157,11 @@ def build_parser() -> argparse.ArgumentParser:
             s.add_argument("--scenario", default="main", choices=["main", "S1", "S2", "S3", "S4", "S5"],
                            help="análise principal ou de sensibilidade pré-registrada")
         s.set_defaults(func=_cmd_study)
+
+    e = sub.add_parser("embed", help="extrai embeddings congelados de um encoder (adendo A1; sem rótulos)")
+    e.add_argument("--rep", default="bertimbau_base", help="chave em params.yaml -> encoders")
+    e.add_argument("--levels", nargs="*", help="níveis da escada (padrão: os de params)")
+    e.set_defaults(func=_cmd_embed)
 
     sub.add_parser("prereg-hashes", help="imprime os valores para congelar projeto/preregistro.yaml"
                    ).set_defaults(func=_cmd_prereg_hashes)
