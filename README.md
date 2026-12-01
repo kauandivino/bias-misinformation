@@ -14,7 +14,7 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 | [reports/](reports/) · [research_notes/](research_notes/) | Revisão de literatura e notas de pesquisa |
 | [results/](results/) | Saídas versionadas (tabelas CSV/MD, figuras) com manifesto `_run.json` |
 
-## Estado atual (30/11/2026)
+## Estado atual (01/12/2026)
 
 - [x] Estrutura do pipeline (aquisição verificada por hash → build → auditoria → splits), DVC + manifestos
 - [x] **Estudo 0 (auditoria) executado** — ver [achados/2026-11-30_E0_auditoria.md](achados/2026-11-30_E0_auditoria.md)
@@ -22,6 +22,8 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] Biblioteca de avaliação (PSR, AUROC intrafonte, bootstrap estratificado, permutação intrafonte) validada em dados sintéticos com verdade conhecida
 - [x] Pré-registro de E1/E2 congelado (revisão da orientação pendente)
 - [x] **E1 e E2 executados (confirmatórios)** — ver [achados/2026-11-30_E1_E2_primeiros_resultados.md](achados/2026-11-30_E1_E2_primeiros_resultados.md)
+- [x] **Adendo A1: E1/E2 com embeddings congelados do BERTimbau-base (confirmatório, CPU)** — [projeto/preregistro_A1.md](projeto/preregistro_A1.md) · ver [achados/2026-12-01_A1_embeddings_congelados.md](achados/2026-12-01_A1_embeddings_congelados.md)
+- [ ] Ajuste fino de encoders (exige GPU; adendo futuro)
 - [ ] E3–E6
 
 ## Como reproduzir
@@ -46,7 +48,16 @@ python -m provbias audit     # Estudo 0 -> data/processed/corpus.parquet + resul
 python -m provbias splits    # protocolos -> data/processed/splits.parquet + results/e0/splits/
 python -m provbias e1        # exige pré-registro congelado (ou --exploratory)
 python -m provbias e2        # idem
+
+# Adendo A1 (embeddings congelados; pip install -e ".[encoders]", torch CPU)
+python -m provbias embed --rep bertimbau_base   # ≈6,5 h em 4 núcleos; não usa rótulos
+python -m provbias embed-verify                 # integridade e alinhamento item → linha
+python -m provbias a1-e1 && python -m provbias a1-e2   # exigem preregistro_A1.yaml congelado
+python -m provbias a1-compare && python -m provbias a1-consistency
 ```
+
+Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`
+sem `-s`: o `-f` força toda a cadeia a montante (inclusive a extração de embeddings).
 
 ```mermaid
 graph LR
