@@ -2756,6 +2756,184 @@ stages:
     outs:
     - path: results/encoders/bertimbau_base/compare
       hash: md5
-      md5: 096042c78f9d614ca302436e0a50a999.dir
-      size: 135108
+      md5: 45675f822bb607ae79e92fb7abd38128.dir
+      size: 135110
       nfiles: 14
+  a1_consistency:
+    cmd: python -m provbias a1-consistency
+    deps:
+    - path: data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      hash: md5
+      md5: f5548f73849d4fb96ff8127de9e233c0
+      size: 8793101
+    - path: data/processed/encoders/bertimbau_base/predictions/e2_S1.parquet
+      hash: md5
+      md5: bb30a0bcd4aed89c57bb222da60b08bb
+      size: 1616540
+    - path: data/processed/encoders/bertimbau_base/predictions/e2_S2.parquet
+      hash: md5
+      md5: 8b56407360c4bd9ce6701468ec585cf0
+      size: 1940851
+    - path: data/processed/encoders/bertimbau_base/predictions/e2_S3.parquet
+      hash: md5
+      md5: c96f0016d8f3bd3116439952c8869683
+      size: 1955768
+    - path: data/processed/encoders/bertimbau_base/predictions/e2_S4.parquet
+      hash: md5
+      md5: 5bd991b88d7ba28d54c6c3b43cc6ebff
+      size: 1856174
+    - path: data/processed/predictions/e2.parquet
+      hash: md5
+      md5: 596a44ca2ba0db12f0b30a799ffe58c3
+      size: 8809905
+    - path: data/processed/predictions/e2_S1.parquet
+      hash: md5
+      md5: 2b9987d55a2e4f9fcd40e3ab05e4c69e
+      size: 1616236
+    - path: data/processed/predictions/e2_S2.parquet
+      hash: md5
+      md5: 89de6e51905716cf0dad3a4bbb49e076
+      size: 1940123
+    - path: data/processed/predictions/e2_S3.parquet
+      hash: md5
+      md5: a9fe42f7b4ba773ad16ae86254114266
+      size: 1955027
+    - path: data/processed/predictions/e2_S4.parquet
+      hash: md5
+      md5: 600432a456124122ad87d8a5204b79ff
+      size: 1858966
+    - path: results/e2/main/e2_metrics_by_fold.csv
+      hash: md5
+      md5: 769f8e79440a8cecce798d2b232d64d1
+      size: 116854
+    - path: results/e2/sensitivity/S1/e2_metrics_by_fold.csv
+      hash: md5
+      md5: 5e1c6011065752a6af3d34caeb7a4267
+      size: 16339
+    - path: results/e2/sensitivity/S2/e2_metrics_by_fold.csv
+      hash: md5
+      md5: 43f6cc4e68c9a243fdb6d81aff79141c
+      size: 14795
+    - path: results/e2/sensitivity/S3/e2_metrics_by_fold.csv
+      hash: md5
+      md5: 0fd0179b2f0dc1c1085fb97ecc48dab8
+      size: 16292
+    - path: results/e2/sensitivity/S4/e2_metrics_by_fold.csv
+      hash: md5
+      md5: 7b0c596acddb44f9caff9c63c1bbf7d0
+      size: 16120
+    - path: results/encoders/bertimbau_base/e1/e1_by_fold.csv
+      hash: md5
+      md5: afea4741eca6dfa9c4e1be85dbce8253
+      size: 14206
+    - path: results/encoders/bertimbau_base/e2/main
+      hash: md5
+      md5: 3a47262fd7c10a4231888895833576d8.dir
+      size: 292991
+      nfiles: 23
+    - path: results/encoders/bertimbau_base/e2/sensitivity
+      hash: md5
+      md5: dd36255a5e20f808da33d0da68f34dce.dir
+      size: 206674
+      nfiles: 76
+    - path: src/provbias/checks
+      hash: md5
+      md5: f224532367c1b014ef7dea2035a9e42f.dir
+      size: 5550
+      nfiles: 2
+    params:
+      params.yaml:
+        a1:
+          representation: bertimbau_base
+          e1:
+            protocol: RG
+            estimator: svm
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+            tasks:
+            - task: prov5
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+              - L6
+            - task: prov5
+              variant: fake_only
+              levels:
+              - L0
+              - L4
+            - task: prov5
+              variant: true_only
+              levels:
+              - L0
+              - L4
+            - task: src6
+              variant: all
+              levels:
+              - L0
+              - L4
+            - task: pair:covid19br|fakewhatsapp_br
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+            - task: pair:mumin_pt|selau_pfn
+              variant: all
+              levels:
+              - L0
+              - L4
+          e2:
+            level: L0
+            protocols:
+            - R
+            - RG
+            - LODO
+            - LOPO
+            - WP
+            - IF
+            - T
+            models:
+            - B0
+            - B1
+            - B2
+            - B3
+            - B4
+            - F1
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            n_boot: 1000
+            provenance_baselines:
+            - B1
+            - B2
+            - B4
+            scenarios:
+            - S1
+            - S2
+            - S3
+            - S4
+            sensitivity:
+              protocols:
+              - RG
+              - LODO
+              models:
+              - B0
+              - B1
+              - B4
+              - F1
+          compare:
+            n_boot: 1000
+    outs:
+    - path: results/encoders/bertimbau_base/consistency
+      hash: md5
+      md5: a88cfe251da958a6d8d9f6cfadf62a66.dir
+      size: 10864
+      nfiles: 9
