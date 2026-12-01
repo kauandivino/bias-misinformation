@@ -1,0 +1,8 @@
+source,fake,true,total,pct_fake
+fakebr,3600,3600,7200,50.0
+covid19br,912,1986,2898,31.47
+fakewhatsapp_br,3301,3625,6926,47.66
+mumin_pt,1339,65,1404,95.37
+llm4br300,148,152,300,49.33
+selau_pfn,20478,2720,23198,88.27
+TOTAL,29778,12148,41926,71.03

@@ -1,0 +1,50 @@
+{
+  "duration_s": 228.85,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-01T17:58:21+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "3bb8d3063ee11c5023453f6015e188ba51e8bc66",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "configs/sources.lock.json": "89a0034ed3e25cec6f595dd22217e1535845253af3812fee899217135e4f8f41"
+  },
+  "notes": {
+    "dropped_null_text": [
+      "covid19br:00847"
+    ],
+    "n_rows": 41926
+  },
+  "outputs": {
+    "data/interim/corpus_raw.parquet": "e2923b5db40cc2f9701507392e069a574717330a43cb784e6ac9488c63a25a78",
+    "results/e0/build/build_counts.csv": "3dd9988e2a657baea6ae51bcb3b8c1a1ed054e1d5e0dacd9774e2e7cd5751e3f",
+    "results/e0/build/build_counts.md": "4ce4e8ad528fca8f2ea9aa187033210ca25c2ac74f253f6c785ad585957df8c9"
+  },
+  "params": {
+    "build.fakebr_text_version": "size_normalized",
+    "build.llm4br_text_field": "Texto_Original",
+    "build.pt_pt_publishers": [
+      "poligrafo.sapo.pt",
+      "observador.pt"
+    ]
+  },
+  "stage": "build",
+  "started_utc": "2026-12-01T17:54:32+00:00",
+  "status": "ok"
+}

@@ -92,8 +92,8 @@ stages:
       size: 33070711
     - path: results/e0/build
       hash: md5
-      md5: 7e4c2f935552cfdaff0733dc4d3baa76.dir
-      size: 2046
+      md5: b9cfd495f9635e8cbd73db1ae7c8331d.dir
+      size: 2050
       nfiles: 3
   audit:
     cmd: python -m provbias audit
