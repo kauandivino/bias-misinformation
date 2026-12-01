@@ -2934,6 +2934,6 @@ stages:
     outs:
     - path: results/encoders/bertimbau_base/consistency
       hash: md5
-      md5: a88cfe251da958a6d8d9f6cfadf62a66.dir
-      size: 10864
+      md5: 67a1c96c2c75ff4528ffe986d28cb4d8.dir
+      size: 10866
       nfiles: 9

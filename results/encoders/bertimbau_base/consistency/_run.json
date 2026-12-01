@@ -1,0 +1,168 @@
+{
+  "duration_s": 3.99,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-01T18:02:16+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "103e20964c55b0a4cbc4f4cd5284fc84415bb8af",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210"
+  },
+  "notes": {
+    "ok": true
+  },
+  "outputs": {
+    "results/encoders/bertimbau_base/consistency/consistency_e2.csv": "5cde38224195c8f1d5ba9ffb7a7477c1752b15699a3550322f0083ea95454ae2",
+    "results/encoders/bertimbau_base/consistency/consistency_e2.md": "06f0ee22f12342996d74df8d577798a970f3863764dff5d6569a1887dc366d52",
+    "results/encoders/bertimbau_base/consistency/consistency_report.md": "98c9e005aebab242c6d480212bcbd6a6484471bcd74508728cf9cd34ae493704",
+    "results/encoders/bertimbau_base/consistency/consistency_summary.json": "12b34da73b0c67a0319e6eddbd3582af66e3b558b4d44e4a6860e0cec20d726f",
+    "results/encoders/bertimbau_base/consistency/diagnostics_e1.csv": "9163cef8d721de151c05da83622ca283fc49374fbf4d7c14c1c9e088aef13084",
+    "results/encoders/bertimbau_base/consistency/diagnostics_e1.md": "ce230b1a881f470c071eb25b150c46394e5e6b7ede773b70242245c2291d4f2f",
+    "results/encoders/bertimbau_base/consistency/diagnostics_e2.csv": "8acbf00838028ea9b51644e53e5b17b115d82db449df6d59b3941e232693f08a",
+    "results/encoders/bertimbau_base/consistency/diagnostics_e2.md": "739415aa5773b84642fb63c1e38df56ac14c3ffddbf2bb1efbf023273e079360"
+  },
+  "params": {
+    "a1": {
+      "compare": {
+        "n_boot": 1000
+      },
+      "e1": {
+        "c_grid": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "class_map": {
+          "mumin_pt": "claims",
+          "selau_pfn": "claims"
+        },
+        "estimator": "svm",
+        "protocol": "RG",
+        "tasks": [
+          {
+            "levels": [
+              "L0",
+              "L4",
+              "L5",
+              "L6"
+            ],
+            "task": "prov5",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "fake_only"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "true_only"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "src6",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4",
+              "L5"
+            ],
+            "task": "pair:covid19br|fakewhatsapp_br",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "pair:mumin_pt|selau_pfn",
+            "variant": "all"
+          }
+        ]
+      },
+      "e2": {
+        "c_grid": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "level": "L0",
+        "models": [
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "F1"
+        ],
+        "n_boot": 1000,
+        "protocols": [
+          "R",
+          "RG",
+          "LODO",
+          "LOPO",
+          "WP",
+          "IF",
+          "T"
+        ],
+        "provenance_baselines": [
+          "B1",
+          "B2",
+          "B4"
+        ],
+        "scenarios": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "sensitivity": {
+          "models": [
+            "B0",
+            "B1",
+            "B4",
+            "F1"
+          ],
+          "protocols": [
+            "RG",
+            "LODO"
+          ]
+        }
+      },
+      "representation": "bertimbau_base"
+    }
+  },
+  "stage": "a1-consistency",
+  "started_utc": "2026-12-01T18:02:12+00:00",
+  "status": "ok"
+}
