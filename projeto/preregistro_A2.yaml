@@ -1,17 +1,34 @@
 # Estado máquina-legível do adendo A2 (lido por provbias.e4.common.require_frozen_a2).
-# Ao congelar: status frozen + commit + hashes (python -m provbias prereg-hashes --a2). Depois disso,
-# mudanças em projeto/preregistro_A2.md, params.yaml (a2, a1, hypotheses) ou nos artefatos abaixo são
-# DESVIOS (registrar em preregistro_A2.md §7).
-status: draft
+# CONGELADO: mudanças em projeto/preregistro_A2.md, params.yaml (a2, a1, hypotheses) ou nos artefatos
+# abaixo são DESVIOS (registrar em preregistro_A2.md §7).
+status: frozen
 addendum: A2
-frozen_utc: null
-frozen_commit: null
-frozen_by: null
+frozen_utc: "2026-12-01T22:33:44+00:00"
+frozen_commit: 87b74aceb4a419f3a6eb069546298574a0f6a7d9   # commit com o texto, os parâmetros e o código congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-01"
 advisor_review: "aval para prosseguir comunicado pelo discente em 2026-12-01; revisão formal do texto: pendente"
 base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
 base_addendum: {file: projeto/preregistro_A1.yaml, frozen_commit: a244d983653d9e2e6f18953a3fe475c78c8d01a5}
 representation: bertimbau_base
 studies: [a2-probe, a2-tension, a2-erasure, a2-cgrid, a2-report]
-corpus_sha256: null
-splits_sha256: null
-artifacts_sha256: {}
+corpus_sha256: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+splits_sha256: 2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210
+artifacts_sha256:
+  data/processed/embeddings/bertimbau_base/L0.npy: 66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0
+  data/processed/embeddings/bertimbau_base/L0_index.parquet: 3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45
+  data/processed/embeddings/bertimbau_base/L0_layers.npy: 7a75aadb1efce50836a71840422277fa113b672711606e4b74d7ad597bc784f6
+  data/processed/embeddings/bertimbau_base/L4.npy: f523780a837f0a57d42dfec63f8768bb12602e02b18ba47fc029ee44876a297f
+  data/processed/embeddings/bertimbau_base/L4_index.parquet: f8e6436b3ab3154c13188751cc81326068bb417d2645381b82d2f79267fa3c3e
+  data/processed/embeddings/bertimbau_base/L4_layers.npy: fb5242358e057717ee757d2c74c056623bf79747f3ae8e9507c75a6466df8aed
+  data/processed/embeddings/bertimbau_base/L5.npy: 25d1bcb3deabf06968e452f78cc7b79fd612e789059ec816ec1773fc7f2ef7be
+  data/processed/embeddings/bertimbau_base/L5_index.parquet: 382385d365f50bb6d4948a1b81c4b47e3c3979639d46aaabbfc0f8ea3e573bbf
+  data/processed/predictions/e2.parquet: 1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5
+  data/processed/encoders/bertimbau_base/predictions/e2.parquet: 5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c
+  results/e1/e1_details.json: c599882e3711a00db03b83626d923e8e873d3c42dc2f44a5c359b6aeb8c03e6c
+  results/encoders/bertimbau_base/e1/e1_details.json: 4d8ef521197469efebfae097648ec05e3a3ecdc87017671c0364f758fc8b5d39
+  results/encoders/bertimbau_base/e1/e1_by_fold.csv: a9c5381823f6b74c0094a80aefd5aeb09ecda1f3a0c09695c3e5fdc059094c6f
+  results/encoders/bertimbau_base/e1/e1_summary.csv: a5f36510e14dea9d81936409e001bb5558c95674428eaaba3d242633b3f21f8b
+  results/encoders/bertimbau_base/e1/hypotheses_e1.csv: bc7f5deca95cd2e7010e0cc076815f0348372eaac642d8e20f7c57e5f9f1cd1b
+  results/encoders/bertimbau_base/e2/main/e2_model_selection.csv: e8addf927552033127aeeca5e181becf825e81eb0ef958dd1d354491a4bf84a8
+  results/encoders/bertimbau_base/e2/main/hypotheses_e2.csv: 46f859390604dddb32dca182fd216f10a8a5e7a17476f2d481411705f95ea527
+  results/encoders/bertimbau_base/compare/compare_e2_detector.csv: 94db83026b13e43880050cfdce97c37733e1e40703f2551ca320d960741981bf
