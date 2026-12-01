@@ -86,8 +86,8 @@ def compare_e2(paths: Paths, fp: FamilyPaths, params: dict[str, Any], n_boot: in
             lo_t, hi_t = _ci(rep_v[REF])
             lo_e, hi_e = _ci(rep_v["emb"])
             lo_d, hi_d = _ci(rep_v["emb"] - rep_v[REF])
-            rows.append({"b_prov": prov, "metric": met, "psr_tfidf": val[REF], "tfidf_ci": f"[{lo_t:.3f}, {hi_t:.3f}]",
-                         "psr_emb": val["emb"], "emb_ci": f"[{lo_e:.3f}, {hi_e:.3f}]",
+            rows.append({"b_prov": prov, "metric": met, "psr_tfidf": val[REF], "tfidf_ci_low": lo_t,
+                         "tfidf_ci_high": hi_t, "psr_emb": val["emb"], "emb_ci_low": lo_e, "emb_ci_high": hi_e,
                          "diff": val["emb"] - val[REF], "diff_ci_low": lo_d, "diff_ci_high": hi_d})
     out["psr_rg"] = pd.DataFrame(rows)
     perf = []
@@ -164,6 +164,11 @@ def run_compare(paths: Paths, params: dict[str, Any]) -> tuple[list, dict]:
           + "\n## E2 — PSR no RG agrupado\n\n" + to_markdown(e2["psr_rg"])
           + "\n## E2 — desempenho\n\n" + to_markdown(e2["detector"])
           + "\n## E2 — queda RG → LODO (H3a)\n\n" + to_markdown(e2["h3a_drops"]))
+    from provbias.encoders.figures import compare_figures
+
+    e1_both = pd.concat([pd.read_csv(paths.results_for("e1") / "e1_summary.csv").assign(rep="TF-IDF"),
+                         pd.read_csv(fp.results_for("e1") / "e1_summary.csv").assign(rep="BERTimbau congelado")])
+    written += compare_figures(e1_both, e2["psr_rg"], e2["h3a_drops"], out_dir)
     rp = out_dir / "compare_report.md"
     rp.write_text(md, encoding="utf-8", newline="\n")
     written.append(rp)

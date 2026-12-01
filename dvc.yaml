@@ -237,10 +237,13 @@ stages:
       - results/e1/e1_by_fold.csv
       - data/processed/predictions/e2.parquet
       - results/encoders/bertimbau_base/e1/e1_by_fold.csv
+      - results/e1/e1_summary.csv
+      - results/encoders/bertimbau_base/e1/e1_summary.csv
       - data/processed/encoders/bertimbau_base/predictions/e2.parquet
       - projeto/preregistro_A1.yaml
       - src/provbias/encoders/compare.py
       - src/provbias/encoders/common.py
+      - src/provbias/encoders/figures.py
       - src/provbias/eval
     params:
       - seed
