@@ -21,6 +21,7 @@ Nenhum rótulo é lido aqui.
 
 from __future__ import annotations
 
+import shutil
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -67,9 +68,22 @@ def load_encoder(cfg: dict[str, Any], cache_dir: Path):
 
     torch.set_num_threads(int(cfg.get("num_threads", 4)))
     tok = AutoTokenizer.from_pretrained(cfg["hf_id"], revision=cfg["revision"], cache_dir=str(cache_dir))
-    model = AutoModel.from_pretrained(cfg["hf_id"], revision=cfg["revision"], cache_dir=str(cache_dir))
+    # use_safetensors=False: carrega o arquivo de pesos DA REVISÃO FIXADA. Sem isso, o transformers 5
+    # pode buscar um safetensors num ramo de conversão automática (refs/pr/N), fora da revisão fixada
+    # (verificado em 2026-12-01: pesos idênticos, diferença máxima 0,0; ver preregistro_A1 §2).
+    model = AutoModel.from_pretrained(cfg["hf_id"], revision=cfg["revision"], cache_dir=str(cache_dir),
+                                      use_safetensors=bool(cfg.get("use_safetensors", False)))
     model.eval()
     return tok, model
+
+
+def weights_sha256(cfg: dict[str, Any], cache_dir: Path) -> str:
+    """SHA-256 do arquivo de pesos efetivamente usado (registrado em meta.json)."""
+    from huggingface_hub import hf_hub_download
+
+    fname = "model.safetensors" if cfg.get("use_safetensors", False) else "pytorch_model.bin"
+    return sha256_file(Path(hf_hub_download(cfg["hf_id"], fname, revision=cfg["revision"],
+                                            cache_dir=str(cache_dir))))
 
 
 def token_lengths(tok, texts: list[str], max_length: int) -> np.ndarray:
@@ -138,7 +152,10 @@ class LevelResult:
     files: list[Path]
 
 
-def embed_level(tok, model, texts: pd.Series, out_dir: Path, level: str, cfg: dict[str, Any]) -> LevelResult:
+def embed_level(tok, model, texts: pd.Series, out_dir: Path, level: str, cfg: dict[str, Any],
+                parts_root: Path | None = None, cleanup: bool = True) -> LevelResult:
+    """Extrai um nível. Blocos de retomada ficam em ``parts_root/<nível>`` (fora das saídas do DVC) e
+    são apagados ao fim, depois da montagem verificada (``cleanup``)."""
     max_length = int(cfg["max_length"])
     store_layers = bool(cfg.get("store_layers", False))
     t0 = time.time()
@@ -147,7 +164,7 @@ def embed_level(tok, model, texts: pd.Series, out_dir: Path, level: str, cfg: di
     lengths = token_lengths(tok, tl, max_length)
     batches = plan_batches(lengths, max_length, int(cfg["batch_tokens"]))
     chunks = plan_chunks(batches, lengths, max_length, int(cfg["chunk_tokens"]))
-    parts = out_dir / "_parts" / level
+    parts = (parts_root or out_dir / "_parts") / level
     parts.mkdir(parents=True, exist_ok=True)
     total_tok = int(np.minimum(lengths, max_length).sum())
     log.info("%s: %d textos, %d tokens (trunc. %d), %d lotes, %d blocos", level, len(tl), total_tok,
@@ -192,6 +209,7 @@ def embed_level(tok, model, texts: pd.Series, out_dir: Path, level: str, cfg: di
                 layers_all[z["idx"]] = z["layers"]
     if np.isnan(last_all).any():
         raise RuntimeError(f"{level}: há itens sem embedding após a montagem")
+    out_dir.mkdir(parents=True, exist_ok=True)
     files = [out_dir / f"{level}.npy"]
     np.save(files[0], last_all)
     if layers_all is not None:
@@ -199,6 +217,8 @@ def embed_level(tok, model, texts: pd.Series, out_dir: Path, level: str, cfg: di
         np.save(files[-1], layers_all)
     index = pd.DataFrame({"rid": rids, "n_tokens": lengths, "truncated": lengths > max_length})
     files.append(write_parquet(index, out_dir / f"{level}_index.parquet"))
+    if cleanup:
+        shutil.rmtree(parts, ignore_errors=True)
     return LevelResult(level, len(tl), time.time() - t0, files)
 
 
@@ -211,14 +231,15 @@ def run_embed(paths: Paths, params: dict[str, Any], rep: str, levels: list[str] 
     levels = levels or list(cfg["levels"])
     out_dir = embeddings_dir(paths, rep)
     out_dir.mkdir(parents=True, exist_ok=True)
-    tok, model = load_encoder(cfg, paths.root / "models" / "hf_cache")
+    cache_dir = paths.root / "models" / "hf_cache"
+    tok, model = load_encoder(cfg, cache_dir)
     corpus, _ = load_inputs(paths)
     meta_path = out_dir / "meta.json"
     meta = read_json(meta_path) if meta_path.exists() else {"levels": {}}
     written, summary, timings = [], [], {}
     for level in levels:
         texts = level_texts(paths, params, level)
-        res = embed_level(tok, model, texts, out_dir, level, cfg)
+        res = embed_level(tok, model, texts, out_dir, level, cfg, parts_root=paths.interim / "embed_parts" / rep)
         idx = pd.read_parquet(out_dir / f"{level}_index.parquet")
         src = corpus.loc[idx["rid"], "source"].to_numpy()
         for s in sorted(set(src)):
@@ -232,6 +253,7 @@ def run_embed(paths: Paths, params: dict[str, Any], rep: str, levels: list[str] 
         log.info("%s concluído em %.1f min", level, res.seconds / 60)
     meta.update({
         "representation": rep, "hf_id": cfg["hf_id"], "revision": cfg["revision"],
+        "weights_sha256": weights_sha256(cfg, cache_dir),
         "max_length": int(cfg["max_length"]), "pooling": cfg["pooling"],
         "hidden_size": int(model.config.hidden_size), "num_layers": int(model.config.num_hidden_layers),
         "versions": {p: metadata.version(p) for p in ("torch", "transformers", "tokenizers")},

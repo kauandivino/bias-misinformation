@@ -66,13 +66,14 @@ def test_embed_level_resume_and_order(tiny, tmp_path):
     tok, model = tiny
     texts = _texts(40)
     cfg = {"max_length": 64, "batch_tokens": 120, "chunk_tokens": 150, "store_layers": True}
-    embed_level(tok, model, texts, tmp_path, "L0", cfg)
+    embed_level(tok, model, texts, tmp_path, "L0", cfg, cleanup=False)
     a = np.load(tmp_path / "L0.npy")
     a_layers = np.load(tmp_path / "L0_layers.npy")
     parts = sorted((tmp_path / "_parts" / "L0").glob("*.npz"))
     assert len(parts) > 2
     parts[1].unlink()  # simula interrupção: um bloco perdido
-    embed_level(tok, model, texts, tmp_path, "L0", cfg)
+    embed_level(tok, model, texts, tmp_path, "L0", cfg)  # retoma e, ao fim, apaga os blocos
+    assert not (tmp_path / "_parts" / "L0").exists()
     assert np.load(tmp_path / "L0.npy").tobytes() == a.tobytes()
     assert np.load(tmp_path / "L0_layers.npy").tobytes() == a_layers.tobytes()
     idx = pd.read_parquet(tmp_path / "L0_index.parquet")

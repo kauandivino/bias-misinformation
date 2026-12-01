@@ -166,3 +166,24 @@ stages:
         - data/processed/predictions/e2_${item}.parquet
         - results/e2/sensitivity/${item}:
             cache: false
+
+  # ---- Adendo A1: detector linear sobre representações pré-treinadas CONGELADAS.
+  # A extração não lê rótulos; os hashes das saídas são congelados em projeto/preregistro_A1.yaml.
+  embed_bertimbau:
+    cmd: python -m provbias embed --rep bertimbau_base
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - src/provbias/encoders/embed.py
+      - src/provbias/experiments/ladder.py
+      - src/provbias/experiments/common.py
+      - src/provbias/text
+      - src/provbias/utils
+    params:
+      - seed
+      - e1.window_tokens
+      - encoders.bertimbau_base
+    outs:
+      - data/processed/embeddings/bertimbau_base
+      - results/encoders/bertimbau_base/embed:
+          cache: false

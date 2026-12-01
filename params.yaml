@@ -114,6 +114,7 @@ encoders:
   bertimbau_base:
     hf_id: neuralmind/bert-base-portuguese-cased
     revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa   # commit fixado no Hugging Face Hub
+    use_safetensors: false   # pesos = pytorch_model.bin DESSA revisão (não um ramo de conversão refs/pr/N)
     max_length: 512          # contexto máximo do modelo; mantém o início (96% dos textos L0 cabem inteiros)
     pooling: mean            # média da última camada sobre posições não-pad (inclui [CLS]/[SEP])
     levels: [L5, L6, L0, L4] # níveis da escada usados pela família (ordem = processamento; baratos primeiro)
