@@ -150,3 +150,52 @@ a1:
       models: [B0, B1, B4, F1]
   compare:
     n_boot: 1000
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A2 — Estudo 4 (proveniência nas representações) com o BERTimbau CONGELADO + brechas do A1
+# (projeto/preregistro_A2.md). Congelado junto com projeto/preregistro_A2.yaml; mudanças depois do
+# congelamento são DESVIOS (registrar em projeto/preregistro_A2.md §7). Não há extração nova: usa as
+# médias por camada já salvas (*_layers.npy) e as predições/saídas congeladas do E1/E2 e do A1.
+# ------------------------------------------------------------------------------------------------
+a2:
+  representation: bertimbau_base
+  n_boot: 1000
+  probe:                         # E4.1 — sondas ridge por camada (0 = embeddings; 1–12 = transformer), RG
+    levels:
+      L0: [src6, prov5, genre3, pair, control, veracity, b4r, b2r]
+      L4: [src6, prov5, genre3, pair, control]
+    alpha_exponents: {start: -6.0, stop: 2.0, step: 0.5}   # alpha = soma dos pesos × 10^k (17 valores)
+    class_map: {mumin_pt: claims, selau_pfn: claims}       # = e1.class_map (prov5)
+    genre_groups:                # = splits.platform_groups; LLM4BR-300 fora (gênero misto)
+      news_article: [fakebr]
+      whatsapp_message: [covid19br, fakewhatsapp_br]
+      factcheck_claim: [mumin_pt, selau_pfn]
+    pair: [covid19br, fakewhatsapp_br]
+  erasure:                       # E4.3 — LEACE na representação do detector do A1 (L0, última camada)
+    level: L0
+    protocols: [RG, LODO]
+    c_grid: [0.01, 0.1, 1.0]     # = a1.e2.c_grid (pareamento exato com o detector original)
+    n_random: 5                  # sorteios do controle aleatório por fold (mesmo posto do condicional)
+    residual_protocols: [RG]     # sondas de fonte residual (dentro de cada classe de rótulo)
+    mlp: {hidden: 256, max_iter: 200}
+    mlp_variants: [orig, cond]
+    n_jobs: 4
+  tension:
+    t1_levels: [L0, L4]
+    t2_models: [F1, B1, B2, B4]
+  cgrid:                         # G1 — grade estendida para baixo; o resto idêntico ao A1
+    c_grid: [0.0001, 0.001, 0.01, 0.1, 1.0]
+    e1_tasks:                    # tarefas × níveis que decidem H1a–H1e
+      - {task: prov5, variant: all, levels: [L4, L5]}
+      - {task: prov5, variant: fake_only, levels: [L4]}
+      - {task: prov5, variant: true_only, levels: [L4]}
+      - {task: "pair:covid19br|fakewhatsapp_br", variant: all, levels: [L4]}
+      - {task: "pair:mumin_pt|selau_pfn", variant: all, levels: [L4]}
+    e2_protocols: [RG, LODO]
+    e2_models: [F1, B2, B4]
+    n_jobs: 4
+  criteria:
+    h5a_support: 0.30            # pré-projeto H5: seletividade da sonda de fonte >= 0,3 em alguma camada
+    h5a_refute: 0.05             # "seletividade ≈ 0"
+    control_max_macro_f1: 0.25   # validade da tarefa de controle (acaso ≈ 0,12–0,17)
+    h5b_delta: 0.02              # menor efeito diferencial de interesse (macro-F1)

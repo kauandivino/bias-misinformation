@@ -280,3 +280,83 @@ stages:
     outs:
       - results/encoders/bertimbau_base/consistency:
           cache: false
+
+  # ---- Adendo A2: Estudo 4 (proveniência nas representações) com o encoder CONGELADO + brechas do A1.
+  # Exigem projeto/preregistro_A2.yaml congelado. Só leem artefatos existentes (sem extração nova).
+  a2_probe:
+    cmd: python -m provbias a2-probe
+    deps: &a2_deps
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/embeddings/bertimbau_base
+      - data/processed/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - results/e1/e1_details.json
+      - results/encoders/bertimbau_base/e1
+      - results/encoders/bertimbau_base/e2/main
+      - results/encoders/bertimbau_base/compare
+      - projeto/preregistro_A2.yaml
+      - src/provbias/e4
+      - src/provbias/encoders
+      - src/provbias/experiments
+      - src/provbias/models
+      - src/provbias/eval
+      - src/provbias/utils
+      - src/provbias/config.py
+      - src/provbias/paths.py
+    params: &a2_params
+      - seed
+      - a1
+      - a2
+      - hypotheses
+      - e1.class_map
+    outs:
+      - data/processed/encoders/bertimbau_base/a2/probe
+      - results/encoders/bertimbau_base/a2/probe:
+          cache: false
+
+  a2_tension:
+    cmd: python -m provbias a2-tension
+    deps: *a2_deps
+    params: *a2_params
+    outs:
+      - data/processed/encoders/bertimbau_base/a2/tension
+      - results/encoders/bertimbau_base/a2/tension:
+          cache: false
+
+  a2_erasure:
+    cmd: python -m provbias a2-erasure
+    deps: *a2_deps
+    params: *a2_params
+    outs:
+      - data/processed/encoders/bertimbau_base/a2/erasure
+      - results/encoders/bertimbau_base/a2/erasure:
+          cache: false
+
+  a2_cgrid:
+    cmd: python -m provbias a2-cgrid
+    deps: *a2_deps
+    params: *a2_params
+    outs:
+      - data/processed/encoders/bertimbau_base/a2/cgrid
+      - results/encoders/bertimbau_base/a2/cgrid:
+          cache: false
+
+  a2_report:
+    cmd: python -m provbias a2-report
+    deps:
+      - results/encoders/bertimbau_base/a2/probe
+      - results/encoders/bertimbau_base/a2/tension
+      - results/encoders/bertimbau_base/a2/erasure
+      - results/encoders/bertimbau_base/a2/cgrid
+      - results/encoders/bertimbau_base/e1/hypotheses_e1.csv
+      - results/encoders/bertimbau_base/e2/main/hypotheses_e2.csv
+      - results/encoders/bertimbau_base/compare/compare_e2_detector.csv
+      - results/encoders/bertimbau_base/e1/e1_summary.csv
+      - projeto/preregistro_A2.yaml
+      - src/provbias/e4
+    params:
+      - a2
+    outs:
+      - results/encoders/bertimbau_base/a2/report:
+          cache: false

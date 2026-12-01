@@ -179,6 +179,41 @@ def _cmd_a1_consistency(args, paths: Paths) -> None:
             rm.note(k, v)
 
 
+A2_PARTS = {"a2-probe": "probe", "a2-tension": "tension", "a2-erasure": "erasure", "a2-cgrid": "cgrid",
+            "a2-report": "report"}
+
+
+def _cmd_a2(args, paths: Paths) -> None:
+    """Adendo A2 (Estudo 4 com o encoder congelado + brechas do A1)."""
+    from provbias.e4.common import a2_results, addendum_file, artifacts, require_frozen_a2
+
+    params = load_params(paths)
+    rep = params["a2"]["representation"]
+    exploratory = getattr(args, "exploratory", False)
+    mode = require_frozen_a2(paths, rep, study=args.cmd, allow_exploratory=exploratory)
+    part = A2_PARTS[args.cmd]
+    inputs = [paths.corpus, paths.splits, addendum_file(paths), *artifacts(paths, rep).values()]
+    used = {"seed": params["seed"], "a1": params["a1"], "a2": params["a2"], "hypotheses": params["hypotheses"],
+            "e1.class_map": params["e1"]["class_map"]}
+    with RunManifest(paths.root, f"{args.cmd}:{mode}", a2_results(paths, rep, part, exploratory) / "_run.json",
+                     params=used, inputs=inputs) as rm:
+        if part == "probe":
+            from provbias.e4.probes import run_probes as fn
+        elif part == "tension":
+            from provbias.e4.tension import run_tension as fn
+        elif part == "erasure":
+            from provbias.e4.erasure import run_erasure as fn
+        elif part == "cgrid":
+            from provbias.e4.cgrid import run_cgrid as fn
+        else:
+            from provbias.e4.report import run_report as fn
+        outputs, notes = fn(paths, params, exploratory=exploratory)
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+        log.info("A2 %s (%s): %s", part, mode, notes.get("decisions", ""))
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -256,8 +291,16 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("a1-consistency", help="Adendo A1: verificações de consistência com o TF-IDF (sem hipóteses)"
                    ).set_defaults(func=_cmd_a1_consistency)
 
+    for cmd, desc in (("a2-probe", "E4.1 sondagem por camada"), ("a2-tension", "tensão E1×E2 e brechas G2/G3"),
+                      ("a2-erasure", "E4.3 apagamento linear da fonte (LEACE)"),
+                      ("a2-cgrid", "brecha G1: grade de C estendida"), ("a2-report", "decisões do adendo A2")):
+        s = sub.add_parser(cmd, help=f"Adendo A2: {desc} (exige preregistro_A2.yaml congelado)")
+        s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
+        s.set_defaults(func=_cmd_a2)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
+    ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -286,6 +329,12 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
         print("embeddings_sha256:")
         for f in embedding_files(paths, args.rep):
             print(f"  {f.name}: {sha256_file(f)}")
+    if args.a2:
+        from provbias.e4.common import artifacts
+
+        print("artifacts_sha256:")
+        for name, f in artifacts(paths, load_params(paths)["a2"]["representation"]).items():
+            print(f"  {name}: {sha256_file(f)}")
 
 
 def main(argv: list[str] | None = None) -> None:

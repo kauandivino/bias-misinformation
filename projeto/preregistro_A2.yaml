@@ -1,0 +1,17 @@
+# Estado máquina-legível do adendo A2 (lido por provbias.e4.common.require_frozen_a2).
+# Ao congelar: status frozen + commit + hashes (python -m provbias prereg-hashes --a2). Depois disso,
+# mudanças em projeto/preregistro_A2.md, params.yaml (a2, a1, hypotheses) ou nos artefatos abaixo são
+# DESVIOS (registrar em preregistro_A2.md §7).
+status: draft
+addendum: A2
+frozen_utc: null
+frozen_commit: null
+frozen_by: null
+advisor_review: "aval para prosseguir comunicado pelo discente em 2026-12-01; revisão formal do texto: pendente"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addendum: {file: projeto/preregistro_A1.yaml, frozen_commit: a244d983653d9e2e6f18953a3fe475c78c8d01a5}
+representation: bertimbau_base
+studies: [a2-probe, a2-tension, a2-erasure, a2-cgrid, a2-report]
+corpus_sha256: null
+splits_sha256: null
+artifacts_sha256: {}
