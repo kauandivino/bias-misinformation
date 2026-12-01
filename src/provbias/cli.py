@@ -164,6 +164,21 @@ def _cmd_a1(args, paths: Paths) -> None:
             log.info("Decisões (%s): %s", rep, h_notes.get("decisions"))
 
 
+def _cmd_a1_consistency(args, paths: Paths) -> None:
+    """Verificações de consistência do A1 (pareamento, baselines idênticos, mesmas reamostras)."""
+    from provbias.checks.a1_consistency import run_consistency
+    from provbias.encoders.common import FamilyPaths
+
+    params = load_params(paths)
+    fp = FamilyPaths(paths.root, rep=params["a1"]["representation"])
+    with RunManifest(paths.root, "a1-consistency", fp.results_for("consistency") / "_run.json",
+                     params={"a1": params["a1"]}, inputs=[paths.corpus, paths.splits]) as rm:
+        outputs, notes = run_consistency(paths, params)
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -237,6 +252,9 @@ def build_parser() -> argparse.ArgumentParser:
             s.add_argument("--scenario", default="main", choices=["main", "S1", "S2", "S3", "S4"],
                            help="análise principal ou sensibilidade pré-registrada no A1")
         s.set_defaults(func=_cmd_a1)
+
+    sub.add_parser("a1-consistency", help="Adendo A1: verificações de consistência com o TF-IDF (sem hipóteses)"
+                   ).set_defaults(func=_cmd_a1_consistency)
 
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")

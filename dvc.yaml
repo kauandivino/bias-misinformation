@@ -252,3 +252,31 @@ stages:
     outs:
       - results/encoders/bertimbau_base/compare:
           cache: false
+
+  a1_consistency:              # verificação (não testa hipóteses): pareamento e baselines idênticos ao TF-IDF
+    cmd: python -m provbias a1-consistency
+    deps:
+      - data/processed/predictions/e2.parquet
+      - data/processed/predictions/e2_S1.parquet
+      - data/processed/predictions/e2_S2.parquet
+      - data/processed/predictions/e2_S3.parquet
+      - data/processed/predictions/e2_S4.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2_S1.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2_S2.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2_S3.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2_S4.parquet
+      - results/e2/main/e2_metrics_by_fold.csv
+      - results/e2/sensitivity/S1/e2_metrics_by_fold.csv
+      - results/e2/sensitivity/S2/e2_metrics_by_fold.csv
+      - results/e2/sensitivity/S3/e2_metrics_by_fold.csv
+      - results/e2/sensitivity/S4/e2_metrics_by_fold.csv
+      - results/encoders/bertimbau_base/e1/e1_by_fold.csv
+      - results/encoders/bertimbau_base/e2/main
+      - results/encoders/bertimbau_base/e2/sensitivity
+      - src/provbias/checks
+    params:
+      - a1
+    outs:
+      - results/encoders/bertimbau_base/consistency:
+          cache: false

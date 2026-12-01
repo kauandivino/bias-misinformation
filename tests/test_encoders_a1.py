@@ -86,6 +86,15 @@ def test_family_end_to_end_and_compare(project):
     assert set(summary["psr_b4_auroc"]) == {"tfidf", "emb", "diff", "ci"}
     e1c = pd.read_csv(fp.results_for("compare") / "compare_e1.csv")
     assert (e1c["folds"] == 3).all()
+
+    # consistência: mesmas chaves, B0/B1/B3 idênticos e mesmos IC (mesmas reamostras) em todo cenário
+    from provbias.checks.a1_consistency import run_consistency
+
+    run_e2(paths, params, scenario="S1")
+    _, notes = run_consistency(paths, params)
+    assert notes["ok"]
+    c = pd.read_csv(fp.results_for("consistency") / "consistency_e2.csv")
+    assert set(c["scenario"]) == {"main", "S1"} and c["ok"].all()
     # a base intocada do TF-IDF continua onde estava
     assert (paths.root / "results" / "e1" / "e1_by_fold.csv").exists()
 

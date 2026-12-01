@@ -156,6 +156,7 @@ fold é reexecutado com a mesma semente.
 
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
+| 2026-12-01 | Adição, depois do congelamento, da verificação de consistência prevista em §2.2 como código versionado: comando `provbias a1-consistency`, pacote `provbias.checks` e estágio DVC `a1_consistency`. Ela confere chaves pareadas, B0/B1/B3 idênticos e os mesmos IC por fold em todos os cenários, e resume os avisos de convergência e o C escolhido. | Tornar a verificação rastreável (manifesto) em vez de feita à mão. O pacote fica fora de `provbias.encoders` para não alterar as dependências dos estágios congelados. | Nenhum sobre dados, modelos, métricas ou decisões: só lê as saídas já produzidas. |
 
 ## 8. Congelamento
 
