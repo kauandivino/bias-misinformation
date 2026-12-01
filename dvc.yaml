@@ -187,3 +187,65 @@ stages:
       - data/processed/embeddings/bertimbau_base
       - results/encoders/bertimbau_base/embed:
           cache: false
+
+  a1_e1:
+    cmd: python -m provbias a1-e1
+    deps: &a1_deps
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/embeddings/bertimbau_base
+      - projeto/preregistro_A1.yaml
+      - src/provbias/encoders
+      - src/provbias/experiments
+      - src/provbias/models
+      - src/provbias/eval
+      - src/provbias/text
+      - src/provbias/utils
+      - src/provbias/config.py
+      - src/provbias/paths.py
+    params: &a1_params
+      - seed
+      - a1
+      - hypotheses
+    outs:
+      - results/encoders/bertimbau_base/e1:
+          cache: false
+
+  a1_e2:
+    cmd: python -m provbias a1-e2
+    deps: *a1_deps
+    params: *a1_params
+    outs:
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - results/encoders/bertimbau_base/e2/main:
+          cache: false
+
+  a1_e2_sensitivity:
+    foreach: [S1, S2, S3, S4]
+    do:
+      cmd: python -m provbias a1-e2 --scenario ${item}
+      deps: *a1_deps
+      params: *a1_params
+      outs:
+        - data/processed/encoders/bertimbau_base/predictions/e2_${item}.parquet
+        - results/encoders/bertimbau_base/e2/sensitivity/${item}:
+            cache: false
+
+  a1_compare:
+    cmd: python -m provbias a1-compare
+    deps:
+      - results/e1/e1_by_fold.csv
+      - data/processed/predictions/e2.parquet
+      - results/encoders/bertimbau_base/e1/e1_by_fold.csv
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - projeto/preregistro_A1.yaml
+      - src/provbias/encoders/compare.py
+      - src/provbias/encoders/common.py
+      - src/provbias/eval
+    params:
+      - seed
+      - a1
+      - hypotheses.h3a
+    outs:
+      - results/encoders/bertimbau_base/compare:
+          cache: false

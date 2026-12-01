@@ -20,7 +20,10 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Experimentos com transformers (E2+ com encoders/LLMs). Instalar apenas onde houver GPU.
+# Embeddings congelados em CPU (adendo A1). Versões exatas usadas: configs/env-encoders.txt.
+# Torch CPU: pip install torch --index-url https://download.pytorch.org/whl/cpu
+encoders = ["torch>=2.6", "transformers>=5", "huggingface_hub>=1"]
+# Ajuste fino de encoders/LLMs (GPU).
 nlp = ["torch>=2.2", "transformers>=4.40", "datasets>=2.18", "accelerate>=0.30", "peft>=0.10"]
 # Orquestração do pipeline com cache e lock de hashes.
 pipeline = ["dvc>=3.50"]

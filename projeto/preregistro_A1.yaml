@@ -1,0 +1,9 @@
+# Estado máquina-legível do adendo A1 (lido por provbias.encoders.common.require_frozen_addendum).
+# CONGELADO: mudanças em projeto/preregistro_A1.md, params.yaml (encoders.bertimbau_base, a1,
+# hypotheses) ou nos arquivos com os hashes abaixo são DESVIOS (registrar em preregistro_A1.md §7).
+status: draft
+addendum: A1
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+representation: bertimbau_base
+studies: [a1-e1, a1-e2, a1-compare]
+advisor_review: pending

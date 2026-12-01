@@ -6,6 +6,7 @@
     python -m provbias splits             # protocolos de avaliação
     python -m provbias e1 | e2            # estudos confirmatórios (exigem pré-registro congelado)
     python -m provbias embed              # embeddings congelados de um encoder (adendo A1)
+    python -m provbias a1-e1 | a1-e2 | a1-compare   # análises do adendo A1 (exigem A1 congelado)
 
 Cada estágio grava um manifesto ``results/<estudo>/_run_<estágio>.json``.
 """
@@ -102,6 +103,51 @@ def _cmd_embed(args, paths: Paths) -> None:
             run.note(k, v)
 
 
+def _cmd_a1(args, paths: Paths) -> None:
+    """Adendo A1: E1/E2 com embeddings congelados e a comparação pareada com o TF-IDF."""
+    from provbias.encoders.common import FamilyPaths, embedding_files, require_frozen_addendum
+    from provbias.experiments.common import e2_out_dir, results_dir
+    from provbias.experiments.hypotheses import evaluate_e1, evaluate_e2
+
+    params = load_params(paths)
+    rep = params["a1"]["representation"]
+    fp = FamilyPaths(paths.root, rep=rep)
+    exploratory = getattr(args, "exploratory", False)
+    scenario = getattr(args, "scenario", "main")
+    mode = require_frozen_addendum(paths, "A1", study=args.cmd, rep=rep, allow_exploratory=exploratory)
+    if args.cmd == "a1-e1":
+        out_dir = results_dir(fp, "e1", exploratory)
+    elif args.cmd == "a1-e2":
+        out_dir = e2_out_dir(fp, exploratory, scenario)
+    else:
+        out_dir = fp.results_for("compare")
+    inputs = [paths.corpus, paths.splits, paths.root / "projeto" / "preregistro_A1.yaml",
+              *embedding_files(paths, rep)]
+    used = {"seed": params["seed"], "a1": params["a1"], "hypotheses": params["hypotheses"]}
+    with RunManifest(paths.root, f"{args.cmd}:{mode}:{scenario}", out_dir / "_run.json", params=used,
+                     inputs=inputs) as rm:
+        if args.cmd == "a1-e1":
+            from provbias.encoders.e1 import run_e1_family
+
+            outputs, notes = run_e1_family(paths, params, exploratory=exploratory)
+            h_out, h_notes = evaluate_e1(fp, params, exploratory=exploratory)
+        elif args.cmd == "a1-e2":
+            from provbias.encoders.e2 import run_e2_family
+
+            outputs, notes = run_e2_family(paths, params, exploratory=exploratory, scenario=scenario)
+            h_out, h_notes = evaluate_e2(fp, params, exploratory=exploratory, scenario=scenario)
+        else:
+            from provbias.encoders.compare import run_compare
+
+            outputs, notes = run_compare(paths, params)
+            h_out, h_notes = [], {}
+        rm.add_outputs(outputs + h_out)
+        for k, v in {**notes, **h_notes}.items():
+            rm.note(k, v)
+        if h_notes:
+            log.info("Decisões (%s): %s", rep, h_notes.get("decisions"))
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -163,8 +209,19 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--levels", nargs="*", help="níveis da escada (padrão: os de params)")
     e.set_defaults(func=_cmd_embed)
 
-    sub.add_parser("prereg-hashes", help="imprime os valores para congelar projeto/preregistro.yaml"
-                   ).set_defaults(func=_cmd_prereg_hashes)
+    for cmd, desc in (("a1-e1", "E1 com embeddings congelados"), ("a1-e2", "E2 com embeddings congelados"),
+                      ("a1-compare", "comparação pareada TF-IDF × embeddings (descritiva)")):
+        s = sub.add_parser(cmd, help=f"Adendo A1: {desc} (exige preregistro_A1.yaml congelado)")
+        if cmd != "a1-compare":
+            s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
+        if cmd == "a1-e2":
+            s.add_argument("--scenario", default="main", choices=["main", "S1", "S2", "S3", "S4"],
+                           help="análise principal ou sensibilidade pré-registrada no A1")
+        s.set_defaults(func=_cmd_a1)
+
+    ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
+    ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
+    ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
 
@@ -182,6 +239,16 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
     print(f"frozen_commit: {g['commit']}")
     print(f"corpus_sha256: {sha256_file(paths.corpus)}")
     print(f"splits_sha256: {sha256_file(paths.splits)}")
+    if args.rep:
+        from provbias.encoders.common import embedding_files
+        from provbias.encoders.embed import embeddings_dir
+        from provbias.utils.io import read_json
+
+        meta = read_json(embeddings_dir(paths, args.rep) / "meta.json")
+        print(f"weights_sha256: {meta['weights_sha256']}")
+        print("embeddings_sha256:")
+        for f in embedding_files(paths, args.rep):
+            print(f"  {f.name}: {sha256_file(f)}")
 
 
 def main(argv: list[str] | None = None) -> None:

@@ -1,0 +1,11 @@
+# Versões exatas do ambiente da extração de embeddings e das análises do adendo A1 (Python 3.12.10, Windows, CPU)
+huggingface_hub==2.5.0
+numpy==2.5.5
+pandas==3.1.1
+pyarrow==26.0.1
+safetensors==0.8.0
+scikit-learn==1.9.1
+scipy==1.18.1
+tokenizers==0.23.3
+torch==2.15.0+cpu
+transformers==5.24.1

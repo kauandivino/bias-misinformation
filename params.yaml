@@ -122,3 +122,31 @@ encoders:
     chunk_tokens: 250000     # granularidade dos pontos de retomada
     num_threads: 4
     store_layers: true       # médias de TODAS as camadas (float16): subproduto para o E4; não usado no A1
+
+a1:
+  representation: bertimbau_base
+  e1:                            # mesmo protocolo/tarefas do E1; só níveis com embeddings (L1–L3 fora: custo)
+    protocol: RG
+    estimator: svm               # LinearSVC (class_weight=balanced), como no E1
+    c_grid: [0.01, 0.1, 1.0]     # grade da representação densa padronizada (fixada a priori)
+    class_map: {mumin_pt: claims, selau_pfn: claims}
+    tasks:
+      - {task: prov5, variant: all, levels: [L0, L4, L5, L6]}
+      - {task: prov5, variant: fake_only, levels: [L0, L4]}
+      - {task: prov5, variant: true_only, levels: [L0, L4]}
+      - {task: src6, variant: all, levels: [L0, L4]}
+      - {task: "pair:covid19br|fakewhatsapp_br", variant: all, levels: [L0, L4, L5]}
+      - {task: "pair:mumin_pt|selau_pfn", variant: all, levels: [L0, L4]}
+  e2:
+    level: L0                    # o detector do E2 usa o texto bruto, como no E2 original
+    protocols: [R, RG, LODO, LOPO, WP, IF, T]
+    models: [B0, B1, B2, B3, B4, F1]
+    c_grid: [0.01, 0.1, 1.0]     # regressão logística balanceada; detector, B2 e B4
+    n_boot: 1000
+    provenance_baselines: [B1, B2, B4]
+    scenarios: [S1, S2, S3, S4]  # S5 excluído (ver preregistro_A1 §2)
+    sensitivity:
+      protocols: [RG, LODO]
+      models: [B0, B1, B4, F1]
+  compare:
+    n_boot: 1000
