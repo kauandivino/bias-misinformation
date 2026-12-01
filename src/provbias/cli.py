@@ -103,6 +103,22 @@ def _cmd_embed(args, paths: Paths) -> None:
             run.note(k, v)
 
 
+def _cmd_embed_verify(args, paths: Paths) -> None:
+    from provbias.encoders.embed import results_root
+    from provbias.encoders.verify import run_verify
+
+    params = load_params(paths)
+    manifest = results_root(paths, args.rep) / "embed_verify" / "_run.json"
+    used = {"seed": params["seed"], "e1.window_tokens": params["e1"]["window_tokens"],
+            "encoders": {args.rep: params["encoders"][args.rep]}}
+    with RunManifest(paths.root, f"embed-verify:{args.rep}", manifest, params=used,
+                     inputs=[paths.corpus, paths.splits]) as run:
+        outputs, notes = run_verify(paths, params, args.rep)
+        run.add_outputs(outputs)
+        for k, v in notes.items():
+            run.note(k, v)
+
+
 def _cmd_a1(args, paths: Paths) -> None:
     """Adendo A1: E1/E2 com embeddings congelados e a comparação pareada com o TF-IDF."""
     from provbias.encoders.common import FamilyPaths, embedding_files, require_frozen_addendum
@@ -208,6 +224,9 @@ def build_parser() -> argparse.ArgumentParser:
     e.add_argument("--rep", default="bertimbau_base", help="chave em params.yaml -> encoders")
     e.add_argument("--levels", nargs="*", help="níveis da escada (padrão: os de params)")
     e.set_defaults(func=_cmd_embed)
+    ev = sub.add_parser("embed-verify", help="confere integridade e alinhamento rid→linha dos embeddings (sem rótulos)")
+    ev.add_argument("--rep", default="bertimbau_base", help="chave em params.yaml -> encoders")
+    ev.set_defaults(func=_cmd_embed_verify)
 
     for cmd, desc in (("a1-e1", "E1 com embeddings congelados"), ("a1-e2", "E2 com embeddings congelados"),
                       ("a1-compare", "comparação pareada TF-IDF × embeddings (descritiva)")):

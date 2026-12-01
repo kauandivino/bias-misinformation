@@ -81,3 +81,19 @@ def test_embed_level_resume_and_order(tiny, tmp_path):
     for i in (0, 17, 39):
         alone, _ = encode_batch(tok, model, [texts.iloc[i]], 64, store_layers=False)
         np.testing.assert_allclose(a[i], alone[0], atol=1e-5)
+
+
+def test_verify_detects_misaligned_rows(tiny, tmp_path):
+    from provbias.encoders.verify import verify_level
+
+    tok, model = tiny
+    texts = _texts(30)
+    cfg = {"max_length": 64, "batch_tokens": 200, "chunk_tokens": 400, "store_layers": True}
+    embed_level(tok, model, texts, tmp_path, "L0", cfg)
+    r = verify_level(tok, model, texts, tmp_path, "L0", 64, np.random.default_rng(0), n_sample=30, n_longest=0)
+    assert r["ok"] and r["max_rel_diff_last"] < 1e-5 and r["rids_match_level_texts"]
+    x = np.load(tmp_path / "L0.npy")
+    x[[3, 4]] = x[[4, 3]]  # duas linhas trocadas (rid → linha errado)
+    np.save(tmp_path / "L0.npy", x)
+    r = verify_level(tok, model, texts, tmp_path, "L0", 64, np.random.default_rng(0), n_sample=30, n_longest=0)
+    assert not r["ok"] and r["max_rel_diff_last"] > 1e-2

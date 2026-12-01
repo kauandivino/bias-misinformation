@@ -1320,3 +1320,66 @@ stages:
       md5: b3e71b75db2fb7a0a5a655c0de03b252.dir
       size: 50611
       nfiles: 17
+  embed_bertimbau:
+    cmd: python -m provbias embed --rep bertimbau_base
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: src/provbias/encoders/embed.py
+      hash: md5
+      md5: a4a8067faeafa9df5fccb73eac854ead
+      size: 13570
+    - path: src/provbias/experiments/common.py
+      hash: md5
+      md5: dfc03545a167df6442ad424f059af331
+      size: 1641
+    - path: src/provbias/experiments/ladder.py
+      hash: md5
+      md5: b684125ec84a4d9a2fe2357b0e0cff12
+      size: 2709
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e1.window_tokens: 12
+        encoders.bertimbau_base:
+          hf_id: neuralmind/bert-base-portuguese-cased
+          revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+          use_safetensors: false
+          max_length: 512
+          pooling: mean
+          levels:
+          - L5
+          - L6
+          - L0
+          - L4
+          batch_tokens: 4096
+          chunk_tokens: 250000
+          num_threads: 4
+          store_layers: true
+        seed: 20261130
+    outs:
+    - path: data/processed/embeddings/bertimbau_base
+      hash: md5
+      md5: d5f7192f53d7474a1a98d10ab71027ec.dir
+      size: 3336996989
+      nfiles: 13
+    - path: results/encoders/bertimbau_base/embed
+      hash: md5
+      md5: ea517be5044438fe1714fae523f09b05.dir
+      size: 5733
+      nfiles: 3

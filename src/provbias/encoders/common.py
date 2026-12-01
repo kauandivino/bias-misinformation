@@ -53,7 +53,8 @@ def addendum_path(paths: Paths, addendum: str) -> Path:
 def embedding_files(paths: Paths, rep: str) -> list[Path]:
     """Matrizes e índices usados pela análise (não inclui as médias por camada, que o A1 não usa)."""
     d = paths.root / "data" / "processed" / "embeddings" / rep
-    return sorted([*d.glob("L*.npy"), *d.glob("L*_index.parquet")], key=lambda p: p.name)
+    mats = [p for p in d.glob("L*.npy") if not p.stem.endswith("_layers")]
+    return sorted([*mats, *d.glob("L*_index.parquet")], key=lambda p: p.name)
 
 
 def require_frozen_addendum(paths: Paths, addendum: str, study: str, rep: str,

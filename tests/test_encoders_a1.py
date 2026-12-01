@@ -32,6 +32,7 @@ def _embeddings(paths, levels=("L0", "L4")):
     for lv in levels:
         x = np.hstack([2 * src, 0.8 * lab, rng.normal(size=(len(corpus), 12))]).astype(np.float32)
         np.save(d / f"{lv}.npy", x)
+        np.save(d / f"{lv}_layers.npy", np.stack([x, x], axis=1).astype(np.float16))  # subproduto (E4)
         pd.DataFrame({"rid": corpus["rid"], "n_tokens": 20, "truncated": False}).to_parquet(
             d / f"{lv}_index.parquet", index=False)
 
@@ -108,7 +109,10 @@ def test_b4_same_permutation_as_tfidf(project):
 def test_addendum_gate(project):
     paths, params = project
     (paths.root / "projeto").mkdir()
-    emb = {f.name: sha256_file(f) for f in embedding_files(paths, REP)}
+    files = embedding_files(paths, REP)
+    # só as matrizes e os índices usados pela análise; as médias por camada (E4) ficam de fora
+    assert [f.name for f in files] == ["L0.npy", "L0_index.parquet", "L4.npy", "L4_index.parquet"]
+    emb = {f.name: sha256_file(f) for f in files}
     pr = {"status": "draft", "studies": ["a1-e1", "a1-e2", "a1-compare"],
           "corpus_sha256": sha256_file(paths.corpus), "splits_sha256": sha256_file(paths.splits),
           "embeddings_sha256": emb}

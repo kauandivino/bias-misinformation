@@ -1,0 +1,91 @@
+{
+  "duration_s": 23311.28,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-01T10:28:49+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "85d228d9d1001f23a24b21829197299e07b01f0e",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210"
+  },
+  "notes": {
+    "levels": {
+      "L0": 39927,
+      "L4": 39927,
+      "L5": 32416,
+      "L6": 32513
+    },
+    "minutes": {
+      "L0": 174.5,
+      "L4": 163.4,
+      "L5": 27.0,
+      "L6": 22.6
+    },
+    "versions": {
+      "tokenizers": "0.23.3",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.24.1"
+    }
+  },
+  "outputs": {
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "data/processed/embeddings/bertimbau_base/L0_layers.npy": "7a75aadb1efce50836a71840422277fa113b672711606e4b74d7ad597bc784f6",
+    "data/processed/embeddings/bertimbau_base/L4.npy": "f523780a837f0a57d42dfec63f8768bb12602e02b18ba47fc029ee44876a297f",
+    "data/processed/embeddings/bertimbau_base/L4_index.parquet": "f8e6436b3ab3154c13188751cc81326068bb417d2645381b82d2f79267fa3c3e",
+    "data/processed/embeddings/bertimbau_base/L4_layers.npy": "fb5242358e057717ee757d2c74c056623bf79747f3ae8e9507c75a6466df8aed",
+    "data/processed/embeddings/bertimbau_base/L5.npy": "25d1bcb3deabf06968e452f78cc7b79fd612e789059ec816ec1773fc7f2ef7be",
+    "data/processed/embeddings/bertimbau_base/L5_index.parquet": "382385d365f50bb6d4948a1b81c4b47e3c3979639d46aaabbfc0f8ea3e573bbf",
+    "data/processed/embeddings/bertimbau_base/L5_layers.npy": "e65a8bde8e35abdd4ce1019ac838d49ef280b789486c13b0bce92b2006b7d491",
+    "data/processed/embeddings/bertimbau_base/L6.npy": "08358858e2914847ad576115718ecea05e2bc4127426c0677726b33132b73674",
+    "data/processed/embeddings/bertimbau_base/L6_index.parquet": "099fa273c72febfd9530e3265e36b58d95137a2f9c09f0201c19532bc40c9087",
+    "data/processed/embeddings/bertimbau_base/L6_layers.npy": "88db1bcd8c6ff03034dc69895ce2d50a4588a81364b01a0dcdb0c28daf4a73c7",
+    "data/processed/embeddings/bertimbau_base/meta.json": "acc24be347d99cd91aec4bbae08351163c0c043e8009e42eb817ff0b7c4c85dc",
+    "results/encoders/bertimbau_base/embed/embed_coverage.csv": "cb12374d7acb0d50c5f1a9f595ae27ad4a087778aa138684a4c5e808a992b4b5",
+    "results/encoders/bertimbau_base/embed/embed_coverage.md": "a181a5d1ed869a57abafaaabfd3cf5737c7309e37eef73c2056ea51ba1cd1605"
+  },
+  "params": {
+    "e1.window_tokens": 12,
+    "encoders": {
+      "bertimbau_base": {
+        "batch_tokens": 4096,
+        "chunk_tokens": 250000,
+        "hf_id": "neuralmind/bert-base-portuguese-cased",
+        "levels": [
+          "L5",
+          "L6",
+          "L0",
+          "L4"
+        ],
+        "max_length": 512,
+        "num_threads": 4,
+        "pooling": "mean",
+        "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+        "store_layers": true,
+        "use_safetensors": false
+      }
+    },
+    "seed": 20261130
+  },
+  "stage": "embed:bertimbau_base",
+  "started_utc": "2026-12-01T04:00:17+00:00",
+  "status": "ok"
+}
