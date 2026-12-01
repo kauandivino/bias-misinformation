@@ -1,0 +1,49 @@
+{
+  "decisions": [
+    {
+      "criterio": "suporte >= 0.8; refutação < 0.5",
+      "decisao": "inconclusiva",
+      "dp_folds": 0.009807530356514094,
+      "estimativa": 0.6987312743663077,
+      "folds": 5,
+      "hipotese": "H1A",
+      "tarefa": "prov5 / all / L4"
+    },
+    {
+      "criterio": "ambas >= 0.8; refutação se alguma < 0.5 (estimativa = mínimo)",
+      "decisao": "inconclusiva",
+      "dp_folds": NaN,
+      "estimativa": 0.6456108547015086,
+      "folds": 5,
+      "hipotese": "H1B",
+      "tarefa": "prov5 / fake_only+true_only / L4"
+    },
+    {
+      "criterio": "suporte >= 0.75; refutação < 0.6",
+      "decisao": "suportada",
+      "dp_folds": 0.015916411313461293,
+      "estimativa": 0.9210266555783939,
+      "folds": 5,
+      "hipotese": "H1C",
+      "tarefa": "pair:covid19br|fakewhatsapp_br / all / L4"
+    },
+    {
+      "criterio": "exploratória (sem critério)",
+      "decisao": "exploratória",
+      "dp_folds": 0.006064786830961085,
+      "estimativa": 0.5353621053496563,
+      "folds": 5,
+      "hipotese": "H1D",
+      "tarefa": "pair:mumin_pt|selau_pfn / all / L4"
+    },
+    {
+      "criterio": "suporte >= 0.6; refutação < 0.4",
+      "decisao": "inconclusiva",
+      "dp_folds": 0.00657838333303672,
+      "estimativa": 0.4541828124235218,
+      "folds": 5,
+      "hipotese": "H1E",
+      "tarefa": "prov5 / all / L5"
+    }
+  ]
+}

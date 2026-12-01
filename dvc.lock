@@ -1383,3 +1383,1379 @@ stages:
       md5: ea517be5044438fe1714fae523f09b05.dir
       size: 5733
       nfiles: 3
+  a1_e1:
+    cmd: python -m provbias a1-e1
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/embeddings/bertimbau_base
+      hash: md5
+      md5: d5f7192f53d7474a1a98d10ab71027ec.dir
+      size: 3336996989
+      nfiles: 13
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A1.yaml
+      hash: md5
+      md5: d2b410889a478141ff4dab2c329c00ff
+      size: 1727
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/encoders
+      hash: md5
+      md5: 058db75a6174ee93aa8b194024aabce0.dir
+      size: 56783
+      nfiles: 9
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a1:
+          representation: bertimbau_base
+          e1:
+            protocol: RG
+            estimator: svm
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+            tasks:
+            - task: prov5
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+              - L6
+            - task: prov5
+              variant: fake_only
+              levels:
+              - L0
+              - L4
+            - task: prov5
+              variant: true_only
+              levels:
+              - L0
+              - L4
+            - task: src6
+              variant: all
+              levels:
+              - L0
+              - L4
+            - task: pair:covid19br|fakewhatsapp_br
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+            - task: pair:mumin_pt|selau_pfn
+              variant: all
+              levels:
+              - L0
+              - L4
+          e2:
+            level: L0
+            protocols:
+            - R
+            - RG
+            - LODO
+            - LOPO
+            - WP
+            - IF
+            - T
+            models:
+            - B0
+            - B1
+            - B2
+            - B3
+            - B4
+            - F1
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            n_boot: 1000
+            provenance_baselines:
+            - B1
+            - B2
+            - B4
+            scenarios:
+            - S1
+            - S2
+            - S3
+            - S4
+            sensitivity:
+              protocols:
+              - RG
+              - LODO
+              models:
+              - B0
+              - B1
+              - B4
+              - F1
+          compare:
+            n_boot: 1000
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: results/encoders/bertimbau_base/e1
+      hash: md5
+      md5: 4cbe397e177c3427513da13a52540459.dir
+      size: 45473
+      nfiles: 11
+  a1_e2:
+    cmd: python -m provbias a1-e2
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/embeddings/bertimbau_base
+      hash: md5
+      md5: d5f7192f53d7474a1a98d10ab71027ec.dir
+      size: 3336996989
+      nfiles: 13
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A1.yaml
+      hash: md5
+      md5: d2b410889a478141ff4dab2c329c00ff
+      size: 1727
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/encoders
+      hash: md5
+      md5: 058db75a6174ee93aa8b194024aabce0.dir
+      size: 56783
+      nfiles: 9
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a1:
+          representation: bertimbau_base
+          e1:
+            protocol: RG
+            estimator: svm
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+            tasks:
+            - task: prov5
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+              - L6
+            - task: prov5
+              variant: fake_only
+              levels:
+              - L0
+              - L4
+            - task: prov5
+              variant: true_only
+              levels:
+              - L0
+              - L4
+            - task: src6
+              variant: all
+              levels:
+              - L0
+              - L4
+            - task: pair:covid19br|fakewhatsapp_br
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+            - task: pair:mumin_pt|selau_pfn
+              variant: all
+              levels:
+              - L0
+              - L4
+          e2:
+            level: L0
+            protocols:
+            - R
+            - RG
+            - LODO
+            - LOPO
+            - WP
+            - IF
+            - T
+            models:
+            - B0
+            - B1
+            - B2
+            - B3
+            - B4
+            - F1
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            n_boot: 1000
+            provenance_baselines:
+            - B1
+            - B2
+            - B4
+            scenarios:
+            - S1
+            - S2
+            - S3
+            - S4
+            sensitivity:
+              protocols:
+              - RG
+              - LODO
+              models:
+              - B0
+              - B1
+              - B4
+              - F1
+          compare:
+            n_boot: 1000
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      hash: md5
+      md5: f5548f73849d4fb96ff8127de9e233c0
+      size: 8793101
+    - path: results/encoders/bertimbau_base/e2/main
+      hash: md5
+      md5: 3a47262fd7c10a4231888895833576d8.dir
+      size: 292991
+      nfiles: 23
+  a1_e2_sensitivity@S1:
+    cmd: python -m provbias a1-e2 --scenario S1
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/embeddings/bertimbau_base
+      hash: md5
+      md5: d5f7192f53d7474a1a98d10ab71027ec.dir
+      size: 3336996989
+      nfiles: 13
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A1.yaml
+      hash: md5
+      md5: d2b410889a478141ff4dab2c329c00ff
+      size: 1727
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/encoders
+      hash: md5
+      md5: 058db75a6174ee93aa8b194024aabce0.dir
+      size: 56783
+      nfiles: 9
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a1:
+          representation: bertimbau_base
+          e1:
+            protocol: RG
+            estimator: svm
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+            tasks:
+            - task: prov5
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+              - L6
+            - task: prov5
+              variant: fake_only
+              levels:
+              - L0
+              - L4
+            - task: prov5
+              variant: true_only
+              levels:
+              - L0
+              - L4
+            - task: src6
+              variant: all
+              levels:
+              - L0
+              - L4
+            - task: pair:covid19br|fakewhatsapp_br
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+            - task: pair:mumin_pt|selau_pfn
+              variant: all
+              levels:
+              - L0
+              - L4
+          e2:
+            level: L0
+            protocols:
+            - R
+            - RG
+            - LODO
+            - LOPO
+            - WP
+            - IF
+            - T
+            models:
+            - B0
+            - B1
+            - B2
+            - B3
+            - B4
+            - F1
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            n_boot: 1000
+            provenance_baselines:
+            - B1
+            - B2
+            - B4
+            scenarios:
+            - S1
+            - S2
+            - S3
+            - S4
+            sensitivity:
+              protocols:
+              - RG
+              - LODO
+              models:
+              - B0
+              - B1
+              - B4
+              - F1
+          compare:
+            n_boot: 1000
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/encoders/bertimbau_base/predictions/e2_S1.parquet
+      hash: md5
+      md5: bb30a0bcd4aed89c57bb222da60b08bb
+      size: 1616540
+    - path: results/encoders/bertimbau_base/e2/sensitivity/S1
+      hash: md5
+      md5: c70a33734648c02a7d6b12470b9287db.dir
+      size: 52756
+      nfiles: 19
+  a1_e2_sensitivity@S2:
+    cmd: python -m provbias a1-e2 --scenario S2
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/embeddings/bertimbau_base
+      hash: md5
+      md5: d5f7192f53d7474a1a98d10ab71027ec.dir
+      size: 3336996989
+      nfiles: 13
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A1.yaml
+      hash: md5
+      md5: d2b410889a478141ff4dab2c329c00ff
+      size: 1727
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/encoders
+      hash: md5
+      md5: 058db75a6174ee93aa8b194024aabce0.dir
+      size: 56783
+      nfiles: 9
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a1:
+          representation: bertimbau_base
+          e1:
+            protocol: RG
+            estimator: svm
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+            tasks:
+            - task: prov5
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+              - L6
+            - task: prov5
+              variant: fake_only
+              levels:
+              - L0
+              - L4
+            - task: prov5
+              variant: true_only
+              levels:
+              - L0
+              - L4
+            - task: src6
+              variant: all
+              levels:
+              - L0
+              - L4
+            - task: pair:covid19br|fakewhatsapp_br
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+            - task: pair:mumin_pt|selau_pfn
+              variant: all
+              levels:
+              - L0
+              - L4
+          e2:
+            level: L0
+            protocols:
+            - R
+            - RG
+            - LODO
+            - LOPO
+            - WP
+            - IF
+            - T
+            models:
+            - B0
+            - B1
+            - B2
+            - B3
+            - B4
+            - F1
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            n_boot: 1000
+            provenance_baselines:
+            - B1
+            - B2
+            - B4
+            scenarios:
+            - S1
+            - S2
+            - S3
+            - S4
+            sensitivity:
+              protocols:
+              - RG
+              - LODO
+              models:
+              - B0
+              - B1
+              - B4
+              - F1
+          compare:
+            n_boot: 1000
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/encoders/bertimbau_base/predictions/e2_S2.parquet
+      hash: md5
+      md5: 8b56407360c4bd9ce6701468ec585cf0
+      size: 1940851
+    - path: results/encoders/bertimbau_base/e2/sensitivity/S2
+      hash: md5
+      md5: dbfb2d9cb5994a955f16e897824594d7.dir
+      size: 48764
+      nfiles: 19
+  a1_e2_sensitivity@S3:
+    cmd: python -m provbias a1-e2 --scenario S3
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/embeddings/bertimbau_base
+      hash: md5
+      md5: d5f7192f53d7474a1a98d10ab71027ec.dir
+      size: 3336996989
+      nfiles: 13
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A1.yaml
+      hash: md5
+      md5: d2b410889a478141ff4dab2c329c00ff
+      size: 1727
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/encoders
+      hash: md5
+      md5: 058db75a6174ee93aa8b194024aabce0.dir
+      size: 56783
+      nfiles: 9
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a1:
+          representation: bertimbau_base
+          e1:
+            protocol: RG
+            estimator: svm
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+            tasks:
+            - task: prov5
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+              - L6
+            - task: prov5
+              variant: fake_only
+              levels:
+              - L0
+              - L4
+            - task: prov5
+              variant: true_only
+              levels:
+              - L0
+              - L4
+            - task: src6
+              variant: all
+              levels:
+              - L0
+              - L4
+            - task: pair:covid19br|fakewhatsapp_br
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+            - task: pair:mumin_pt|selau_pfn
+              variant: all
+              levels:
+              - L0
+              - L4
+          e2:
+            level: L0
+            protocols:
+            - R
+            - RG
+            - LODO
+            - LOPO
+            - WP
+            - IF
+            - T
+            models:
+            - B0
+            - B1
+            - B2
+            - B3
+            - B4
+            - F1
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            n_boot: 1000
+            provenance_baselines:
+            - B1
+            - B2
+            - B4
+            scenarios:
+            - S1
+            - S2
+            - S3
+            - S4
+            sensitivity:
+              protocols:
+              - RG
+              - LODO
+              models:
+              - B0
+              - B1
+              - B4
+              - F1
+          compare:
+            n_boot: 1000
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/encoders/bertimbau_base/predictions/e2_S3.parquet
+      hash: md5
+      md5: c96f0016d8f3bd3116439952c8869683
+      size: 1955768
+    - path: results/encoders/bertimbau_base/e2/sensitivity/S3
+      hash: md5
+      md5: ec73761271e691fadfb277a286095b88.dir
+      size: 52682
+      nfiles: 19
+  a1_e2_sensitivity@S4:
+    cmd: python -m provbias a1-e2 --scenario S4
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/embeddings/bertimbau_base
+      hash: md5
+      md5: d5f7192f53d7474a1a98d10ab71027ec.dir
+      size: 3336996989
+      nfiles: 13
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A1.yaml
+      hash: md5
+      md5: d2b410889a478141ff4dab2c329c00ff
+      size: 1727
+    - path: src/provbias/config.py
+      hash: md5
+      md5: b4de6dabc4ea1cdbac0aacd8ac986087
+      size: 1543
+    - path: src/provbias/encoders
+      hash: md5
+      md5: 058db75a6174ee93aa8b194024aabce0.dir
+      size: 56783
+      nfiles: 9
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/experiments
+      hash: md5
+      md5: e2cfa8f2bc7578e7fcf6a72f2db84088.dir
+      size: 31627
+      nfiles: 7
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/paths.py
+      hash: md5
+      md5: 0ac4937c7b0915ff6b944ba95dc0f2fb
+      size: 2558
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a1:
+          representation: bertimbau_base
+          e1:
+            protocol: RG
+            estimator: svm
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+            tasks:
+            - task: prov5
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+              - L6
+            - task: prov5
+              variant: fake_only
+              levels:
+              - L0
+              - L4
+            - task: prov5
+              variant: true_only
+              levels:
+              - L0
+              - L4
+            - task: src6
+              variant: all
+              levels:
+              - L0
+              - L4
+            - task: pair:covid19br|fakewhatsapp_br
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+            - task: pair:mumin_pt|selau_pfn
+              variant: all
+              levels:
+              - L0
+              - L4
+          e2:
+            level: L0
+            protocols:
+            - R
+            - RG
+            - LODO
+            - LOPO
+            - WP
+            - IF
+            - T
+            models:
+            - B0
+            - B1
+            - B2
+            - B3
+            - B4
+            - F1
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            n_boot: 1000
+            provenance_baselines:
+            - B1
+            - B2
+            - B4
+            scenarios:
+            - S1
+            - S2
+            - S3
+            - S4
+            sensitivity:
+              protocols:
+              - RG
+              - LODO
+              models:
+              - B0
+              - B1
+              - B4
+              - F1
+          compare:
+            n_boot: 1000
+        hypotheses:
+          n_boot: 1000
+          h1a:
+            task: prov5
+            variant: all
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1b:
+            task: prov5
+            variants:
+            - fake_only
+            - true_only
+            level: L4
+            support: 0.8
+            refute: 0.5
+          h1c:
+            task: pair:covid19br|fakewhatsapp_br
+            variant: all
+            level: L4
+            support: 0.75
+            refute: 0.6
+          h1d:
+            task: pair:mumin_pt|selau_pfn
+            variant: all
+            level: L4
+          h1e:
+            task: prov5
+            variant: all
+            level: L5
+            support: 0.6
+            refute: 0.4
+          h2:
+            b_prov: B4
+            metric: auroc
+            support: 0.5
+            support_ci_low: 0.35
+            refute: 0.2
+          h3a:
+            metric: macro_f1
+            support: 0.15
+            refute: 0.05
+            min_per_class: 50
+          h3b:
+            alpha: 0.05
+            min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: data/processed/encoders/bertimbau_base/predictions/e2_S4.parquet
+      hash: md5
+      md5: 5bd991b88d7ba28d54c6c3b43cc6ebff
+      size: 1856174
+    - path: results/encoders/bertimbau_base/e2/sensitivity/S4
+      hash: md5
+      md5: cbb91d76bea6d193ec0f3270a13bac06.dir
+      size: 52472
+      nfiles: 19
+  a1_compare:
+    cmd: python -m provbias a1-compare
+    deps:
+    - path: data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      hash: md5
+      md5: f5548f73849d4fb96ff8127de9e233c0
+      size: 8793101
+    - path: data/processed/predictions/e2.parquet
+      hash: md5
+      md5: 596a44ca2ba0db12f0b30a799ffe58c3
+      size: 8809905
+    - path: projeto/preregistro_A1.yaml
+      hash: md5
+      md5: d2b410889a478141ff4dab2c329c00ff
+      size: 1727
+    - path: results/e1/e1_by_fold.csv
+      hash: md5
+      md5: 2fa0de4e70b542dd075aef177568f8c6
+      size: 16814
+    - path: results/e1/e1_summary.csv
+      hash: md5
+      md5: bc6762b284dcf1af229c19b5b5385238
+      size: 2868
+    - path: results/encoders/bertimbau_base/e1/e1_by_fold.csv
+      hash: md5
+      md5: afea4741eca6dfa9c4e1be85dbce8253
+      size: 14206
+    - path: results/encoders/bertimbau_base/e1/e1_summary.csv
+      hash: md5
+      md5: b8ff9a177474a7b421cbef26d2db4593
+      size: 2488
+    - path: src/provbias/encoders/common.py
+      hash: md5
+      md5: 544662fe3eee64cc4e379e783af06fc4
+      size: 4030
+    - path: src/provbias/encoders/compare.py
+      hash: md5
+      md5: 580d40d1e8d7177aa3644da00ee9dc88
+      size: 10292
+    - path: src/provbias/encoders/figures.py
+      hash: md5
+      md5: 23365156b36a140f201947e9ff779e49
+      size: 3873
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    params:
+      params.yaml:
+        a1:
+          representation: bertimbau_base
+          e1:
+            protocol: RG
+            estimator: svm
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+            tasks:
+            - task: prov5
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+              - L6
+            - task: prov5
+              variant: fake_only
+              levels:
+              - L0
+              - L4
+            - task: prov5
+              variant: true_only
+              levels:
+              - L0
+              - L4
+            - task: src6
+              variant: all
+              levels:
+              - L0
+              - L4
+            - task: pair:covid19br|fakewhatsapp_br
+              variant: all
+              levels:
+              - L0
+              - L4
+              - L5
+            - task: pair:mumin_pt|selau_pfn
+              variant: all
+              levels:
+              - L0
+              - L4
+          e2:
+            level: L0
+            protocols:
+            - R
+            - RG
+            - LODO
+            - LOPO
+            - WP
+            - IF
+            - T
+            models:
+            - B0
+            - B1
+            - B2
+            - B3
+            - B4
+            - F1
+            c_grid:
+            - 0.01
+            - 0.1
+            - 1.0
+            n_boot: 1000
+            provenance_baselines:
+            - B1
+            - B2
+            - B4
+            scenarios:
+            - S1
+            - S2
+            - S3
+            - S4
+            sensitivity:
+              protocols:
+              - RG
+              - LODO
+              models:
+              - B0
+              - B1
+              - B4
+              - F1
+          compare:
+            n_boot: 1000
+        hypotheses.h3a:
+          metric: macro_f1
+          support: 0.15
+          refute: 0.05
+          min_per_class: 50
+        seed: 20261130
+    outs:
+    - path: results/encoders/bertimbau_base/compare
+      hash: md5
+      md5: 096042c78f9d614ca302436e0a50a999.dir
+      size: 135108
+      nfiles: 14

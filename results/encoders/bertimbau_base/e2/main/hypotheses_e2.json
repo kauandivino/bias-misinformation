@@ -1,0 +1,33 @@
+{
+  "decisions": [
+    {
+      "criterio": "PSR(B4,auroc) >= 0.5 e IC inf >= 0.35; refutação < 0.2",
+      "decisao": "suportada",
+      "estimativa": 0.5825758803530678,
+      "hipotese": "H2",
+      "ic95": "[0.570, 0.594]"
+    },
+    {
+      "criterio": "média de Δmacro_f1 (RG−LODO) >= 0.15; refutação < 0.05; fontes: covid19br, fakebr, fakewhatsapp_br, llm4br300, selau_pfn",
+      "decisao": "inconclusiva",
+      "estimativa": 0.13487538275715005,
+      "hipotese": "H3A",
+      "ic95": "por fonte em h3a_per_source"
+    },
+    {
+      "criterio": "algum fold elegível com AUROC < 0,5 (Holm, α=0.05)",
+      "decisao": "não suportada",
+      "estimativa": 0.5688415175843078,
+      "hipotese": "H3B",
+      "ic95": "por fold em h3b_folds"
+    },
+    {
+      "criterio": "descritiva: macro-F1(R) − macro-F1(RG) > 0 com IC excluindo 0",
+      "decisao": "descritiva",
+      "estimativa": 0.005611945919432371,
+      "hipotese": "H3C",
+      "ic95": "[0.003, 0.008]"
+    }
+  ],
+  "scenario": "main"
+}

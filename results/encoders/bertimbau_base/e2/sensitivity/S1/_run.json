@@ -1,0 +1,253 @@
+{
+  "duration_s": 2209.12,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-01T14:19:00+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "bdc39ba29115bca64f7bffbfcde8746dc093efe1",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "data/processed/embeddings/bertimbau_base/L4.npy": "f523780a837f0a57d42dfec63f8768bb12602e02b18ba47fc029ee44876a297f",
+    "data/processed/embeddings/bertimbau_base/L4_index.parquet": "f8e6436b3ab3154c13188751cc81326068bb417d2645381b82d2f79267fa3c3e",
+    "data/processed/embeddings/bertimbau_base/L5.npy": "25d1bcb3deabf06968e452f78cc7b79fd612e789059ec816ec1773fc7f2ef7be",
+    "data/processed/embeddings/bertimbau_base/L5_index.parquet": "382385d365f50bb6d4948a1b81c4b47e3c3979639d46aaabbfc0f8ea3e573bbf",
+    "data/processed/embeddings/bertimbau_base/L6.npy": "08358858e2914847ad576115718ecea05e2bc4127426c0677726b33132b73674",
+    "data/processed/embeddings/bertimbau_base/L6_index.parquet": "099fa273c72febfd9530e3265e36b58d95137a2f9c09f0201c19532bc40c9087",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro_A1.yaml": "396425a7bfb5bf0d19fdbc3a4efdb3d63d162c699a034a4b5e39e4ca0f588d68"
+  },
+  "notes": {
+    "convergence_warnings": 0,
+    "decisions": {
+      "H2": "suportada",
+      "H3A": "suportada"
+    },
+    "mode": "confirmatory",
+    "n_folds": 11,
+    "representation": "bertimbau_base",
+    "scenario": "S1"
+  },
+  "outputs": {
+    "data/processed/encoders/bertimbau_base/predictions/e2_S1.parquet": "2fa217e116f20994c8e3d711d34ff954076e0a70f4ad3d9a7f5eca1d865688dd",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_metrics_by_fold.csv": "6a201d2f0d747d5251b94dc8fcb2a94fa9ad65d22dd1dfb9ed34b57359bbd3b7",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_metrics_by_fold.md": "7dbc285612be51a4624a777026ba3379a294840cff71828155186d712f6f5117",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_metrics_summary.csv": "c5c7c07aa7b73458fe79be3a520810290c3f7bf4fff5df8280240c0850f2762e",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_metrics_summary.md": "60b84218e1e3bf1e0d6d42394e67767b64a93c10d985d8fe49dc98a9682f562e",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_model_selection.csv": "50b86e9bdc4840f5050ad7d6ca92a9f3aed54ad22b59d8de038ef09213b81b93",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_model_selection.md": "4781dae9209d7e8d8b240b3c91b99922dcd531b28bbd0f12cbb87b89138a0b6b",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_psr_by_fold.csv": "59a088be8ddc82e5ec97ca6c499a90e0b9d2dde9c9b447bf1c7d88125f044569",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_psr_by_fold.md": "b36ddae652c5c976ed110dd154df7b50217142585609db0fc604c8843e9aaf29",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_psr_summary.csv": "8cb86fdcd0db7b03bd267d6b4e583e79b0faf123bae6aa75fd9ea0b4d44678fd",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/e2_psr_summary.md": "3c70db77c41e704f26314d2d85cd334de93f0a211d7e96153040705c48daf8e9",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/hyp_h3a_per_source.csv": "12bbe2d239e889151b2ce810606d307d76d0101d165bf7c5c0f98e17e58e2795",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/hyp_h3a_per_source.md": "07416d643017625f22dff4ec8f0d968b7998dc09d0644a58709395b17a1d7236",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/hyp_psr_pooled_rg.csv": "342fa28ce6109ff59a78463d2c29e167c2269cd48bef3e53ab3d05f20216cc8d",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/hyp_psr_pooled_rg.md": "d8863fb7065719333e2cf935598b0bea1f219f9652235d5e2e7604d38f646281",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/hypotheses_e2.csv": "400cd86253cf694260174fd8a8c6d39fa107834a3da46f7e37057fac9c99cee2",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/hypotheses_e2.json": "f1680d87fe74515ffc65a278d7c63210dc21553cf60420858dfc892ec3b5d1b0",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/hypotheses_e2.md": "719324ca10033d5f43525d5e0f81d40f8e770ff3fb09e07c5d426e85cf6f29ad",
+    "results/encoders/bertimbau_base/e2/sensitivity/S1/hypotheses_e2_report.md": "543bb20dfc3be3cc654e093342c2d669084fbe7d8832e8c8d652a83814c21105"
+  },
+  "params": {
+    "a1": {
+      "compare": {
+        "n_boot": 1000
+      },
+      "e1": {
+        "c_grid": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "class_map": {
+          "mumin_pt": "claims",
+          "selau_pfn": "claims"
+        },
+        "estimator": "svm",
+        "protocol": "RG",
+        "tasks": [
+          {
+            "levels": [
+              "L0",
+              "L4",
+              "L5",
+              "L6"
+            ],
+            "task": "prov5",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "fake_only"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "true_only"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "src6",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4",
+              "L5"
+            ],
+            "task": "pair:covid19br|fakewhatsapp_br",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "pair:mumin_pt|selau_pfn",
+            "variant": "all"
+          }
+        ]
+      },
+      "e2": {
+        "c_grid": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "level": "L0",
+        "models": [
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "F1"
+        ],
+        "n_boot": 1000,
+        "protocols": [
+          "R",
+          "RG",
+          "LODO",
+          "LOPO",
+          "WP",
+          "IF",
+          "T"
+        ],
+        "provenance_baselines": [
+          "B1",
+          "B2",
+          "B4"
+        ],
+        "scenarios": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "sensitivity": {
+          "models": [
+            "B0",
+            "B1",
+            "B4",
+            "F1"
+          ],
+          "protocols": [
+            "RG",
+            "LODO"
+          ]
+        }
+      },
+      "representation": "bertimbau_base"
+    },
+    "hypotheses": {
+      "h1a": {
+        "level": "L4",
+        "refute": 0.5,
+        "support": 0.8,
+        "task": "prov5",
+        "variant": "all"
+      },
+      "h1b": {
+        "level": "L4",
+        "refute": 0.5,
+        "support": 0.8,
+        "task": "prov5",
+        "variants": [
+          "fake_only",
+          "true_only"
+        ]
+      },
+      "h1c": {
+        "level": "L4",
+        "refute": 0.6,
+        "support": 0.75,
+        "task": "pair:covid19br|fakewhatsapp_br",
+        "variant": "all"
+      },
+      "h1d": {
+        "level": "L4",
+        "task": "pair:mumin_pt|selau_pfn",
+        "variant": "all"
+      },
+      "h1e": {
+        "level": "L5",
+        "refute": 0.4,
+        "support": 0.6,
+        "task": "prov5",
+        "variant": "all"
+      },
+      "h2": {
+        "b_prov": "B4",
+        "metric": "auroc",
+        "refute": 0.2,
+        "support": 0.5,
+        "support_ci_low": 0.35
+      },
+      "h3a": {
+        "metric": "macro_f1",
+        "min_per_class": 50,
+        "refute": 0.05,
+        "support": 0.15
+      },
+      "h3b": {
+        "alpha": 0.05,
+        "min_per_class": 50
+      },
+      "n_boot": 1000
+    },
+    "seed": 20261130
+  },
+  "stage": "a1-e2:confirmatory:S1",
+  "started_utc": "2026-12-01T13:42:11+00:00",
+  "status": "ok"
+}

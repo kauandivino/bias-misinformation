@@ -1,0 +1,385 @@
+{
+  "config": {
+    "c_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "class_map": {
+      "mumin_pt": "claims",
+      "selau_pfn": "claims"
+    },
+    "estimator": "svm",
+    "protocol": "RG",
+    "tasks": [
+      {
+        "levels": [
+          "L0",
+          "L4",
+          "L5",
+          "L6"
+        ],
+        "task": "prov5",
+        "variant": "all"
+      },
+      {
+        "levels": [
+          "L0",
+          "L4"
+        ],
+        "task": "prov5",
+        "variant": "fake_only"
+      },
+      {
+        "levels": [
+          "L0",
+          "L4"
+        ],
+        "task": "prov5",
+        "variant": "true_only"
+      },
+      {
+        "levels": [
+          "L0",
+          "L4"
+        ],
+        "task": "src6",
+        "variant": "all"
+      },
+      {
+        "levels": [
+          "L0",
+          "L4",
+          "L5"
+        ],
+        "task": "pair:covid19br|fakewhatsapp_br",
+        "variant": "all"
+      },
+      {
+        "levels": [
+          "L0",
+          "L4"
+        ],
+        "task": "pair:mumin_pt|selau_pfn",
+        "variant": "all"
+      }
+    ]
+  },
+  "confusion_matrices": {
+    "prov5@L0": {
+      "labels": [
+        "claims",
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300"
+      ],
+      "matrix": [
+        [
+          22227,
+          782,
+          114,
+          836,
+          172
+        ],
+        [
+          323,
+          1632,
+          45,
+          191,
+          24
+        ],
+        [
+          77,
+          34,
+          7007,
+          51,
+          30
+        ],
+        [
+          477,
+          251,
+          94,
+          5215,
+          51
+        ],
+        [
+          88,
+          6,
+          33,
+          33,
+          134
+        ]
+      ]
+    },
+    "prov5@L4": {
+      "labels": [
+        "claims",
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300"
+      ],
+      "matrix": [
+        [
+          21455,
+          941,
+          168,
+          1324,
+          243
+        ],
+        [
+          440,
+          1500,
+          75,
+          172,
+          28
+        ],
+        [
+          104,
+          48,
+          6893,
+          101,
+          53
+        ],
+        [
+          873,
+          166,
+          222,
+          4726,
+          101
+        ],
+        [
+          87,
+          7,
+          56,
+          34,
+          110
+        ]
+      ]
+    },
+    "prov5@L5": {
+      "labels": [
+        "claims",
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300"
+      ],
+      "matrix": [
+        [
+          12032,
+          1163,
+          1800,
+          1818,
+          585
+        ],
+        [
+          549,
+          687,
+          249,
+          305,
+          85
+        ],
+        [
+          1334,
+          346,
+          4395,
+          700,
+          414
+        ],
+        [
+          958,
+          367,
+          691,
+          3411,
+          262
+        ],
+        [
+          79,
+          18,
+          87,
+          49,
+          32
+        ]
+      ]
+    },
+    "prov5@L6": {
+      "labels": [
+        "claims",
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300"
+      ],
+      "matrix": [
+        [
+          11654,
+          1057,
+          1926,
+          2053,
+          710
+        ],
+        [
+          589,
+          524,
+          260,
+          409,
+          98
+        ],
+        [
+          1437,
+          329,
+          4238,
+          709,
+          476
+        ],
+        [
+          1033,
+          361,
+          718,
+          3373,
+          294
+        ],
+        [
+          73,
+          17,
+          89,
+          56,
+          30
+        ]
+      ]
+    },
+    "src6@L0": {
+      "labels": [
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300",
+        "mumin_pt",
+        "selau_pfn"
+      ],
+      "matrix": [
+        [
+          1640,
+          42,
+          183,
+          26,
+          72,
+          252
+        ],
+        [
+          29,
+          7016,
+          48,
+          31,
+          10,
+          65
+        ],
+        [
+          236,
+          94,
+          5241,
+          62,
+          39,
+          416
+        ],
+        [
+          7,
+          36,
+          32,
+          134,
+          1,
+          84
+        ],
+        [
+          108,
+          10,
+          28,
+          13,
+          413,
+          794
+        ],
+        [
+          734,
+          123,
+          850,
+          217,
+          1213,
+          19628
+        ]
+      ]
+    },
+    "src6@L4": {
+      "labels": [
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300",
+        "mumin_pt",
+        "selau_pfn"
+      ],
+      "matrix": [
+        [
+          1524,
+          76,
+          174,
+          28,
+          93,
+          320
+        ],
+        [
+          48,
+          6897,
+          94,
+          55,
+          6,
+          99
+        ],
+        [
+          162,
+          224,
+          4752,
+          108,
+          42,
+          800
+        ],
+        [
+          7,
+          56,
+          34,
+          113,
+          2,
+          82
+        ],
+        [
+          135,
+          10,
+          48,
+          20,
+          321,
+          832
+        ],
+        [
+          904,
+          177,
+          1301,
+          275,
+          1067,
+          19041
+        ]
+      ]
+    }
+  },
+  "coverage_check": {
+    "checked": true,
+    "levels": [
+      "L0",
+      "L4",
+      "L5",
+      "L6"
+    ]
+  },
+  "mode": "confirmatory",
+  "representation": "bertimbau_base"
+}

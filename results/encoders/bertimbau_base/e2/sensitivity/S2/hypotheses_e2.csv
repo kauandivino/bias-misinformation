@@ -1,0 +1,3 @@
+hipotese,estimativa,ic95,criterio,decisao
+H2,0.5657257193494681,"[0.553, 0.578]","PSR(B4,auroc) >= 0.5 e IC inf >= 0.35; refutação < 0.2",suportada
+H3A,0.17196950677195827,por fonte em h3a_per_source,"média de Δmacro_f1 (RG−LODO) >= 0.15; refutação < 0.05; fontes: covid19br, fakebr, fakewhatsapp_br, selau_pfn",suportada
