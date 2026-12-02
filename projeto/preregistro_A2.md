@@ -323,7 +323,7 @@ pré-projeto: "seletividade ≥ 0,3" e "≈ 0" operacionalizado como < 0,05.
 
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-12-01 | A verificação V3 falhou para o **B2** na grade estendida (G1): com o mesmo C do A1, os escores diferem em até 0,047, e num fold o C muda por quase-empate. V3 passou para o E1 (0,0) e para F1 e B4 (≤ 10⁻¹⁵). | Causa diagnosticada e confirmada depois da execução (`results/encoders/bertimbau_base/a2/diagnostics/`). O B2 é o único modelo `lbfgs` multinomial, e o `a2-cgrid` rodou em processos paralelos com 1 thread de BLAS, contra 4 no A1. Refeito com 4 threads, o B2 reproduz o A1 exatamente; com 1 thread, reproduz a diferença observada. | O B2 da grade estendida não é interpretado. As decisões de G1 (H1a–H1e, H2 com B4, H3a com F1) não dependem do B2 e seguem interpretáveis. Nenhuma outra verificação de reprodução do A1 depende de BLAS (F1 e B4 usam `liblinear`). As análises novas (ridge, LEACE, MLP) usam BLAS e se reproduzem com a mesma configuração de threads: `a2-probe` e `a2-tension` em processo único com 4 threads; `a2-erasure` e `a2-cgrid` em 4 processos com 1 thread cada. |
 
 ## 8. Congelamento
 
