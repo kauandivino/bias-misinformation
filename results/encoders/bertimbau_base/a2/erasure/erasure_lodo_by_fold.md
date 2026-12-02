@@ -1,0 +1,20 @@
+| fold | variant | n | auroc | macro_f1 |
+|---|---|---|---|---|
+| covid19br | orig | 2215 | 0.627 | 0.550 |
+| covid19br | cond | 2215 | 0.757 | 0.626 |
+| covid19br | marg | 2215 | 0.777 | 0.634 |
+| fakebr | orig | 7199 | 0.738 | 0.605 |
+| fakebr | cond | 7199 | 0.771 | 0.700 |
+| fakebr | marg | 7199 | 0.801 | 0.725 |
+| fakewhatsapp_br | orig | 6088 | 0.578 | 0.543 |
+| fakewhatsapp_br | cond | 6088 | 0.629 | 0.579 |
+| fakewhatsapp_br | marg | 6088 | 0.657 | 0.471 |
+| llm4br300 | orig | 294 | 0.934 | 0.900 |
+| llm4br300 | cond | 294 | 0.878 | 0.840 |
+| llm4br300 | marg | 294 | 0.786 | 0.693 |
+| mumin_pt | orig | 1366 | 0.773 | 0.543 |
+| mumin_pt | cond | 1366 | 0.825 | 0.558 |
+| mumin_pt | marg | 1366 | 0.762 | 0.503 |
+| selau_pfn | orig | 22765 | 0.569 | 0.434 |
+| selau_pfn | cond | 22765 | 0.626 | 0.471 |
+| selau_pfn | marg | 22765 | 0.593 | 0.426 |

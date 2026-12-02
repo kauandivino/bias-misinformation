@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "B1:emb:auroc_identity": 0.0,
+    "B1:emb:sum_identity": 0.0,
+    "B1:tfidf:auroc_identity": 0.0,
+    "B1:tfidf:sum_identity": 0.0,
+    "B1_within_minus_half": 0.00015934516709470437,
+    "B2:emb:auroc_identity": 0.0,
+    "B2:emb:sum_identity": 0.0,
+    "B2:tfidf:auroc_identity": 0.0,
+    "B2:tfidf:sum_identity": 0.0,
+    "B4:emb:auroc_identity": 0.0,
+    "B4:emb:sum_identity": 0.0,
+    "B4:tfidf:auroc_identity": 0.0,
+    "B4:tfidf:sum_identity": 0.0,
+    "F1:emb:auroc_identity": 0.0,
+    "F1:emb:sum_identity": 0.0,
+    "F1:tfidf:auroc_identity": 0.0,
+    "F1:tfidf:sum_identity": 0.0,
+    "w_within": 0.2433657581670059
+  },
+  "outcomes": {
+    "P1": {
+      "L0": "favorável forte",
+      "L4": "favorável"
+    },
+    "P2": {
+      "B2": {
+        "P2": "contrária",
+        "within_emb": "compatível com 0,5",
+        "within_tfidf": "abaixo do acaso"
+      },
+      "B4": {
+        "P2": "favorável",
+        "within_emb": "abaixo do acaso",
+        "within_tfidf": "abaixo do acaso"
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+medida,sonda_ultima_camada,a1
+AUROC RG agrupado: sonda veracity × A1 F1,0.8531362079350205,0.8514528157454663
+AUROC RG agrupado: sonda b4r × A1 B4,0.7013264637721426,0.70472703729745
+AUROC RG agrupado: sonda b2r × A1 B2,0.7072442691351257,0.7186716424057672
+"macro-F1 prov5 L0: sonda (agrupado) × A1 E1 (média dos folds, LinearSVC)",0.6818919304178218,0.758011953713861
+"macro-F1 src6 L0: sonda (agrupado) × A1 E1 (média dos folds, LinearSVC)",0.5839376591297198,0.6616575355934973

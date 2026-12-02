@@ -1,0 +1,27 @@
+{
+  "decisions": {
+    "H5a·C": "suportada",
+    "H5b·C": "suportada",
+    "H5·C": "suportada"
+  },
+  "readings": {
+    "P1": {
+      "L0": "favorável forte",
+      "L4": "favorável"
+    },
+    "P2": {
+      "B2": {
+        "P2": "contrária",
+        "within_emb": "compatível com 0,5",
+        "within_tfidf": "abaixo do acaso"
+      },
+      "B4": {
+        "P2": "favorável",
+        "within_emb": "abaixo do acaso",
+        "within_tfidf": "abaixo do acaso"
+      }
+    },
+    "P3": "mista"
+  },
+  "sensitivity_changed": []
+}

@@ -1,0 +1,453 @@
+{
+  "duration_s": 5849.61,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-02T00:12:31+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "2fadce5876c0198f20b0c369bc2248e3ddb3723d",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "data/processed/embeddings/bertimbau_base/L0_layers.npy": "7a75aadb1efce50836a71840422277fa113b672711606e4b74d7ad597bc784f6",
+    "data/processed/embeddings/bertimbau_base/L4.npy": "f523780a837f0a57d42dfec63f8768bb12602e02b18ba47fc029ee44876a297f",
+    "data/processed/embeddings/bertimbau_base/L4_index.parquet": "f8e6436b3ab3154c13188751cc81326068bb417d2645381b82d2f79267fa3c3e",
+    "data/processed/embeddings/bertimbau_base/L4_layers.npy": "fb5242358e057717ee757d2c74c056623bf79747f3ae8e9507c75a6466df8aed",
+    "data/processed/embeddings/bertimbau_base/L5.npy": "25d1bcb3deabf06968e452f78cc7b79fd612e789059ec816ec1773fc7f2ef7be",
+    "data/processed/embeddings/bertimbau_base/L5_index.parquet": "382385d365f50bb6d4948a1b81c4b47e3c3979639d46aaabbfc0f8ea3e573bbf",
+    "data/processed/encoders/bertimbau_base/predictions/e2.parquet": "5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c",
+    "data/processed/predictions/e2.parquet": "1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro_A2.yaml": "467e85d14b5858edc90437710f0ce03b9ccee0dd86c1bc2d22f92a59d434cd8d",
+    "results/e1/e1_details.json": "c599882e3711a00db03b83626d923e8e873d3c42dc2f44a5c359b6aeb8c03e6c",
+    "results/encoders/bertimbau_base/compare/compare_e2_detector.csv": "94db83026b13e43880050cfdce97c37733e1e40703f2551ca320d960741981bf",
+    "results/encoders/bertimbau_base/e1/e1_by_fold.csv": "a9c5381823f6b74c0094a80aefd5aeb09ecda1f3a0c09695c3e5fdc059094c6f",
+    "results/encoders/bertimbau_base/e1/e1_details.json": "4d8ef521197469efebfae097648ec05e3a3ecdc87017671c0364f758fc8b5d39",
+    "results/encoders/bertimbau_base/e1/e1_summary.csv": "a5f36510e14dea9d81936409e001bb5558c95674428eaaba3d242633b3f21f8b",
+    "results/encoders/bertimbau_base/e1/hypotheses_e1.csv": "bc7f5deca95cd2e7010e0cc076815f0348372eaac642d8e20f7c57e5f9f1cd1b",
+    "results/encoders/bertimbau_base/e2/main/e2_model_selection.csv": "e8addf927552033127aeeca5e181becf825e81eb0ef958dd1d354491a4bf84a8",
+    "results/encoders/bertimbau_base/e2/main/hypotheses_e2.csv": "46f859390604dddb32dca182fd216f10a8a5e7a17476f2d481411705f95ea527"
+  },
+  "notes": {
+    "h5b": {
+      "cond:auroc": {
+        "ci": [
+          0.029275940172981674,
+          0.037408869454677904
+        ],
+        "diff": 0.03342158273077156
+      },
+      "cond:macro_f1": {
+        "ci": [
+          0.018529372933349397,
+          0.03641950346898533
+        ],
+        "diff": 0.027560278201111066
+      },
+      "marg:auroc": {
+        "ci": [
+          0.028290590121369148,
+          0.037215327351647336
+        ],
+        "diff": 0.03270209779705915
+      },
+      "marg:macro_f1": {
+        "ci": [
+          -0.0026452549857640386,
+          0.016196079004033376
+        ],
+        "diff": 0.006870360864485225
+      },
+      "rand:auroc": {
+        "ci": [
+          -0.004084632993537974,
+          -0.0013996480999970673
+        ],
+        "diff": -0.0026724795603281226
+      },
+      "rand:macro_f1": {
+        "ci": [
+          -0.011691835643513592,
+          -0.0034908659806480963
+        ],
+        "diff": -0.0074945706157944604
+      }
+    },
+    "max_within_cov_after_cond": 7.506116204662645e-10,
+    "v1_orig_vs_a1_max_abs_diff": 7.771561172376096e-16
+  },
+  "outputs": {
+    "data/processed/encoders/bertimbau_base/a2/erasure/erasure_predictions.parquet": "934bef2a3f386af57e094d8bce3fa5867c4b6dec3aac5d254c2ed948f8705d02",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_checks.csv": "de54c4b08c5131a13d9c00d9f9c7d12d87041b942570b561e264d3d47da24eb0",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_checks.md": "bb2806e8d238351df7774b5fc6f5201b484fe8cfb98d21c68ff8117ef892bd7c",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_fits.csv": "3abb4efe3ed333b01723cc6b8076ca018516c0307fc36c3c5cebf3ebd8d51708",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_fits.md": "246c206c7e550ee654ae5b15dea882e13bee37fd0bd62d0a22ea9edfcff08e2d",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_lodo_by_fold.csv": "6b8a918004718bb3d5c9cbcba976a742cf8c8db72a43370a9e952f3282e7d034",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_lodo_by_fold.md": "51f8d151f299430efa3f508b7ac98debe24a87dee07e5b965cf53b7752abffe5",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_report.md": "c0e817fa5031c0df2efbc85a74b93e9c4b9ce4cfa9e907d852d0a302d504756f",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_residual.csv": "7f694954cf2b0ffdb11b0a4966afafa82cd46edaa53a23b83688ffb4e1c82bc8",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_residual.md": "e8244cd0818e5e51ece2936df3b46f27a5917ec049f50b5cf6746d7f49855789",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_rg_pooled.csv": "97f22dbe028c109ce425aea487a51b1f227af69a9a4d218a322a35b25d99e963",
+    "results/encoders/bertimbau_base/a2/erasure/erasure_rg_pooled.md": "c8079d9c5846584f2803252f355450166a0dba377c0698ae14bdb19262915d10",
+    "results/encoders/bertimbau_base/a2/erasure/h5b_mean.csv": "e877a8f332727b4e8e7ed4ac228c55939f383d913929398d2a1c6af134bac602",
+    "results/encoders/bertimbau_base/a2/erasure/h5b_mean.md": "156736726a87fedcaa231e32b9c1efd0ac289453065651d5eb245ab851fede6a",
+    "results/encoders/bertimbau_base/a2/erasure/h5b_per_source.csv": "f01e59aab4a5efc562a68331822b691b7d6818381e31260b6581bf8f924b88cc",
+    "results/encoders/bertimbau_base/a2/erasure/h5b_per_source.md": "0f56be7c41d72719853e1a4d582a6749335aa47d3f1e9ff8adda7baaf20d8d66",
+    "results/encoders/bertimbau_base/a2/erasure/h5b_summary.json": "057356d3d1a8a147182f24dfe8065e9b4024c6fc3b49dcdafbc7bea882a7294b"
+  },
+  "params": {
+    "a1": {
+      "compare": {
+        "n_boot": 1000
+      },
+      "e1": {
+        "c_grid": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "class_map": {
+          "mumin_pt": "claims",
+          "selau_pfn": "claims"
+        },
+        "estimator": "svm",
+        "protocol": "RG",
+        "tasks": [
+          {
+            "levels": [
+              "L0",
+              "L4",
+              "L5",
+              "L6"
+            ],
+            "task": "prov5",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "fake_only"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "true_only"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "src6",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4",
+              "L5"
+            ],
+            "task": "pair:covid19br|fakewhatsapp_br",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L0",
+              "L4"
+            ],
+            "task": "pair:mumin_pt|selau_pfn",
+            "variant": "all"
+          }
+        ]
+      },
+      "e2": {
+        "c_grid": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "level": "L0",
+        "models": [
+          "B0",
+          "B1",
+          "B2",
+          "B3",
+          "B4",
+          "F1"
+        ],
+        "n_boot": 1000,
+        "protocols": [
+          "R",
+          "RG",
+          "LODO",
+          "LOPO",
+          "WP",
+          "IF",
+          "T"
+        ],
+        "provenance_baselines": [
+          "B1",
+          "B2",
+          "B4"
+        ],
+        "scenarios": [
+          "S1",
+          "S2",
+          "S3",
+          "S4"
+        ],
+        "sensitivity": {
+          "models": [
+            "B0",
+            "B1",
+            "B4",
+            "F1"
+          ],
+          "protocols": [
+            "RG",
+            "LODO"
+          ]
+        }
+      },
+      "representation": "bertimbau_base"
+    },
+    "a2": {
+      "cgrid": {
+        "c_grid": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ],
+        "e1_tasks": [
+          {
+            "levels": [
+              "L4",
+              "L5"
+            ],
+            "task": "prov5",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "fake_only"
+          },
+          {
+            "levels": [
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "true_only"
+          },
+          {
+            "levels": [
+              "L4"
+            ],
+            "task": "pair:covid19br|fakewhatsapp_br",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L4"
+            ],
+            "task": "pair:mumin_pt|selau_pfn",
+            "variant": "all"
+          }
+        ],
+        "e2_models": [
+          "F1",
+          "B2",
+          "B4"
+        ],
+        "e2_protocols": [
+          "RG",
+          "LODO"
+        ],
+        "n_jobs": 4
+      },
+      "criteria": {
+        "control_max_macro_f1": 0.25,
+        "h5a_refute": 0.05,
+        "h5a_support": 0.3,
+        "h5b_delta": 0.02
+      },
+      "erasure": {
+        "c_grid": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "level": "L0",
+        "mlp": {
+          "hidden": 256,
+          "max_iter": 200
+        },
+        "mlp_variants": [
+          "orig",
+          "cond"
+        ],
+        "n_jobs": 4,
+        "n_random": 5,
+        "protocols": [
+          "RG",
+          "LODO"
+        ],
+        "residual_protocols": [
+          "RG"
+        ]
+      },
+      "n_boot": 1000,
+      "probe": {
+        "alpha_exponents": {
+          "start": -6.0,
+          "step": 0.5,
+          "stop": 2.0
+        },
+        "class_map": {
+          "mumin_pt": "claims",
+          "selau_pfn": "claims"
+        },
+        "genre_groups": {
+          "factcheck_claim": [
+            "mumin_pt",
+            "selau_pfn"
+          ],
+          "news_article": [
+            "fakebr"
+          ],
+          "whatsapp_message": [
+            "covid19br",
+            "fakewhatsapp_br"
+          ]
+        },
+        "levels": {
+          "L0": [
+            "src6",
+            "prov5",
+            "genre3",
+            "pair",
+            "control",
+            "veracity",
+            "b4r",
+            "b2r"
+          ],
+          "L4": [
+            "src6",
+            "prov5",
+            "genre3",
+            "pair",
+            "control"
+          ]
+        },
+        "pair": [
+          "covid19br",
+          "fakewhatsapp_br"
+        ]
+      },
+      "representation": "bertimbau_base",
+      "tension": {
+        "t1_levels": [
+          "L0",
+          "L4"
+        ],
+        "t2_models": [
+          "F1",
+          "B1",
+          "B2",
+          "B4"
+        ]
+      }
+    },
+    "e1.class_map": {
+      "mumin_pt": "claims",
+      "selau_pfn": "claims"
+    },
+    "hypotheses": {
+      "h1a": {
+        "level": "L4",
+        "refute": 0.5,
+        "support": 0.8,
+        "task": "prov5",
+        "variant": "all"
+      },
+      "h1b": {
+        "level": "L4",
+        "refute": 0.5,
+        "support": 0.8,
+        "task": "prov5",
+        "variants": [
+          "fake_only",
+          "true_only"
+        ]
+      },
+      "h1c": {
+        "level": "L4",
+        "refute": 0.6,
+        "support": 0.75,
+        "task": "pair:covid19br|fakewhatsapp_br",
+        "variant": "all"
+      },
+      "h1d": {
+        "level": "L4",
+        "task": "pair:mumin_pt|selau_pfn",
+        "variant": "all"
+      },
+      "h1e": {
+        "level": "L5",
+        "refute": 0.4,
+        "support": 0.6,
+        "task": "prov5",
+        "variant": "all"
+      },
+      "h2": {
+        "b_prov": "B4",
+        "metric": "auroc",
+        "refute": 0.2,
+        "support": 0.5,
+        "support_ci_low": 0.35
+      },
+      "h3a": {
+        "metric": "macro_f1",
+        "min_per_class": 50,
+        "refute": 0.05,
+        "support": 0.15
+      },
+      "h3b": {
+        "alpha": 0.05,
+        "min_per_class": 50
+      },
+      "n_boot": 1000
+    },
+    "seed": 20261130
+  },
+  "stage": "a2-erasure:confirmatory",
+  "started_utc": "2026-12-01T22:35:01+00:00",
+  "status": "ok"
+}

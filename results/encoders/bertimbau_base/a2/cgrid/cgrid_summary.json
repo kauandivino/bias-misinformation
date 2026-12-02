@@ -1,0 +1,46 @@
+{
+  "e1": {
+    "c_counts": {
+      "0.0001": 5,
+      "0.001": 10,
+      "0.01": 12,
+      "0.1": 2,
+      "1.0": 1
+    },
+    "convergence_warnings": 6,
+    "decisions": {
+      "H1A": "inconclusiva",
+      "H1B": "inconclusiva",
+      "H1C": "suportada",
+      "H1D": "exploratória",
+      "H1E": "inconclusiva"
+    },
+    "share_c_outside_a1_grid": 0.5,
+    "v3_max_abs_diff_same_c": 0.0
+  },
+  "e2": {
+    "c_counts": {
+      "B2": {
+        "0.01": 1,
+        "0.1": 8,
+        "1.0": 2
+      },
+      "B4": {
+        "0.001": 10,
+        "0.01": 1
+      },
+      "F1": {
+        "0.01": 7,
+        "0.1": 1,
+        "1.0": 3
+      }
+    },
+    "convergence_warnings": 0,
+    "decisions": {
+      "H2": "suportada",
+      "H3A": "inconclusiva"
+    },
+    "share_c_outside_a1_grid": 0.30303030303030304,
+    "v3_max_abs_diff_same_c": 0.37240437100644896
+  }
+}

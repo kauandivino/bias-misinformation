@@ -1,0 +1,26 @@
+| model | rep | measure | point | ci_low | ci_high |
+|---|---|---|---|---|---|
+| F1 | tfidf | auroc | 0.857 | 0.853 | 0.861 |
+| F1 | tfidf | auc_within | 0.786 | 0.779 | 0.793 |
+| F1 | tfidf | auc_between | 0.879 | 0.876 | 0.883 |
+| F1 | emb | auroc | 0.851 | 0.848 | 0.855 |
+| F1 | emb | auc_within | 0.781 | 0.774 | 0.787 |
+| F1 | emb | auc_between | 0.874 | 0.871 | 0.878 |
+| B1 | tfidf | auroc | 0.756 | 0.755 | 0.758 |
+| B1 | tfidf | auc_within | 0.500 | 0.492 | 0.507 |
+| B1 | tfidf | auc_between | 0.839 | 0.839 | 0.839 |
+| B1 | emb | auroc | 0.756 | 0.755 | 0.758 |
+| B1 | emb | auc_within | 0.500 | 0.492 | 0.507 |
+| B1 | emb | auc_between | 0.839 | 0.839 | 0.839 |
+| B2 | tfidf | auroc | 0.703 | 0.700 | 0.706 |
+| B2 | tfidf | auc_within | 0.424 | 0.417 | 0.431 |
+| B2 | tfidf | auc_between | 0.793 | 0.790 | 0.796 |
+| B2 | emb | auroc | 0.719 | 0.715 | 0.722 |
+| B2 | emb | auc_within | 0.505 | 0.498 | 0.511 |
+| B2 | emb | auc_between | 0.787 | 0.784 | 0.791 |
+| B4 | tfidf | auroc | 0.686 | 0.682 | 0.689 |
+| B4 | tfidf | auc_within | 0.428 | 0.421 | 0.436 |
+| B4 | tfidf | auc_between | 0.768 | 0.765 | 0.772 |
+| B4 | emb | auroc | 0.705 | 0.701 | 0.708 |
+| B4 | emb | auc_within | 0.437 | 0.429 | 0.445 |
+| B4 | emb | auc_between | 0.791 | 0.788 | 0.793 |
