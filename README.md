@@ -23,8 +23,9 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] Pré-registro de E1/E2 congelado (revisão da orientação pendente)
 - [x] **E1 e E2 executados (confirmatórios)** — ver [achados/2026-11-30_E1_E2_primeiros_resultados.md](achados/2026-11-30_E1_E2_primeiros_resultados.md)
 - [x] **Adendo A1: E1/E2 com embeddings congelados do BERTimbau-base (confirmatório, CPU)** — [projeto/preregistro_A1.md](projeto/preregistro_A1.md) · ver [achados/2026-12-01_A1_embeddings_congelados.md](achados/2026-12-01_A1_embeddings_congelados.md)
-- [ ] Ajuste fino de encoders (exige GPU; adendo futuro)
-- [ ] E3–E6
+- [x] **Adendo A2: Estudo 4 com o encoder congelado (sondas por camada, apagamento LEACE) + brechas do A1 (confirmatório, CPU)** — [projeto/preregistro_A2.md](projeto/preregistro_A2.md) · ver [achados/2026-12-01_A2_E4_camadas_apagamento.md](achados/2026-12-01_A2_E4_camadas_apagamento.md)
+- [ ] Ajuste fino de encoders (exige GPU; adendo A3)
+- [ ] E3, E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir
 
@@ -54,10 +55,21 @@ python -m provbias embed --rep bertimbau_base   # ≈6,5 h em 4 núcleos; não u
 python -m provbias embed-verify                 # integridade e alinhamento item → linha
 python -m provbias a1-e1 && python -m provbias a1-e2   # exigem preregistro_A1.yaml congelado
 python -m provbias a1-compare && python -m provbias a1-consistency
+
+# Adendo A2 (Estudo 4 com o encoder congelado + brechas do A1; exige preregistro_A2.yaml congelado)
+python -m provbias a2-probe     # sondas ridge por camada (13 camadas; L0 e L4)
+python -m provbias a2-tension   # tensão E1×E2 (T1, T2) + LODO por fold (G2) + truncamento (G3)
+python -m provbias a2-erasure   # LEACE condicional/marginal/aleatório na representação do detector
+python -m provbias a2-cgrid     # A1 refeito com a grade de C estendida (G1)
+python -m provbias a2-report    # decisões H5a·C, H5b·C, H5·C e leituras P1–P3
 ```
 
 Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`
 sem `-s`: o `-f` força toda a cadeia a montante (inclusive a extração de embeddings).
+
+Reprodução bit a bit de modelos com `lbfgs` multinomial (o B2) exige o mesmo número de threads de BLAS
+da execução original: o A1 rodou com 4 threads; `a2-erasure`/`a2-cgrid` rodam em 4 processos com 1
+thread cada (ver o desvio do adendo A2).
 
 ```mermaid
 graph LR
