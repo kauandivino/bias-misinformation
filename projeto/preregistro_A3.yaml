@@ -1,0 +1,26 @@
+# Estado máquina-legível do adendo A3 (lido por provbias.a3.common.require_frozen_a3).
+# CONGELADO: mudanças em projeto/preregistro_A3.md, params.yaml (a3, a2, encoders.bertimbau_base,
+# hypotheses), no código (src/provbias/a3, kaggle/) ou nos artefatos abaixo são DESVIOS (§7).
+status: frozen
+addendum: A3
+frozen_utc: "2026-12-24T18:52:57+00:00"
+frozen_commit: 2040defad1f4c4c1a1039e2d0d696dd8201d6bf4   # texto, parâmetros, código e notebook congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-24"
+advisor_review: "aval para prosseguir comunicado pelo discente; revisão formal do texto: pendente"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A1: a244d983653d9e2e6f18953a3fe475c78c8d01a5
+  A2: 87b74aceb4a419f3a6eb069546298574a0f6a7d9
+representation: bertimbau_base_ft
+studies: [a3-finetune, a3-integrate, a3-analysis]
+corpus_sha256: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+splits_sha256: 2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210
+content_sha256:             # só para a3-finetune no Kaggle (V1): conteúdo canônico, insensível à versão do pyarrow
+  corpus.parquet: bf81bdbd4d1ffd2110978f6d933be6fd194cdfa796f6ebd5f5383926b03544a4
+  splits.parquet: 5923193c6cc94dec83f10414f47956676de46a5af2ad766eea3d88ee04877920
+weights_sha256: cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955   # = A1
+artifacts_sha256:
+  data/processed/predictions/e2.parquet: 1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5
+  data/processed/encoders/bertimbau_base/predictions/e2.parquet: 5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c
+  data/processed/encoders/bertimbau_base/a2/probe/probe_predictions.parquet: 690c23257a3ac09ba31bc704fbeeed5a7ef45e70764f5f018958082491c79855
+  data/processed/encoders/bertimbau_base/a2/erasure/erasure_predictions.parquet: 934bef2a3f386af57e094d8bce3fa5867c4b6dec3aac5d254c2ed948f8705d02
