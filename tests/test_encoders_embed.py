@@ -24,7 +24,7 @@ def tiny(tmp_path_factory):
     d = tmp_path_factory.mktemp("tok")
     vocab = ["[PAD]", "[UNK]", "[CLS]", "[SEP]", "[MASK]", *WORDS, *[f"##{c}" for c in "abcdefghij"]]
     (d / "vocab.txt").write_text("\n".join(vocab), encoding="utf-8")
-    tok = transformers.BertTokenizerFast(vocab_file=str(d / "vocab.txt"), do_lower_case=False)
+    tok = transformers.BertTokenizerFast(vocab=str(d / "vocab.txt"), do_lower_case=False)
     torch.manual_seed(0)
     cfg = transformers.BertConfig(vocab_size=len(vocab), hidden_size=32, num_hidden_layers=2,
                                   num_attention_heads=2, intermediate_size=64, max_position_embeddings=64)

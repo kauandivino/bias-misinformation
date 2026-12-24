@@ -214,6 +214,69 @@ def _cmd_a2(args, paths: Paths) -> None:
         log.info("A2 %s (%s): %s", part, mode, notes.get("decisions", ""))
 
 
+def _check_a3_bundle(paths: Paths, src) -> None:
+    """O código que rodou na GPU (commit em ``bundle.json``) não pode diferir do congelado em código,
+    parâmetros, texto do adendo ou notebook (V1 do pré-registro A3)."""
+    import json
+    import subprocess
+
+    import yaml
+
+    from provbias.a3.common import addendum_file
+
+    b = src / "bundle.json"
+    if not b.exists():
+        raise RuntimeError(f"{b} ausente: não há como conferir o código que rodou na GPU")
+    commit = json.loads(b.read_text(encoding="utf-8"))["commit"]
+    frozen = yaml.safe_load(addendum_file(paths).read_text(encoding="utf-8"))["frozen_commit"]
+    r = subprocess.run(["git", "diff", "--quiet", frozen, commit, "--", "src", "params.yaml", "projeto/preregistro_A3.md",
+                        "kaggle"], cwd=paths.root)
+    if r.returncode != 0:
+        raise RuntimeError(f"o código da GPU ({commit[:12]}) difere do congelado ({frozen[:12]}) ou o commit não existe aqui")
+    log.info("A3: código da GPU (%s) equivalente ao congelado (%s)", commit[:12], frozen[:12])
+
+
+def _cmd_a3(args, paths: Paths) -> None:
+    """Adendo A3 (ajuste fino): a3-finetune (GPU) | a3-integrate | a3-analysis (CPU)."""
+    from pathlib import Path
+
+    from provbias.a3.common import addendum_file, local_artifacts, require_frozen_a3, results_root
+
+    params = load_params(paths)
+    exploratory = getattr(args, "exploratory", False)
+    mode = require_frozen_a3(paths, args.cmd, allow_exploratory=exploratory)
+    used = {"seed": params["seed"], "a3": params["a3"], "a2": params["a2"], "hypotheses": params["hypotheses"],
+            "encoders": {params["a3"]["base"]: params["encoders"][params["a3"]["base"]]}}
+    if args.cmd == "a3-finetune":
+        out = Path(args.out)
+        with RunManifest(paths.root, f"{args.cmd}:{mode}", out / "_run_finetune.json", params=used,
+                         inputs=[paths.corpus, paths.splits, addendum_file(paths)]) as rm:
+            from provbias.a3.finetune import run_finetune
+
+            _, notes = run_finetune(paths, params, out, max_hours=args.max_hours, only=args.only, exploratory=exploratory)
+            for k, v in notes.items():
+                rm.note(k, v)
+        log.info("A3: concluídas %d, puladas %d, faltam %d", len(notes["done"]), len(notes["skipped"]), len(notes["remaining"]))
+        return
+    src = Path(args.src)
+    if mode == "confirmatory":
+        _check_a3_bundle(paths, src)
+    part = "finetune" if args.cmd == "a3-integrate" else "report"
+    with RunManifest(paths.root, f"{args.cmd}:{mode}", results_root(paths, params) / part / f"_run_{args.cmd}.json",
+                     params=used, inputs=[paths.corpus, paths.splits, addendum_file(paths), *local_artifacts(paths).values(),
+                                          *sorted(src.glob("jobs/*/job.json"))]) as rm:
+        if args.cmd == "a3-integrate":
+            from provbias.a3.integrate import run_integrate as fn
+        else:
+            from provbias.a3.analysis import run_analysis as fn
+        outputs, notes = (fn(paths, params, src, exploratory=exploratory) if args.cmd == "a3-integrate"
+                          else fn(paths, params, src))
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+        log.info("A3 %s (%s): %s", args.cmd, mode, notes.get("decisions", ""))
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -298,9 +361,24 @@ def build_parser() -> argparse.ArgumentParser:
         s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
         s.set_defaults(func=_cmd_a2)
 
+    s = sub.add_parser("a3-finetune", help="Adendo A3: ajuste fino na GPU (Kaggle/Colab); retomável")
+    s.add_argument("--out", required=True, help="diretório das saídas (ex.: /kaggle/working/a3)")
+    s.add_argument("--max-hours", type=float, default=11.0, help="não inicia tarefa que estoure este orçamento")
+    s.add_argument("--only", nargs="*", help="ids de tarefas (padrão: todas as pré-registradas)")
+    s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
+    s.set_defaults(func=_cmd_a3)
+    for cmd, desc in (("a3-integrate", "importa e verifica as saídas da GPU; avaliador congelado (H2·F, H3a·F)"),
+                      ("a3-analysis", "sondas, LEACE, comparação pareada e decisões H5·F")):
+        s = sub.add_parser(cmd, help=f"Adendo A3: {desc}")
+        s.add_argument("--src", required=True, help="diretório baixado da GPU (contém jobs/)")
+        if cmd == "a3-integrate":
+            s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
+        s.set_defaults(func=_cmd_a3)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
     ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
+    ph.add_argument("--a3", action="store_true", help="imprime os hashes dos artefatos locais lidos pelo adendo A3")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -329,6 +407,12 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
         print("embeddings_sha256:")
         for f in embedding_files(paths, args.rep):
             print(f"  {f.name}: {sha256_file(f)}")
+    if getattr(args, "a3", False):
+        from provbias.a3.common import local_artifacts
+
+        print("artifacts_sha256:")
+        for name, f in local_artifacts(paths).items():
+            print(f"  {name}: {sha256_file(f)}")
     if args.a2:
         from provbias.e4.common import artifacts
 

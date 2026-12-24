@@ -360,3 +360,61 @@ stages:
     outs:
       - results/encoders/bertimbau_base/a2/report:
           cache: false
+
+  # ---- Adendo A3: ajuste fino (GPU no Kaggle/Colab; ver kaggle/README.md). As saídas da GPU ficam em
+  # data/external/a3_kaggle (baixadas; fora do git). Exigem projeto/preregistro_A3.yaml congelado.
+  a3_integrate:
+    cmd: python -m provbias a3-integrate --src data/external/a3_kaggle
+    deps: &a3_deps
+      - data/external/a3_kaggle
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - projeto/preregistro_A3.yaml
+      - src/provbias/a3
+      - src/provbias/experiments
+      - src/provbias/encoders/common.py
+      - src/provbias/eval
+      - src/provbias/utils
+      - src/provbias/config.py
+      - src/provbias/paths.py
+    params: &a3_params
+      - seed
+      - a1
+      - a2
+      - a3
+      - hypotheses
+    outs:
+      - data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet
+      - results/encoders/bertimbau_base_ft/finetune:
+          cache: false
+      - results/encoders/bertimbau_base_ft/e2/main:
+          cache: false
+
+  a3_analysis:
+    cmd: python -m provbias a3-analysis --src data/external/a3_kaggle
+    deps:
+      - data/external/a3_kaggle
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base/a2/probe/probe_predictions.parquet
+      - data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet
+      - results/encoders/bertimbau_base_ft/finetune
+      - results/encoders/bertimbau_base_ft/e2/main
+      - projeto/preregistro_A3.yaml
+      - src/provbias/a3
+      - src/provbias/e4
+      - src/provbias/eval
+      - src/provbias/utils
+    params: *a3_params
+    outs:
+      - data/processed/encoders/bertimbau_base_ft/a2
+      - results/encoders/bertimbau_base_ft/a2:
+          cache: false
+      - results/encoders/bertimbau_base_ft/compare:
+          cache: false
+      - results/encoders/bertimbau_base_ft/report:
+          cache: false

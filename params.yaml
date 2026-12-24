@@ -199,3 +199,33 @@ a2:
     h5a_refute: 0.05             # "seletividade ≈ 0"
     control_max_macro_f1: 0.25   # validade da tarefa de controle (acaso ≈ 0,12–0,17)
     h5b_delta: 0.02              # menor efeito diferencial de interesse (macro-F1)
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A3 — ajuste fino do BERTimbau-base (família F2) em GPU gratuita (Kaggle/Colab), matriz
+# reduzida (projeto/preregistro_A3.md). Congelado junto com projeto/preregistro_A3.yaml; mudanças
+# depois do congelamento são DESVIOS (preregistro_A3.md §7). Hiperparâmetros fixados a priori
+# (recomendações usuais para BERT-base); nenhum é escolhido olhando teste ou OOD.
+# ------------------------------------------------------------------------------------------------
+a3:
+  base: bertimbau_base             # chave em encoders (modelo, revisão e pesos congelados do A1)
+  representation: bertimbau_base_ft
+  n_boot: 1000
+  finetune:
+    max_length: 512                # = A1
+    dropout: 0.1
+    lr: 2.0e-5
+    weight_decay: 0.01
+    warmup_ratio: 0.1
+    epochs: 3                      # época escolhida pelo macro-F1 na validação ID do fold
+    batch_size: 16
+    megabatch: 50                  # ordenação por comprimento dentro de 50 lotes (menos padding)
+    max_grad_norm: 1.0
+    fp16: true                     # precisão mista em GPU
+    eval_token_budget: 16384       # lotes de inferência (só desempenho; não muda resultados)
+    max_restarts: 2                # regra de instabilidade (uma classe na validação em todas as épocas)
+  matrix:                          # ordem = prioridade (o que decide H2 primeiro)
+    jobs:
+      - {protocol: RG, model: F1, store: layers}   # detector + médias das 13 camadas (E4·F)
+      - {protocol: RG, model: B4}                  # rótulos permutados dentro da fonte (H2·F)
+      - {protocol: LODO, model: F1, store: last}   # fora da fonte (H3a·F, H5b·F)
+    seed_replicates: {protocol: RG, fold: 0, model: F1, n: 2}   # variabilidade entre sementes
