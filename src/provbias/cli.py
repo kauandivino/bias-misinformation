@@ -277,6 +277,27 @@ def _cmd_a3(args, paths: Paths) -> None:
         log.info("A3 %s (%s): %s", args.cmd, mode, notes.get("decisions", ""))
 
 
+def _cmd_a4(args, paths: Paths) -> None:
+    """Adendo A4 (calibração e limiar fora da fonte; CPU)."""
+    from provbias.a4.common import addendum_file, artifacts, require_frozen_a4, results_root
+    from provbias.a4.report import run_calibration
+
+    params = load_params(paths)
+    mode = require_frozen_a4(paths, params, args.cmd, allow_exploratory=args.exploratory)
+    used = {"seed": params["seed"], "a4": params["a4"]}
+    out = results_root(paths)
+    if mode == "exploratory":
+        out = out / "exploratory"
+        params = {**params, "_a4_out": str(out)}
+    with RunManifest(paths.root, f"{args.cmd}:{mode}", out / "_run.json", params=used,
+                     inputs=[paths.corpus, addendum_file(paths), *artifacts(paths, params).values()]) as rm:
+        outputs, notes = run_calibration(paths, params)
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+    log.info("A4 %s (%s): %s", args.cmd, mode, notes.get("decisions", ""))
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -375,10 +396,15 @@ def build_parser() -> argparse.ArgumentParser:
             s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
         s.set_defaults(func=_cmd_a3)
 
+    s = sub.add_parser("a4-calibration", help="Adendo A4: calibração e limiar fora da fonte (exige preregistro_A4.yaml)")
+    s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
+    s.set_defaults(func=_cmd_a4)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
     ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
     ph.add_argument("--a3", action="store_true", help="imprime os hashes dos artefatos locais lidos pelo adendo A3")
+    ph.add_argument("--a4", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A4")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -412,6 +438,12 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
 
         print("artifacts_sha256:")
         for name, f in local_artifacts(paths).items():
+            print(f"  {name}: {sha256_file(f)}")
+    if getattr(args, "a4", False):
+        from provbias.a4.common import artifacts as a4_artifacts
+
+        print("artifacts_sha256:")
+        for name, f in a4_artifacts(paths, load_params(paths)).items():
             print(f"  {name}: {sha256_file(f)}")
     if args.a2:
         from provbias.e4.common import artifacts

@@ -418,3 +418,26 @@ stages:
           cache: false
       - results/encoders/bertimbau_base_ft/report:
           cache: false
+
+  # ---- Adendo A4: calibração e limiar fora da fonte (CPU). Exige projeto/preregistro_A4.yaml congelado.
+  a4_calibration:
+    cmd: python -m provbias a4-calibration
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet
+      - results/e2/main/hyp_h3a_per_source.csv
+      - results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv
+      - results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv
+      - projeto/preregistro_A4.yaml
+      - src/provbias/a4
+      - src/provbias/eval
+      - src/provbias/utils
+    params:
+      - seed
+      - a4
+    outs:
+      - data/processed/a4
+      - results/a4:
+          cache: false

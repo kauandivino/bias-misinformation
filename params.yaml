@@ -229,3 +229,37 @@ a3:
       - {protocol: RG, model: B4}                  # rótulos permutados dentro da fonte (H2·F)
       - {protocol: LODO, model: F1, store: last}   # fora da fonte (H3a·F, H5b·F)
     seed_replicates: {protocol: RG, fold: 0, model: F1, n: 2}   # variabilidade entre sementes
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A4 — calibração e limiar de decisão fora da fonte (projeto/preregistro_A4.md). Só CPU; usa as
+# predições congeladas do E2 (TF-IDF), do A1 (BERTimbau congelado) e do A3 (BERTimbau ajustado).
+# Congelado junto com projeto/preregistro_A4.yaml; mudanças depois do congelamento são DESVIOS (§7).
+# ------------------------------------------------------------------------------------------------
+a4:
+  scenario: main
+  id_protocol: RG                  # treinado COM a fonte (mesmos itens do H3a)
+  ood_protocol: LODO               # treinado SEM a fonte
+  min_per_class: 50                # = hypotheses.h3a (fontes elegíveis para as médias)
+  models:                          # ordem = ordem nas tabelas
+    tfidf: {label: "TF-IDF", predictions: data/processed/predictions/e2.parquet,
+            h3a: results/e2/main/hyp_h3a_per_source.csv}
+    frozen: {label: "BERTimbau congelado", predictions: data/processed/encoders/bertimbau_base/predictions/e2.parquet,
+             h3a: results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv}
+    ft: {label: "BERTimbau ajustado", predictions: data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet,
+         h3a: results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv}
+  primary_model: ft
+  k_grid: [10, 20, 50, 100]        # rótulos da fonte nova (k <= metade da menor fonte elegível: 294/2)
+  k_main: 50                       # orçamento das decisões (H6c) e da calibração descritiva
+  pi_train: 0.5                    # priori implícita no treino (pesos de classe balanceados)
+  em: {tol: 1.0e-10, clip: 1.0e-12}
+  platt: {lambda: 1.0}             # penalidade rumo à identidade (a=1, b=0)
+  ece_bins: 15
+  n_point_draws: 1000              # sorteios de k rótulos (estimativa pontual = média)
+  n_point_splits: 200              # metades do oráculo O2 (estimativa pontual = média)
+  n_boot: 1000
+  n_jobs: 4                        # fontes em paralelo (só tempo; cada fonte tem sementes próprias)
+  min_oracle_gain: 0.02            # abaixo disso não há lacuna de limiar a fechar (H6b/H6c inconclusivas)
+  hypotheses:
+    h6a: {support: 0.50, support_ci_low: 0.35, refute: 0.20}
+    h6b: {method: U2, support: 0.25, refute_ci_high: 0.10}
+    h6c: {method: K1, k: 50, support: 0.50, support_ci_low: 0.25, refute_ci_high: 0.25}
