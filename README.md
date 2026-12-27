@@ -24,7 +24,7 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **E1 e E2 executados (confirmatórios)** — ver [achados/2026-11-30_E1_E2_primeiros_resultados.md](achados/2026-11-30_E1_E2_primeiros_resultados.md)
 - [x] **Adendo A1: E1/E2 com embeddings congelados do BERTimbau-base (confirmatório, CPU)** — [projeto/preregistro_A1.md](projeto/preregistro_A1.md) · ver [achados/2026-12-01_A1_embeddings_congelados.md](achados/2026-12-01_A1_embeddings_congelados.md)
 - [x] **Adendo A2: Estudo 4 com o encoder congelado (sondas por camada, apagamento LEACE) + brechas do A1 (confirmatório, CPU)** — [projeto/preregistro_A2.md](projeto/preregistro_A2.md) · ver [achados/2026-12-01_A2_E4_camadas_apagamento.md](achados/2026-12-01_A2_E4_camadas_apagamento.md)
-- [ ] **Adendo A3: ajuste fino do BERTimbau-base** — pré-registro congelado ([projeto/preregistro_A3.md](projeto/preregistro_A3.md)); código e notebook prontos; **aguardando a rodada na GPU do Kaggle** ([kaggle/README.md](kaggle/README.md))
+- [x] **Adendo A3: ajuste fino do BERTimbau-base** — pré-registro [projeto/preregistro_A3.md](projeto/preregistro_A3.md); rodado no Kaggle (T4); H2·F, H3a·F e H5a·F suportadas, H5b·F refutada ([achados](achados/2026-12-26_A3_ajuste_fino.md))
 - [ ] E3, E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir

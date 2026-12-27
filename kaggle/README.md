@@ -54,3 +54,17 @@ análises rodam depois, nesta máquina.
 - Não troque hiperparâmetros por causa de um resultado.
   - Se um ajuste divergir, a regra pré-registrada de reinício age sozinha.
   - Se a sessão cair, basta rodar de novo: a execução é retomável.
+
+## Rodando célula por célula (sem "Save & Run All")
+
+Numa sessão interativa o Kaggle apaga `/kaggle/working` quando a sessão termina. O `a3_kaggle.py` salva
+cada tarefa assim que ela termina:
+
+1. Crie um token de **escrita** no Hugging Face (Settings → Access Tokens).
+2. No notebook: **Add-ons → Secrets → Add secret**, nome `HF_TOKEN`, valor = o token; marque o acesso
+   para este notebook.
+3. Rode as células em ordem. A célula do ajuste fino roda o treino em segundo plano e envia cada tarefa
+   para o dataset **privado** `<seu-usuário>/provbias-a3-saidas` no Hugging Face, além de gerar um `.zip`
+   por tarefa em `/kaggle/working/a3_zips` (com link de download).
+4. Se a sessão cair, abra de novo e rode tudo: as tarefas já salvas são baixadas e puladas.
+5. No fim, baixe o dataset do Hugging Face (ele tem `bundle.json` e `jobs/`) para `data/external/a3_kaggle/`.

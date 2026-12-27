@@ -37,3 +37,14 @@ htmlcov/
 Thumbs.db
 .vscode/
 .idea/
+
+# --- Saídas pesadas da GPU (ficam em /data, controladas pelo DVC) ---
+*.npy
+*.zip
+
+# --- Material pessoal não versionado (apresentação e modelo da UFG) ---
+/apresentacao/
+/template_inf_ufg.pdf
+
+# --- Configuração local do Claude Code ---
+.claude/settings.local.json
