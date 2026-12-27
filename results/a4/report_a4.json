@@ -1,0 +1,22 @@
+{
+  "decisions": {
+    "H6a·frozen": "refutada",
+    "H6a·ft": "inconclusiva",
+    "H6a·tfidf": "inconclusiva",
+    "H6b·frozen": "refutada",
+    "H6b·ft": "refutada",
+    "H6b·tfidf": "refutada",
+    "H6c·frozen": "inconclusiva",
+    "H6c·ft": "suportada",
+    "H6c·tfidf": "suportada"
+  },
+  "eligible": [
+    "covid19br",
+    "fakebr",
+    "fakewhatsapp_br",
+    "llm4br300",
+    "selau_pfn"
+  ],
+  "v3_v4_ok": false,
+  "v5_flags": 22
+}

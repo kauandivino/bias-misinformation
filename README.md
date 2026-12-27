@@ -25,6 +25,7 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **Adendo A1: E1/E2 com embeddings congelados do BERTimbau-base (confirmatório, CPU)** — [projeto/preregistro_A1.md](projeto/preregistro_A1.md) · ver [achados/2026-12-01_A1_embeddings_congelados.md](achados/2026-12-01_A1_embeddings_congelados.md)
 - [x] **Adendo A2: Estudo 4 com o encoder congelado (sondas por camada, apagamento LEACE) + brechas do A1 (confirmatório, CPU)** — [projeto/preregistro_A2.md](projeto/preregistro_A2.md) · ver [achados/2026-12-01_A2_E4_camadas_apagamento.md](achados/2026-12-01_A2_E4_camadas_apagamento.md)
 - [x] **Adendo A3: ajuste fino do BERTimbau-base** — pré-registro [projeto/preregistro_A3.md](projeto/preregistro_A3.md); rodado no Kaggle (T4); H2·F, H3a·F e H5a·F suportadas, H5b·F refutada ([achados](achados/2026-12-26_A3_ajuste_fino.md))
+- [x] **Adendo A4: calibração e limiar fora da fonte** — pré-registro [projeto/preregistro_A4.md](projeto/preregistro_A4.md); só CPU; H6c (50 rótulos fecham a lacuna de limiar) suportada no TF-IDF e no ajustado, H6b (EM sem rótulos) refutada, H6a inconclusiva/refutada ([achados](achados/2026-12-27_A4_calibracao_limiar.md))
 - [ ] E3, E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir
@@ -68,6 +69,9 @@ python kaggle/make_bundle.py                                   # pacote de códi
 python -m provbias a3-finetune --out /kaggle/working/a3        # (no Kaggle) retomável
 python -m provbias a3-integrate --src data/external/a3_kaggle  # verifica e aplica o avaliador congelado
 python -m provbias a3-analysis --src data/external/a3_kaggle   # sondas, LEACE, comparação, H5·F
+
+# Adendo A4 (calibração e limiar fora da fonte; CPU)
+python -m provbias a4-calibration                              # H6a–H6c, leituras R1–R7
 ```
 
 Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`

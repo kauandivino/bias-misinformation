@@ -1,0 +1,91 @@
+model,source,check,value,ok
+tfidf,covid19br,V3 AUROC EM,2.584504688374345e-06,False
+tfidf,covid19br,V3 AUROC TS,0.0,True
+tfidf,covid19br,V3 AUROC Platt,0.0,True
+tfidf,covid19br,V4 decisões TS ≠ FIX,0.0,True
+tfidf,covid19br,AUROC OOD (contexto),0.6754680537990496,True
+frozen,covid19br,V3 AUROC EM,0.0,True
+frozen,covid19br,V3 AUROC TS,0.0,True
+frozen,covid19br,V3 AUROC Platt,0.0,True
+frozen,covid19br,V4 decisões TS ≠ FIX,0.0,True
+frozen,covid19br,AUROC OOD (contexto),0.6268306908208732,True
+ft,covid19br,V3 AUROC EM,0.0,True
+ft,covid19br,V3 AUROC TS,0.0,True
+ft,covid19br,V3 AUROC Platt,0.0,True
+ft,covid19br,V4 decisões TS ≠ FIX,0.0,True
+ft,covid19br,AUROC OOD (contexto),0.7439169374653245,True
+tfidf,fakebr,V3 AUROC EM,0.0,True
+tfidf,fakebr,V3 AUROC TS,0.0,True
+tfidf,fakebr,V3 AUROC Platt,0.0,True
+tfidf,fakebr,V4 decisões TS ≠ FIX,0.0,True
+tfidf,fakebr,AUROC OOD (contexto),0.7346789231576674,True
+frozen,fakebr,V3 AUROC EM,0.0,True
+frozen,fakebr,V3 AUROC TS,0.0,True
+frozen,fakebr,V3 AUROC Platt,0.0,True
+frozen,fakebr,V4 decisões TS ≠ FIX,0.0,True
+frozen,fakebr,AUROC OOD (contexto),0.738202741502269,True
+ft,fakebr,V3 AUROC EM,0.0,True
+ft,fakebr,V3 AUROC TS,0.0,True
+ft,fakebr,V3 AUROC Platt,0.0,True
+ft,fakebr,V4 decisões TS ≠ FIX,0.0,True
+ft,fakebr,AUROC OOD (contexto),0.7524496387885523,True
+tfidf,fakewhatsapp_br,V3 AUROC EM,1.1102230246251565e-16,True
+tfidf,fakewhatsapp_br,V3 AUROC TS,0.0,True
+tfidf,fakewhatsapp_br,V3 AUROC Platt,0.0,True
+tfidf,fakewhatsapp_br,V4 decisões TS ≠ FIX,0.0,True
+tfidf,fakewhatsapp_br,AUROC OOD (contexto),0.5994715904144382,True
+frozen,fakewhatsapp_br,V3 AUROC EM,0.0,True
+frozen,fakewhatsapp_br,V3 AUROC TS,0.0,True
+frozen,fakewhatsapp_br,V3 AUROC Platt,0.0,True
+frozen,fakewhatsapp_br,V4 decisões TS ≠ FIX,0.0,True
+frozen,fakewhatsapp_br,AUROC OOD (contexto),0.5780320690328299,True
+ft,fakewhatsapp_br,V3 AUROC EM,0.0,True
+ft,fakewhatsapp_br,V3 AUROC TS,0.0,True
+ft,fakewhatsapp_br,V3 AUROC Platt,0.0,True
+ft,fakewhatsapp_br,V4 decisões TS ≠ FIX,0.0,True
+ft,fakewhatsapp_br,AUROC OOD (contexto),0.6959036901612103,True
+tfidf,llm4br300,V3 AUROC EM,0.0,True
+tfidf,llm4br300,V3 AUROC TS,0.0,True
+tfidf,llm4br300,V3 AUROC Platt,0.0,True
+tfidf,llm4br300,V4 decisões TS ≠ FIX,0.0,True
+tfidf,llm4br300,AUROC OOD (contexto),0.9867549668874172,True
+frozen,llm4br300,V3 AUROC EM,0.0,True
+frozen,llm4br300,V3 AUROC TS,0.0,True
+frozen,llm4br300,V3 AUROC Platt,0.0,True
+frozen,llm4br300,V4 decisões TS ≠ FIX,0.0,True
+frozen,llm4br300,AUROC OOD (contexto),0.9335432779141388,True
+ft,llm4br300,V3 AUROC EM,0.0,True
+ft,llm4br300,V3 AUROC TS,0.0,True
+ft,llm4br300,V3 AUROC Platt,0.0,True
+ft,llm4br300,V4 decisões TS ≠ FIX,0.0,True
+ft,llm4br300,AUROC OOD (contexto),0.9755013198721808,True
+tfidf,mumin_pt,V3 AUROC EM,7.747973904681515e-06,False
+tfidf,mumin_pt,V3 AUROC TS,0.0,True
+tfidf,mumin_pt,V3 AUROC Platt,0.0,True
+tfidf,mumin_pt,V4 decisões TS ≠ FIX,0.0,True
+tfidf,mumin_pt,AUROC OOD (contexto),0.7571475059271999,True
+frozen,mumin_pt,V3 AUROC EM,1.1102230246251565e-16,True
+frozen,mumin_pt,V3 AUROC TS,0.0,True
+frozen,mumin_pt,V3 AUROC Platt,0.0,True
+frozen,mumin_pt,V4 decisões TS ≠ FIX,0.0,True
+frozen,mumin_pt,AUROC OOD (contexto),0.7733562673360916,True
+ft,mumin_pt,V3 AUROC EM,0.0,True
+ft,mumin_pt,V3 AUROC TS,0.0,True
+ft,mumin_pt,V3 AUROC Platt,0.0,True
+ft,mumin_pt,V4 decisões TS ≠ FIX,0.0,True
+ft,mumin_pt,AUROC OOD (contexto),0.874436334898424,True
+tfidf,selau_pfn,V3 AUROC EM,0.0,True
+tfidf,selau_pfn,V3 AUROC TS,0.0,True
+tfidf,selau_pfn,V3 AUROC Platt,0.0,True
+tfidf,selau_pfn,V4 decisões TS ≠ FIX,0.0,True
+tfidf,selau_pfn,AUROC OOD (contexto),0.624487626267547,True
+frozen,selau_pfn,V3 AUROC EM,0.0,True
+frozen,selau_pfn,V3 AUROC TS,0.0,True
+frozen,selau_pfn,V3 AUROC Platt,0.0,True
+frozen,selau_pfn,V4 decisões TS ≠ FIX,0.0,True
+frozen,selau_pfn,AUROC OOD (contexto),0.5688415175843078,True
+ft,selau_pfn,V3 AUROC EM,0.0,True
+ft,selau_pfn,V3 AUROC TS,0.0,True
+ft,selau_pfn,V3 AUROC Platt,0.0,True
+ft,selau_pfn,V4 decisões TS ≠ FIX,0.0,True
+ft,selau_pfn,AUROC OOD (contexto),0.6107158591950409,True

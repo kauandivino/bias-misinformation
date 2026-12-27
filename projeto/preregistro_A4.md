@@ -199,7 +199,8 @@ entre modelos sejam pareados (mesmas reamostras, divisões e sorteios):
 
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-12-27 | **V3 falhou em 2 de 54 checagens:** TF-IDF em covid19br (|Δ AUROC| = 2,6e-6) e em mumin_pt (7,7e-6), só para as posteriores ajustadas pelo EM. | Nessas fontes o máximo da verossimilhança do EM fica na borda (π ≈ 1 − 1e-12). As posteriores ajustadas ficam comprimidas perto de 1, e o arredondamento em ponto flutuante junta escores distintos (covid19br: 2.212 → 1.776 valores únicos). | Nenhum nas decisões: U1 e U2 usam limiares sobre o escore ORIGINAL (0 divergências conferidas entre "escore ≥ limiar" e "posterior ajustada ≥ 0,5"). Afeta só a ECE/Brier das posteriores do EM (R5) nessas duas fontes, em magnitude desprezível. Temperatura e Platt passaram em todas. |
+| 2026-12-27 | **V5 sinalizou 22 combinações** (modelo × fonte × k ≥ 20) com recuo para FIX acima de 5%. | Quase todas são do K3 (Platt com inclinação ≤ 0) em fontes onde o ranqueamento fora da fonte é fraco (selau_pfn, fakewhatsapp_br no congelado; até 38% dos sorteios com k = 20) e do MuMiN-PT (inelegível; 96% fake, amostras de uma classe só). O K1 com k = 50 (método do H6c) recua em ≤ 0,3% dos sorteios nas fontes elegíveis. | H6c não é afetada. As médias do K3 incluem os recuos (pré-registrado), o que o desfavorece onde o ranqueamento é fraco; isso é parte do resultado, não um ajuste. |
 
 ## 8. Congelamento
 

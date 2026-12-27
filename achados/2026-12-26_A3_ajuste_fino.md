@@ -54,3 +54,10 @@ Fecha o H2 do pré-projeto no cenário em que ele foi formulado (encoder ajustad
 coerente nos três níveis de modelo (TF-IDF, congelado, ajustado): o detector melhora, mas o atalho de
 proveniência continua explicando mais da metade do ganho. O ajuste fino aumenta a fonte codificada,
 e ela deixa de ser removível por apagamento linear. O principal custo fora da fonte é de limiar, não de ranqueamento.
+
+## Atualização (2026-12-27, adendo A4)
+
+A leitura 4 e a frase final ("o principal custo fora da fonte é de limiar, não de ranqueamento") foram
+**testadas no A4** e ficam corrigidas em parte. No modelo ajustado, cerca de 44% da queda RG→LODO é
+de limiar e 56% de ranqueamento. O limiar domina em covid19br e fakewhatsapp_br; o ranqueamento domina
+em fakebr e selau_pfn. Ver [achados do A4](2026-12-27_A4_calibracao_limiar.md).

@@ -1,0 +1,148 @@
+{
+  "duration_s": 312.07,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-27T01:10:42+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "cef7aa4093d71fa0e1ffbcb324c8445f864d86a1",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/encoders/bertimbau_base/predictions/e2.parquet": "5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c",
+    "data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet": "98a83c800612c2343654719b7ba3f8fe1341b216acb4f2f57502bfd69a0964ad",
+    "data/processed/predictions/e2.parquet": "1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5",
+    "projeto/preregistro_A4.yaml": "f9e092c69c2392bd609fb7563ad8fe54737e9cb5147db6956966660b1b8bc72d",
+    "results/e2/main/hyp_h3a_per_source.csv": "dd6002efeb9664b48d0661914ea0454eda58beb534d767c323f62340e1ba11ae",
+    "results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv": "7372df4e533a79e06d8ed8567972955efa21b002dc15e595d105ad541c37c318",
+    "results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv": "f56c8772a96565bee06b21cb1da032a77953c05e397359d5a74c0ab072833665"
+  },
+  "notes": {
+    "decisions": {
+      "H6a·frozen": "refutada",
+      "H6a·ft": "inconclusiva",
+      "H6a·tfidf": "inconclusiva",
+      "H6b·frozen": "refutada",
+      "H6b·ft": "refutada",
+      "H6b·tfidf": "refutada",
+      "H6c·frozen": "inconclusiva",
+      "H6c·ft": "suportada",
+      "H6c·tfidf": "suportada"
+    },
+    "eligible": [
+      "covid19br",
+      "fakebr",
+      "fakewhatsapp_br",
+      "llm4br300",
+      "selau_pfn"
+    ],
+    "v3_v4_ok": false,
+    "v5_flags": 22
+  },
+  "outputs": {
+    "data/processed/a4/replicates.parquet": "042ba6e8ca2b5691b188dc26739b6dbd1fc345f681d6fdf7698bafc31eefa939",
+    "results/a4/check_v2_h3a.csv": "f38183c7d86996c4d1d91f432dc93189ce414706e76ac5569c160391e0b3f376",
+    "results/a4/check_v2_h3a.md": "52bf1e3f4795a0561927dd0ad02a7085276981244f926f8864b07be9d80df43c",
+    "results/a4/check_v3_v4_monotone.csv": "c7872473a86532ad971adab043d651d459d7450b38452a44bed10daa76239959",
+    "results/a4/check_v3_v4_monotone.md": "de0c6c9e739fb30dcb1fa4d94dcd5d930f4685d9dec5fa16b4ed86dcb194cf2f",
+    "results/a4/check_v5_fallbacks.csv": "f1fc893b11d96d86d499d1b1bd33bf7fa648c7d1c5a918bae0e552841a3f2f9f",
+    "results/a4/check_v5_fallbacks.md": "217ec2a7fb4e511969c223a637d2cd2a941dd2ef1e1e5887447a4f0b6d87f843",
+    "results/a4/fig_a4_decomposition.png": "064b1740ed1a11779942a8b0795906aee772e9faef2247e9486ecadbed61adc9",
+    "results/a4/fig_a4_gap_k.png": "6d7e99b265f54f03e7ec4b19cba1d945e3f2056fdb41585a35ebc0894e1d1213",
+    "results/a4/hypotheses_a4.csv": "ce2f494329c3b7d94c56e9d53993381caebe451f493ab8e2d13fb2a58dce9097",
+    "results/a4/hypotheses_a4.md": "f999ebca556537848d93e044100cb7fda4c170aa82f47b46b93ec98fb5c30936",
+    "results/a4/model_contrasts.csv": "5bccb81c1f55ca401776255b1a9863f09705b81956e50b20039402d126e62666",
+    "results/a4/model_contrasts.md": "47f91975df5338243c2095ac74f318fedfac6440419971a21e7348d17de5827c",
+    "results/a4/per_source.csv": "c0f4a7debee019da4e66c2c25e39da72760c33140c6c362928fec33fe6dda9fc",
+    "results/a4/per_source.md": "d5c16c86188acf5f749c66cd23101631658f6358991eb02cca067e944141705a",
+    "results/a4/report_a4.json": "dd85b1483d1f4e984ddd0028c04e0f0c162999a21acb8bcc06130f02a8e21c78",
+    "results/a4/report_a4.md": "3006464d80ae25eb97ba38e75252925bf2b2d7fa1f66df2168fb49541218fe11",
+    "results/a4/summary_aggregate.csv": "dffb6a5f37dd17fda319e917e79d931607a9755148485d3e592e6a57e4784fe3",
+    "results/a4/summary_aggregate.md": "262648b994841669900023015257747e10121b2a1a15f1573dd55b0b0e148127"
+  },
+  "params": {
+    "a4": {
+      "ece_bins": 15,
+      "em": {
+        "clip": 1e-12,
+        "tol": 1e-10
+      },
+      "hypotheses": {
+        "h6a": {
+          "refute": 0.2,
+          "support": 0.5,
+          "support_ci_low": 0.35
+        },
+        "h6b": {
+          "method": "U2",
+          "refute_ci_high": 0.1,
+          "support": 0.25
+        },
+        "h6c": {
+          "k": 50,
+          "method": "K1",
+          "refute_ci_high": 0.25,
+          "support": 0.5,
+          "support_ci_low": 0.25
+        }
+      },
+      "id_protocol": "RG",
+      "k_grid": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "k_main": 50,
+      "min_oracle_gain": 0.02,
+      "min_per_class": 50,
+      "models": {
+        "frozen": {
+          "h3a": "results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau congelado",
+          "predictions": "data/processed/encoders/bertimbau_base/predictions/e2.parquet"
+        },
+        "ft": {
+          "h3a": "results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau ajustado",
+          "predictions": "data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet"
+        },
+        "tfidf": {
+          "h3a": "results/e2/main/hyp_h3a_per_source.csv",
+          "label": "TF-IDF",
+          "predictions": "data/processed/predictions/e2.parquet"
+        }
+      },
+      "n_boot": 1000,
+      "n_jobs": 4,
+      "n_point_draws": 1000,
+      "n_point_splits": 200,
+      "ood_protocol": "LODO",
+      "pi_train": 0.5,
+      "platt": {
+        "lambda": 1.0
+      },
+      "primary_model": "ft",
+      "scenario": "main"
+    },
+    "seed": 20261130
+  },
+  "stage": "a4-calibration:confirmatory",
+  "started_utc": "2026-12-27T01:05:30+00:00",
+  "status": "ok"
+}

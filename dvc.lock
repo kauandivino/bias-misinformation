@@ -5201,3 +5201,123 @@ stages:
       md5: 33db141c6035c480019167718e174160.dir
       size: 30260
       nfiles: 5
+  a4_calibration:
+    cmd: python -m provbias a4-calibration
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      hash: md5
+      md5: f5548f73849d4fb96ff8127de9e233c0
+      size: 8793101
+    - path: data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet
+      hash: md5
+      md5: c280de87794ec018aa99deeeea6e1c72
+      size: 789896
+    - path: data/processed/predictions/e2.parquet
+      hash: md5
+      md5: 596a44ca2ba0db12f0b30a799ffe58c3
+      size: 8809905
+    - path: projeto/preregistro_A4.yaml
+      hash: md5
+      md5: 950be512ca52c94f39ea509d42599e2b
+      size: 1646
+    - path: results/e2/main/hyp_h3a_per_source.csv
+      hash: md5
+      md5: 657f61054216b21de70884aa88cadd22
+      size: 1254
+    - path: results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv
+      hash: md5
+      md5: bf30915f9bc1993ba989716a206e3a87
+      size: 1257
+    - path: results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv
+      hash: md5
+      md5: 5684e5156fdad914d404b66ac613252e
+      size: 1253
+    - path: src/provbias/a4
+      hash: md5
+      md5: 657c8305222992f53e7b3bbc2828c94f.dir
+      size: 45138
+      nfiles: 5
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a4:
+          scenario: main
+          id_protocol: RG
+          ood_protocol: LODO
+          min_per_class: 50
+          models:
+            tfidf:
+              label: TF-IDF
+              predictions: data/processed/predictions/e2.parquet
+              h3a: results/e2/main/hyp_h3a_per_source.csv
+            frozen:
+              label: BERTimbau congelado
+              predictions: 
+                data/processed/encoders/bertimbau_base/predictions/e2.parquet
+              h3a: 
+                results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv
+            ft:
+              label: BERTimbau ajustado
+              predictions: 
+                data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet
+              h3a: 
+                results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv
+          primary_model: ft
+          k_grid:
+          - 10
+          - 20
+          - 50
+          - 100
+          k_main: 50
+          pi_train: 0.5
+          em:
+            tol: 1e-10
+            clip: 1e-12
+          platt:
+            lambda: 1.0
+          ece_bins: 15
+          n_point_draws: 1000
+          n_point_splits: 200
+          n_boot: 1000
+          n_jobs: 4
+          min_oracle_gain: 0.02
+          hypotheses:
+            h6a:
+              support: 0.5
+              support_ci_low: 0.35
+              refute: 0.2
+            h6b:
+              method: U2
+              support: 0.25
+              refute_ci_high: 0.1
+            h6c:
+              method: K1
+              k: 50
+              support: 0.5
+              support_ci_low: 0.25
+              refute_ci_high: 0.25
+        seed: 20261130
+    outs:
+    - path: data/processed/a4
+      hash: md5
+      md5: 96fe3e2f83311a97c2c96d786310b957.dir
+      size: 7018538
+      nfiles: 1
+    - path: results/a4
+      hash: md5
+      md5: 8cedf2acda8e22c6a2b906aa49af3051.dir
+      size: 354644
+      nfiles: 19
