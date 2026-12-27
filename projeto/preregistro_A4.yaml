@@ -1,0 +1,22 @@
+# Estado máquina-legível do adendo A4 (lido por provbias.a4.common.require_frozen_a4).
+# CONGELADO: mudanças em projeto/preregistro_A4.md, params.yaml (a4, seed), no código (src/provbias/a4)
+# ou nos artefatos abaixo são DESVIOS (§7).
+status: frozen
+addendum: A4
+frozen_utc: "2026-12-27T01:05:04+00:00"
+frozen_commit: 3ee66a63cb0bef284a1902b9ef6bf499faa2619b   # texto, parâmetros e código congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-26"
+advisor_review: "revisão formal do texto: pendente"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A1: a244d983653d9e2e6f18953a3fe475c78c8d01a5
+  A3: 2040defad1f4c4c1a1039e2d0d696dd8201d6bf4
+studies: [a4-calibration]
+corpus_sha256: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+artifacts_sha256:
+  data/processed/predictions/e2.parquet: 1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5
+  results/e2/main/hyp_h3a_per_source.csv: dd6002efeb9664b48d0661914ea0454eda58beb534d767c323f62340e1ba11ae
+  data/processed/encoders/bertimbau_base/predictions/e2.parquet: 5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c
+  results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv: 7372df4e533a79e06d8ed8567972955efa21b002dc15e595d105ad541c37c318
+  data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet: 98a83c800612c2343654719b7ba3f8fe1341b216acb4f2f57502bfd69a0964ad
+  results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv: f56c8772a96565bee06b21cb1da032a77953c05e397359d5a74c0ab072833665
