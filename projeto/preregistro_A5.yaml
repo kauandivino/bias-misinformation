@@ -1,7 +1,36 @@
 # Estado máquina-legível do adendo A5 (lido por provbias.a5.common.require_frozen_a5).
-# Ao congelar: mudanças em projeto/preregistro_A5.md, params.yaml (a5, a3.finetune, a4, a2.probe,
+# CONGELADO: mudanças em projeto/preregistro_A5.md, params.yaml (a5, a3.finetune, a4, a2.probe,
 # encoders.bertimbau_base, seed), no código (src/provbias/a5 e o que ele importa), no notebook
-# (kaggle/a5_kaggle.py) ou nos artefatos abaixo passam a ser DESVIOS (§7).
-status: draft
+# (kaggle/a5_kaggle.py) ou nos artefatos abaixo são DESVIOS (§7).
+status: frozen
 addendum: A5
+frozen_utc: "2026-12-27T02:21:51+00:00"
+frozen_commit: d8e886e067b037c2afa9a28351ae2d433dbbfa54   # texto, parâmetros, código e notebook congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-26"
+advisor_review: "revisão formal do texto: pendente"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A1: a244d983653d9e2e6f18953a3fe475c78c8d01a5
+  A2: 87b74aceb4a419f3a6eb069546298574a0f6a7d9
+  A3: 2040defad1f4c4c1a1039e2d0d696dd8201d6bf4
+  A4: 3ee66a63cb0bef284a1902b9ef6bf499faa2619b
 studies: [a5-finetune, a5-analysis]
+corpus_sha256: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+splits_sha256: 2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210
+content_sha256:             # só para a5-finetune no Kaggle (V1): conteúdo canônico, insensível à versão do pyarrow
+  corpus.parquet: bf81bdbd4d1ffd2110978f6d933be6fd194cdfa796f6ebd5f5383926b03544a4
+  splits.parquet: 5923193c6cc94dec83f10414f47956676de46a5af2ad766eea3d88ee04877920
+weights_sha256: cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955   # = A1/A3
+artifacts_sha256:           # ERM de referência (A3); cada job.json registra o SHA-256 dos seus arquivos
+  data/external/a3_kaggle/jobs/RG_0_F1_r0/job.json: 1f2329145a1fa96713bf994f09b66a3baf34d224e7773ca97561a29e8c68be9b
+  data/external/a3_kaggle/jobs/RG_1_F1_r0/job.json: a55d020a4ab4d59b0130122b949a6be44de4ff74d8c8c21d7af78307dc8bb97e
+  data/external/a3_kaggle/jobs/RG_2_F1_r0/job.json: 38931df2eeeca36452a41c01cddef6a6a0f29a7350883c7d694e45cf757c6ef8
+  data/external/a3_kaggle/jobs/RG_3_F1_r0/job.json: 0ca2e1ba77c8a37aa895becc3f7f7b3b709271435cfbfc04aca52d6422cdc2e3
+  data/external/a3_kaggle/jobs/RG_4_F1_r0/job.json: 095a4dedd07b2e08c5c0ca4e24ffd2f3b5d020ff35c2c09b0780df07fe3e8aac
+  data/external/a3_kaggle/jobs/LODO_covid19br_F1_r0/job.json: 0103361097aa4d724a8ca65cbb14a0bf796d0dd22ed7298701cc7477f6755b9f
+  data/external/a3_kaggle/jobs/LODO_fakebr_F1_r0/job.json: 72e3ec693d53f0f5bc380ba20c62a7ad5280bdf2107bac4fe035acffc7e25835
+  data/external/a3_kaggle/jobs/LODO_fakewhatsapp_br_F1_r0/job.json: ccec864684f57d094fe1082af7c6c4b1f2fe808c89122e1363a2c3d104a36a64
+  data/external/a3_kaggle/jobs/LODO_llm4br300_F1_r0/job.json: 9ae9cb84badb9c334962e01e083a9fb2b1df42b51d69d1e6986256355f57ab6f
+  data/external/a3_kaggle/jobs/LODO_selau_pfn_F1_r0/job.json: af95678abae17348da4a68af23cadc84b53fe3604569d9ee562f0355a8dc5269
+  data/external/a3_kaggle/jobs/RG_0_F1_r1/job.json: d6875fce0030dbc045c8c5bdc28ecffe9c8aca9d2fe5ee5248acd5791662154f
+  data/external/a3_kaggle/jobs/RG_0_F1_r2/job.json: 69eaf45b0e13db665d07807fe327ca70018750bc55106c8e2cccedd1c2d0031e
