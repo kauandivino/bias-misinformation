@@ -1,0 +1,31 @@
+{
+  "decisions": {
+    "H2·F": "suportada",
+    "H3A·F": "suportada",
+    "H5a·F": "suportada",
+    "H5b·F": "refutada",
+    "H5·F": "refutada"
+  },
+  "erasure_max_within_cov_after_cond": 8.219260812928906e-10,
+  "probe": {
+    "control_max_macro_f1": 0.10403372588417288,
+    "selectivity": {
+      "L0": {
+        "ci": [
+          0.5078419251766939,
+          0.5183718423645092
+        ],
+        "layer": 11,
+        "max_selectivity": 0.5128032748378946
+      }
+    }
+  },
+  "readings": {
+    "R1 ajuste fino aumenta a fonte codificada (src6, última camada)": "aumenta",
+    "R1b idem prov5": "aumenta",
+    "R2 PSR(B4, AUROC) ajustado − congelado": "menor com ajuste fino",
+    "R2b PSR(B4, AUROC) ajustado − TF-IDF": "maior com ajuste fino",
+    "R3 AUROC por fold do LODO ajustado − congelado": "melhor com ajuste fino",
+    "R3b AUROC por fold do LODO ajustado − TF-IDF": "melhor com ajuste fino"
+  }
+}

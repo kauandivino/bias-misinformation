@@ -217,7 +217,9 @@ S1–S5; B2; mais de uma semente por fold, exceto as réplicas do RG fold 0. Por
 
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
-| — | — | — | — |
+| 2026-12-26 | Primeira execução no Kaggle (sessão interativa) concluiu as 18 tarefas, mas `/kaggle/working` foi apagado ao fim da sessão; nenhum arquivo foi recuperado nem usado. | Limitação da plataforma (sessão interativa não persiste saídas). | Nenhum nos dados analisados. Os F1 de validação dos logs perdidos diferem ≤ 0,005 dos da execução usada (atenção não determinística no backward). |
+| 2026-12-26 | Só o invólucro do notebook (`kaggle/a3_kaggle.py`) mudou: treino em segundo plano e envio de cada tarefa a um dataset privado no Hugging Face + `.zip` local. | "Save & Run All" não funcionou para o usuário; era preciso persistir as saídas rodando célula por célula. | Nenhum: o código do ajuste fino veio do mesmo pacote (commit `e6b9366`, conferido na importação) e o comando `a3-finetune` é o mesmo. |
+| 2026-12-26 | A atenção "memory efficient" do PyTorch não é determinística no backward (aviso do torch com `warn_only=True`). | Limitação da biblioteca, não prevista no texto. | Reexecuções não são bit a bit idênticas; a variação fica dentro da variabilidade entre sementes (R4). |
 
 ## 8. Congelamento
 

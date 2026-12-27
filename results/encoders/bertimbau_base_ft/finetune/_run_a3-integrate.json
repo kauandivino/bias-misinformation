@@ -1,0 +1,363 @@
+{
+  "duration_s": 186.01,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-26T22:58:22+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "5e28ac6735e61887a144c238899c8cf8ad286a8e",
+    "dirty": true
+  },
+  "git_dirty_at_end": true,
+  "inputs": {
+    "data/external/a3_kaggle/jobs/LODO_covid19br_F1_r0/job.json": "0103361097aa4d724a8ca65cbb14a0bf796d0dd22ed7298701cc7477f6755b9f",
+    "data/external/a3_kaggle/jobs/LODO_fakebr_F1_r0/job.json": "72e3ec693d53f0f5bc380ba20c62a7ad5280bdf2107bac4fe035acffc7e25835",
+    "data/external/a3_kaggle/jobs/LODO_fakewhatsapp_br_F1_r0/job.json": "ccec864684f57d094fe1082af7c6c4b1f2fe808c89122e1363a2c3d104a36a64",
+    "data/external/a3_kaggle/jobs/LODO_llm4br300_F1_r0/job.json": "9ae9cb84badb9c334962e01e083a9fb2b1df42b51d69d1e6986256355f57ab6f",
+    "data/external/a3_kaggle/jobs/LODO_mumin_pt_F1_r0/job.json": "73da1c7dbe3af143d2a4e3334b1605ac750327a9a79c9653fd5c790d84b07a74",
+    "data/external/a3_kaggle/jobs/LODO_selau_pfn_F1_r0/job.json": "af95678abae17348da4a68af23cadc84b53fe3604569d9ee562f0355a8dc5269",
+    "data/external/a3_kaggle/jobs/RG_0_B4_r0/job.json": "fb39aed5613a7a321f20b19fa649c32463eccbcf964eedfc9a9586781a489dc3",
+    "data/external/a3_kaggle/jobs/RG_0_F1_r0/job.json": "1f2329145a1fa96713bf994f09b66a3baf34d224e7773ca97561a29e8c68be9b",
+    "data/external/a3_kaggle/jobs/RG_0_F1_r1/job.json": "d6875fce0030dbc045c8c5bdc28ecffe9c8aca9d2fe5ee5248acd5791662154f",
+    "data/external/a3_kaggle/jobs/RG_0_F1_r2/job.json": "69eaf45b0e13db665d07807fe327ca70018750bc55106c8e2cccedd1c2d0031e",
+    "data/external/a3_kaggle/jobs/RG_1_B4_r0/job.json": "2d3e930213870970df20fd4b60a7fef514d7afb610729a93c97359b29a7bd02c",
+    "data/external/a3_kaggle/jobs/RG_1_F1_r0/job.json": "a55d020a4ab4d59b0130122b949a6be44de4ff74d8c8c21d7af78307dc8bb97e",
+    "data/external/a3_kaggle/jobs/RG_2_B4_r0/job.json": "d4be121fa55e82f7cecddba2b116715300b5b95d5e40029b62a7bb78a009cf6c",
+    "data/external/a3_kaggle/jobs/RG_2_F1_r0/job.json": "38931df2eeeca36452a41c01cddef6a6a0f29a7350883c7d694e45cf757c6ef8",
+    "data/external/a3_kaggle/jobs/RG_3_B4_r0/job.json": "4732df9d3a61700c4a5f6ebbff47f538ce1ebe4f545e5e4f457b0b465db6bacd",
+    "data/external/a3_kaggle/jobs/RG_3_F1_r0/job.json": "0ca2e1ba77c8a37aa895becc3f7f7b3b709271435cfbfc04aca52d6422cdc2e3",
+    "data/external/a3_kaggle/jobs/RG_4_B4_r0/job.json": "1bba1f0879beaea5e75a9e228f39ae508f69f74320fe405caffc259071d8be7a",
+    "data/external/a3_kaggle/jobs/RG_4_F1_r0/job.json": "095a4dedd07b2e08c5c0ca4e24ffd2f3b5d020ff35c2c09b0780df07fe3e8aac",
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/encoders/bertimbau_base/a2/erasure/erasure_predictions.parquet": "934bef2a3f386af57e094d8bce3fa5867c4b6dec3aac5d254c2ed948f8705d02",
+    "data/processed/encoders/bertimbau_base/a2/probe/probe_predictions.parquet": "690c23257a3ac09ba31bc704fbeeed5a7ef45e70764f5f018958082491c79855",
+    "data/processed/encoders/bertimbau_base/predictions/e2.parquet": "5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c",
+    "data/processed/predictions/e2.parquet": "1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro_A3.yaml": "499bb59722b8dbaccd84b2d8b3c984223386de39f523046f3ee05150378ba701"
+  },
+  "notes": {
+    "decisions": {
+      "H2": "suportada",
+      "H3A": "suportada"
+    },
+    "degenerate": 0,
+    "gpus": [
+      "Tesla T4"
+    ],
+    "n_jobs": 18,
+    "representation_checks_ok": true,
+    "restarts": 0,
+    "seed_sd": {
+      "auroc": 0.0020866115841257737,
+      "intra_auroc_weighted": 0.0015631727285917742,
+      "macro_f1": 0.003565604353107278
+    },
+    "src": "data\\external\\a3_kaggle"
+  },
+  "outputs": {
+    "data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet": "98a83c800612c2343654719b7ba3f8fe1341b216acb4f2f57502bfd69a0964ad",
+    "results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv": "f56c8772a96565bee06b21cb1da032a77953c05e397359d5a74c0ab072833665",
+    "results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.md": "4d5bfa55c9fdd33df5211ba35cec9563360eae98b3b6b46650c440167537254b",
+    "results/encoders/bertimbau_base_ft/e2/main/hyp_psr_pooled_rg.csv": "489f65d909b9fb5b8f7741a1e53416afbdc1a76cd13f4d6a930e9ee2aad90819",
+    "results/encoders/bertimbau_base_ft/e2/main/hyp_psr_pooled_rg.md": "2f77ae6c7e61f1a4b9017baef514096db95827aaad8b7653dba3ebdf0d460ff0",
+    "results/encoders/bertimbau_base_ft/e2/main/hypotheses_e2.csv": "4b4737e0168dd17b90f7976eaccdf31e9cc6acc71044f62e8f1497d1b87157e4",
+    "results/encoders/bertimbau_base_ft/e2/main/hypotheses_e2.json": "8f6aaf149cf9a0eac44b40f80f26b14fb8d1a67ad2e91470ec6fd7c547b4d562",
+    "results/encoders/bertimbau_base_ft/e2/main/hypotheses_e2.md": "7505902b55f5a07db40eb9baad64998ceae5dee7a230bc098503b5246accb0ca",
+    "results/encoders/bertimbau_base_ft/e2/main/hypotheses_e2_report.md": "30d245c16762fa452954d5dce7e664359961a54e4efac7997ec9c8185b728896",
+    "results/encoders/bertimbau_base_ft/finetune/integrate_report.md": "084b7a8fb24c218eecccaa61f50c008bc20f5f359bac7676d8693af38b6d8303",
+    "results/encoders/bertimbau_base_ft/finetune/integrate_summary.json": "3b3a5b8d2f9ebf41433c7d910e920d9d2de7f24c92d5db58f448bfb630ccde46",
+    "results/encoders/bertimbau_base_ft/finetune/seed_variability.csv": "75d149a598ec86a091fa11b8de940ee2d93226641953f137b59a04d2b6982b76",
+    "results/encoders/bertimbau_base_ft/finetune/seed_variability.md": "59ef74624fcdab1ab3b97d862aaad8b7d115ea8288235e3512d5237604425536",
+    "results/encoders/bertimbau_base_ft/finetune/training.csv": "0da181e7c3f9aa6d6ba42be3c89415a24377b60568b85da9e681085af0513fee",
+    "results/encoders/bertimbau_base_ft/finetune/training.md": "4e8c3e2ea0b44ab0d0450245c0d123718c270df5426df7798c28861f361cd96c"
+  },
+  "params": {
+    "a2": {
+      "cgrid": {
+        "c_grid": [
+          0.0001,
+          0.001,
+          0.01,
+          0.1,
+          1.0
+        ],
+        "e1_tasks": [
+          {
+            "levels": [
+              "L4",
+              "L5"
+            ],
+            "task": "prov5",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "fake_only"
+          },
+          {
+            "levels": [
+              "L4"
+            ],
+            "task": "prov5",
+            "variant": "true_only"
+          },
+          {
+            "levels": [
+              "L4"
+            ],
+            "task": "pair:covid19br|fakewhatsapp_br",
+            "variant": "all"
+          },
+          {
+            "levels": [
+              "L4"
+            ],
+            "task": "pair:mumin_pt|selau_pfn",
+            "variant": "all"
+          }
+        ],
+        "e2_models": [
+          "F1",
+          "B2",
+          "B4"
+        ],
+        "e2_protocols": [
+          "RG",
+          "LODO"
+        ],
+        "n_jobs": 4
+      },
+      "criteria": {
+        "control_max_macro_f1": 0.25,
+        "h5a_refute": 0.05,
+        "h5a_support": 0.3,
+        "h5b_delta": 0.02
+      },
+      "erasure": {
+        "c_grid": [
+          0.01,
+          0.1,
+          1.0
+        ],
+        "level": "L0",
+        "mlp": {
+          "hidden": 256,
+          "max_iter": 200
+        },
+        "mlp_variants": [
+          "orig",
+          "cond"
+        ],
+        "n_jobs": 4,
+        "n_random": 5,
+        "protocols": [
+          "RG",
+          "LODO"
+        ],
+        "residual_protocols": [
+          "RG"
+        ]
+      },
+      "n_boot": 1000,
+      "probe": {
+        "alpha_exponents": {
+          "start": -6.0,
+          "step": 0.5,
+          "stop": 2.0
+        },
+        "class_map": {
+          "mumin_pt": "claims",
+          "selau_pfn": "claims"
+        },
+        "genre_groups": {
+          "factcheck_claim": [
+            "mumin_pt",
+            "selau_pfn"
+          ],
+          "news_article": [
+            "fakebr"
+          ],
+          "whatsapp_message": [
+            "covid19br",
+            "fakewhatsapp_br"
+          ]
+        },
+        "levels": {
+          "L0": [
+            "src6",
+            "prov5",
+            "genre3",
+            "pair",
+            "control",
+            "veracity",
+            "b4r",
+            "b2r"
+          ],
+          "L4": [
+            "src6",
+            "prov5",
+            "genre3",
+            "pair",
+            "control"
+          ]
+        },
+        "pair": [
+          "covid19br",
+          "fakewhatsapp_br"
+        ]
+      },
+      "representation": "bertimbau_base",
+      "tension": {
+        "t1_levels": [
+          "L0",
+          "L4"
+        ],
+        "t2_models": [
+          "F1",
+          "B1",
+          "B2",
+          "B4"
+        ]
+      }
+    },
+    "a3": {
+      "base": "bertimbau_base",
+      "finetune": {
+        "batch_size": 16,
+        "dropout": 0.1,
+        "epochs": 3,
+        "eval_token_budget": 16384,
+        "fp16": true,
+        "lr": 2e-05,
+        "max_grad_norm": 1.0,
+        "max_length": 512,
+        "max_restarts": 2,
+        "megabatch": 50,
+        "warmup_ratio": 0.1,
+        "weight_decay": 0.01
+      },
+      "matrix": {
+        "jobs": [
+          {
+            "model": "F1",
+            "protocol": "RG",
+            "store": "layers"
+          },
+          {
+            "model": "B4",
+            "protocol": "RG"
+          },
+          {
+            "model": "F1",
+            "protocol": "LODO",
+            "store": "last"
+          }
+        ],
+        "seed_replicates": {
+          "fold": 0,
+          "model": "F1",
+          "n": 2,
+          "protocol": "RG"
+        }
+      },
+      "n_boot": 1000,
+      "representation": "bertimbau_base_ft"
+    },
+    "encoders": {
+      "bertimbau_base": {
+        "batch_tokens": 4096,
+        "chunk_tokens": 250000,
+        "hf_id": "neuralmind/bert-base-portuguese-cased",
+        "levels": [
+          "L5",
+          "L6",
+          "L0",
+          "L4"
+        ],
+        "max_length": 512,
+        "num_threads": 4,
+        "pooling": "mean",
+        "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+        "store_layers": true,
+        "use_safetensors": false
+      }
+    },
+    "hypotheses": {
+      "h1a": {
+        "level": "L4",
+        "refute": 0.5,
+        "support": 0.8,
+        "task": "prov5",
+        "variant": "all"
+      },
+      "h1b": {
+        "level": "L4",
+        "refute": 0.5,
+        "support": 0.8,
+        "task": "prov5",
+        "variants": [
+          "fake_only",
+          "true_only"
+        ]
+      },
+      "h1c": {
+        "level": "L4",
+        "refute": 0.6,
+        "support": 0.75,
+        "task": "pair:covid19br|fakewhatsapp_br",
+        "variant": "all"
+      },
+      "h1d": {
+        "level": "L4",
+        "task": "pair:mumin_pt|selau_pfn",
+        "variant": "all"
+      },
+      "h1e": {
+        "level": "L5",
+        "refute": 0.4,
+        "support": 0.6,
+        "task": "prov5",
+        "variant": "all"
+      },
+      "h2": {
+        "b_prov": "B4",
+        "metric": "auroc",
+        "refute": 0.2,
+        "support": 0.5,
+        "support_ci_low": 0.35
+      },
+      "h3a": {
+        "metric": "macro_f1",
+        "min_per_class": 50,
+        "refute": 0.05,
+        "support": 0.15
+      },
+      "h3b": {
+        "alpha": 0.05,
+        "min_per_class": 50
+      },
+      "n_boot": 1000
+    },
+    "seed": 20261130
+  },
+  "stage": "a3-integrate:confirmatory",
+  "started_utc": "2026-12-26T22:55:16+00:00",
+  "status": "ok"
+}
