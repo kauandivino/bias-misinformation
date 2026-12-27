@@ -1,0 +1,7 @@
+# Estado máquina-legível do adendo A5 (lido por provbias.a5.common.require_frozen_a5).
+# Ao congelar: mudanças em projeto/preregistro_A5.md, params.yaml (a5, a3.finetune, a4, a2.probe,
+# encoders.bertimbau_base, seed), no código (src/provbias/a5 e o que ele importa), no notebook
+# (kaggle/a5_kaggle.py) ou nos artefatos abaixo passam a ser DESVIOS (§7).
+status: draft
+addendum: A5
+studies: [a5-finetune, a5-analysis]

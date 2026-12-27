@@ -263,3 +263,41 @@ a4:
     h6a: {support: 0.50, support_ci_low: 0.35, refute: 0.20}
     h6b: {method: U2, support: 0.25, refute_ci_high: 0.10}
     h6c: {method: K1, k: 50, support: 0.50, support_ci_low: 0.25, refute_ci_high: 0.25}
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A5 — mitigação do atalho de proveniência DURANTE o treino (projeto/preregistro_A5.md). GPU no
+# Kaggle (a5-finetune, duas GPUs em paralelo) + CPU nesta máquina (a5-analysis). Receita de treino =
+# a3.finetune, sem mudança; ERM de referência = ajustes do A3 (mesma semente por fold). A decomposição
+# R3 usa o motor e os parâmetros do A4 (seção a4). Congelado junto com projeto/preregistro_A5.yaml.
+# ------------------------------------------------------------------------------------------------
+a5:
+  base: bertimbau_base             # mesmo modelo, revisão e pesos do A1/A3
+  methods:
+    rw: {}                         # peso por item n_s / (2 n_{s,y}); sem pesos de classe
+    poe: {smoothing: 1.0}          # log P(y|s) (Laplace) somado ao log-softmax; teste só com o principal
+    adv: {lambda_max: 1.0, gamma: 10.0, hidden: 256, dropout: 0.1, lr_mult: 10.0}   # GRL + MLP de fonte
+    dro: {eta: 0.01}               # Group DRO (Sagawa et al., 2020), grupos fonte × rótulo
+  matrix:                          # ordem = prioridade
+    erm_sanity:                    # reexecução do ERM com a semente do A3 (verificação V4)
+      - {protocol: RG, fold: "0"}
+      - {protocol: LODO, fold: covid19br}
+    methods: [rw, poe, adv, dro]
+    protocols:
+      RG: {folds: all, store: last}                  # última camada para a sonda de fonte (R1)
+      LODO: {folds: [covid19br, fakebr, fakewhatsapp_br, llm4br300, selau_pfn], store: none}   # mumin_pt: inelegível (49 verdadeiras)
+    erm_replicates: {protocol: LODO, n: 2}           # réplicas r1, r2 do ERM: variabilidade de semente fora da fonte
+  val_min_group: 10                # pior grupo na validação: grupos (fonte, rótulo) com >= 10 itens
+  a3_src: data/external/a3_kaggle  # saídas do A3 (ERM r0 e réplicas do RG fold 0; última camada do RG)
+  analysis:
+    min_per_class: 50              # elegibilidade das fontes no LODO (= H3a)
+    min_group_test: 50             # pior grupo no teste: grupos (fonte, rótulo) com >= 50 itens
+    n_boot: 2000                   # IC de Bonferroni a 98,75%: ~12 réplicas em cada cauda
+    n_boot_probe: 1000
+    alpha: 0.05
+    probe_tasks: [src6, control]
+    n_jobs: 4                      # fontes em paralelo na decomposição (só tempo)
+  sanity: {max_abs_auroc: 0.01, max_abs_macro_f1: 0.02}
+  hypotheses:
+    h7a: {sesoi: 0.02}             # Δ AUROC fora da fonte (média de 5 fontes)
+    h7b: {margin: 0.02}            # não inferioridade do AUROC intrafonte no RG (média de 5 folds)
+    h7c: {sesoi: 0.03}             # Δ macro-F1 fora da fonte (limiar 0,5)

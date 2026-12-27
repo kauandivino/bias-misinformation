@@ -68,3 +68,34 @@ cada tarefa assim que ela termina:
    por tarefa em `/kaggle/working/a3_zips` (com link de download).
 4. Se a sessão cair, abra de novo e rode tudo: as tarefas já salvas são baixadas e puladas.
 5. No fim, baixe o dataset do Hugging Face (ele tem `bundle.json` e `jobs/`) para `data/external/a3_kaggle/`.
+
+---
+
+# Adendo A5 no Kaggle — mitigação durante o treino (2 GPUs)
+
+Mesmo fluxo célula por célula do A3, agora com **as duas T4 em paralelo** (um processo de treino por
+GPU). Matriz pré-registrada ([projeto/preregistro_A5.md](../projeto/preregistro_A5.md)): 52 ajustes,
+~15 min cada numa T4, ≈ 13 GPU-h, ou seja, **~7 h de relógio com T4 ×2** (uma sessão; se não couber,
+a segunda sessão retoma de onde parou).
+
+1. Nesta máquina, com a árvore limpa no commit de congelamento do A5:
+
+   ```bash
+   python kaggle/make_bundle.py a5     # gera dist/provbias_a5_bundle.zip (só código; sem dados)
+   ```
+
+2. No Kaggle: **Datasets → New Dataset**, envie `dist/provbias_a5_bundle.zip`, **Private**.
+3. **New Notebook** → *Settings*: **Accelerator = GPU T4 ×2**, **Internet = On** → **Add Input** → o
+   dataset `provbias_a5_bundle` → **Add-ons → Secrets**: o mesmo `HF_TOKEN` (escrita) do A3.
+4. Cole [`a5_kaggle.py`](a5_kaggle.py) (cada bloco `# %%` numa célula) e rode as células em ordem.
+   - A célula de treino inicia `gpu0` e, 90 s depois, `gpu1`; cada tarefa concluída vai para o dataset
+     **privado** `<seu-usuário>/provbias-a5-saidas` no Hugging Face e vira um `.zip` em
+     `/kaggle/working/a5_zips`.
+   - As 2 primeiras tarefas (`erm_RG_0_r0`, `erm_LODO_covid19br_r0`) refazem ajustes do A3 com a mesma
+     semente: servem para conferir que o ambiente do Kaggle reproduz o A3.
+5. Se a sessão cair ou acabar: abra de novo e rode tudo. Tarefas salvas são baixadas e puladas; reservas
+   de tarefas interrompidas são liberadas.
+6. No fim, baixe o dataset do Hugging Face (`bundle.json`, `jobs/`, logs e `_run_finetune_gpu*.json`)
+   para `data/external/a5_kaggle/` nesta máquina. Daí eu rodo `a5-analysis`.
+
+As regras de "O que NÃO fazer" acima valem igualmente.

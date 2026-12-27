@@ -277,6 +277,60 @@ def _cmd_a3(args, paths: Paths) -> None:
         log.info("A3 %s (%s): %s", args.cmd, mode, notes.get("decisions", ""))
 
 
+def _cmd_a5(args, paths: Paths) -> None:
+    """Adendo A5 (mitigação durante o treino): a5-finetune (GPU) | a5-analysis (CPU)."""
+    from pathlib import Path
+
+    import pandas as pd
+
+    from provbias.a5.common import (
+        a3_src,
+        addendum_file,
+        artifacts,
+        check_bundle,
+        folds_for,
+        require_frozen_a5,
+        results_root,
+    )
+
+    params = load_params(paths)
+    exploratory = getattr(args, "exploratory", False)
+    mode = require_frozen_a5(paths, params, args.cmd, allow_exploratory=exploratory)
+    used = {"seed": params["seed"], "a5": params["a5"], "a3": params["a3"], "a4": params["a4"],
+            "a2_probe": params["a2"]["probe"], "encoders": {params["a5"]["base"]: params["encoders"][params["a5"]["base"]]}}
+    if args.cmd == "a5-finetune":
+        out = Path(args.out)
+        with RunManifest(paths.root, f"{args.cmd}:{mode}", out / f"_run_finetune_{args.worker}.json", params=used,
+                         inputs=[paths.corpus, paths.splits, addendum_file(paths)]) as rm:
+            from provbias.a5.train import run_finetune
+
+            _, notes = run_finetune(paths, params, out, max_hours=args.max_hours, only=args.only, exploratory=exploratory,
+                                    worker=args.worker)
+            for k, v in notes.items():
+                rm.note(k, v)
+        log.info("A5 %s: concluídas %d, puladas %d, com outro processo %d, faltam %d", args.worker, len(notes["done"]),
+                 len(notes["skipped"]), len(notes["taken_by_other"]), len(notes["remaining"]))
+        return
+    src = Path(args.src)
+    if mode == "confirmatory":
+        check_bundle(paths, src)
+    out = results_root(paths)
+    if mode == "exploratory":
+        out = out / "exploratory"
+        params = {**params, "_a5_out": str(out)}
+    folds = folds_for(params, pd.read_parquet(paths.splits))
+    with RunManifest(paths.root, f"{args.cmd}:{mode}", out / "_run.json", params=used,
+                     inputs=[paths.corpus, paths.splits, addendum_file(paths), *artifacts(paths, params, folds).values(),
+                             *sorted(src.glob("jobs/*/job.json"))]) as rm:
+        from provbias.a5.analysis import run_analysis
+
+        outputs, notes = run_analysis(paths, params, src, a3_src(paths, params))
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+    log.info("A5 %s (%s): %s", args.cmd, mode, notes.get("decisions", ""))
+
+
 def _cmd_a4(args, paths: Paths) -> None:
     """Adendo A4 (calibração e limiar fora da fonte; CPU)."""
     from provbias.a4.common import addendum_file, artifacts, require_frozen_a4, results_root
@@ -400,11 +454,24 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
     s.set_defaults(func=_cmd_a4)
 
+    s = sub.add_parser("a5-finetune", help="Adendo A5: ajuste fino com mitigação na GPU (Kaggle); retomável, 1 processo por GPU")
+    s.add_argument("--out", required=True, help="diretório das saídas (ex.: /kaggle/working/a5)")
+    s.add_argument("--max-hours", type=float, default=11.0, help="não inicia tarefa que estoure este orçamento")
+    s.add_argument("--only", nargs="*", help="ids de tarefas (padrão: todas as pré-registradas)")
+    s.add_argument("--worker", default="w0", help="nome deste processo (reservas em <out>/claims)")
+    s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
+    s.set_defaults(func=_cmd_a5)
+    s = sub.add_parser("a5-analysis", help="Adendo A5: verificação, decisões H7a–H7c e leituras (CPU)")
+    s.add_argument("--src", required=True, help="diretório baixado da GPU (contém jobs/)")
+    s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
+    s.set_defaults(func=_cmd_a5)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
     ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
     ph.add_argument("--a3", action="store_true", help="imprime os hashes dos artefatos locais lidos pelo adendo A3")
     ph.add_argument("--a4", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A4")
+    ph.add_argument("--a5", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A5")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -444,6 +511,20 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
 
         print("artifacts_sha256:")
         for name, f in a4_artifacts(paths, load_params(paths)).items():
+            print(f"  {name}: {sha256_file(f)}")
+    if getattr(args, "a5", False):
+        import pandas as pd
+
+        from provbias.a3.common import CONTENT_KEYS, content_sha256
+        from provbias.a5.common import artifacts as a5_artifacts
+        from provbias.a5.common import folds_for
+
+        prm = load_params(paths)
+        print("content_sha256:")
+        for n, k in CONTENT_KEYS.items():
+            print(f"  {n}: {content_sha256(paths.processed / n, k)}")
+        print("artifacts_sha256:")
+        for name, f in a5_artifacts(paths, prm, folds_for(prm, pd.read_parquet(paths.splits))).items():
             print(f"  {name}: {sha256_file(f)}")
     if args.a2:
         from provbias.e4.common import artifacts

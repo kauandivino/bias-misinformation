@@ -441,3 +441,31 @@ stages:
       - data/processed/a4
       - results/a4:
           cache: false
+
+  # Adendo A5 (mitigação durante o treino): a parte de GPU roda no Kaggle (a5-finetune, ver kaggle/README.md);
+  # as saídas baixadas ficam em data/external/a5_kaggle (fora do git). Exige projeto/preregistro_A5.yaml congelado.
+  a5_analysis:
+    cmd: python -m provbias a5-analysis --src data/external/a5_kaggle
+    deps:
+      - data/external/a5_kaggle
+      - data/external/a3_kaggle
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/a4/replicates.parquet
+      - projeto/preregistro_A5.yaml
+      - src/provbias/a5
+      - src/provbias/a4
+      - src/provbias/a3
+      - src/provbias/e4
+      - src/provbias/eval
+      - src/provbias/utils
+    params:
+      - seed
+      - a5
+      - a4
+      - a3
+      - a2.probe
+    outs:
+      - data/processed/a5
+      - results/a5:
+          cache: false

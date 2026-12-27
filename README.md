@@ -26,6 +26,7 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **Adendo A2: Estudo 4 com o encoder congelado (sondas por camada, apagamento LEACE) + brechas do A1 (confirmatório, CPU)** — [projeto/preregistro_A2.md](projeto/preregistro_A2.md) · ver [achados/2026-12-01_A2_E4_camadas_apagamento.md](achados/2026-12-01_A2_E4_camadas_apagamento.md)
 - [x] **Adendo A3: ajuste fino do BERTimbau-base** — pré-registro [projeto/preregistro_A3.md](projeto/preregistro_A3.md); rodado no Kaggle (T4); H2·F, H3a·F e H5a·F suportadas, H5b·F refutada ([achados](achados/2026-12-26_A3_ajuste_fino.md))
 - [x] **Adendo A4: calibração e limiar fora da fonte** — pré-registro [projeto/preregistro_A4.md](projeto/preregistro_A4.md); só CPU; H6c (50 rótulos fecham a lacuna de limiar) suportada no TF-IDF e no ajustado, H6b (EM sem rótulos) refutada, H6a inconclusiva/refutada ([achados](achados/2026-12-27_A4_calibracao_limiar.md))
+- [ ] **Adendo A5: mitigação do atalho durante o treino** — pré-registro [projeto/preregistro_A5.md](projeto/preregistro_A5.md); reponderação, PoE, adversário de fonte e Group DRO (GPU no Kaggle, 2 T4; [kaggle/README.md](kaggle/README.md)); H7a (AUROC fora da fonte), H7b (não inferioridade intrafonte), H7c (macro-F1 fora da fonte)
 - [ ] E3, E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir
@@ -72,6 +73,9 @@ python -m provbias a3-analysis --src data/external/a3_kaggle   # sondas, LEACE, 
 
 # Adendo A4 (calibração e limiar fora da fonte; CPU)
 python -m provbias a4-calibration                              # H6a–H6c, leituras R1–R7
+
+# Adendo A5 (mitigação durante o treino): GPU no Kaggle (kaggle/a5_kaggle.py), depois CPU
+python -m provbias a5-analysis --src data/external/a5_kaggle   # H7a–H7c, leituras R1–R7, S1
 ```
 
 Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`
