@@ -5321,3 +5321,272 @@ stages:
       md5: 8cedf2acda8e22c6a2b906aa49af3051.dir
       size: 354644
       nfiles: 19
+  a5_analysis:
+    cmd: python -m provbias a5-analysis --src data/external/a5_kaggle
+    deps:
+    - path: data/external/a3_kaggle
+      hash: md5
+      md5: c88b2f4ef23040e50ef57aed1af72aa6.dir
+      size: 5340355866
+      nfiles: 65
+    - path: data/external/a5_kaggle
+      hash: md5
+      md5: 288aea46a5d055a59d009dec75bf243b.dir
+      size: 7047679471
+      nfiles: 175
+    - path: data/processed/a4/replicates.parquet
+      hash: md5
+      md5: dc1d266267cd73ca4774b9f89b95ee92
+      size: 7018538
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A5.yaml
+      hash: md5
+      md5: 5ed32776bb05c275eb62bb4b5bdfe7d1
+      size: 3134
+    - path: src/provbias/a3
+      hash: md5
+      md5: eb2ce774220c8bfa170c54dc48d3c26c.dir
+      size: 60363
+      nfiles: 5
+    - path: src/provbias/a4
+      hash: md5
+      md5: 657c8305222992f53e7b3bbc2828c94f.dir
+      size: 45138
+      nfiles: 5
+    - path: src/provbias/a5
+      hash: md5
+      md5: b708e031fc6b7cbd20dccacdb0afa4be.dir
+      size: 75350
+      nfiles: 5
+    - path: src/provbias/e4
+      hash: md5
+      md5: 7c4c6fafda5f6452d28ce88cf1812e1d.dir
+      size: 81647
+      nfiles: 10
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a2.probe:
+          levels:
+            L0:
+            - src6
+            - prov5
+            - genre3
+            - pair
+            - control
+            - veracity
+            - b4r
+            - b2r
+            L4:
+            - src6
+            - prov5
+            - genre3
+            - pair
+            - control
+          alpha_exponents:
+            start: -6.0
+            stop: 2.0
+            step: 0.5
+          class_map:
+            mumin_pt: claims
+            selau_pfn: claims
+          genre_groups:
+            news_article:
+            - fakebr
+            whatsapp_message:
+            - covid19br
+            - fakewhatsapp_br
+            factcheck_claim:
+            - mumin_pt
+            - selau_pfn
+          pair:
+          - covid19br
+          - fakewhatsapp_br
+        a3:
+          base: bertimbau_base
+          representation: bertimbau_base_ft
+          n_boot: 1000
+          finetune:
+            max_length: 512
+            dropout: 0.1
+            lr: 2e-05
+            weight_decay: 0.01
+            warmup_ratio: 0.1
+            epochs: 3
+            batch_size: 16
+            megabatch: 50
+            max_grad_norm: 1.0
+            fp16: true
+            eval_token_budget: 16384
+            max_restarts: 2
+          matrix:
+            jobs:
+            - protocol: RG
+              model: F1
+              store: layers
+            - protocol: RG
+              model: B4
+            - protocol: LODO
+              model: F1
+              store: last
+            seed_replicates:
+              protocol: RG
+              fold: 0
+              model: F1
+              n: 2
+        a4:
+          scenario: main
+          id_protocol: RG
+          ood_protocol: LODO
+          min_per_class: 50
+          models:
+            tfidf:
+              label: TF-IDF
+              predictions: data/processed/predictions/e2.parquet
+              h3a: results/e2/main/hyp_h3a_per_source.csv
+            frozen:
+              label: BERTimbau congelado
+              predictions: 
+                data/processed/encoders/bertimbau_base/predictions/e2.parquet
+              h3a: 
+                results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv
+            ft:
+              label: BERTimbau ajustado
+              predictions: 
+                data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet
+              h3a: 
+                results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv
+          primary_model: ft
+          k_grid:
+          - 10
+          - 20
+          - 50
+          - 100
+          k_main: 50
+          pi_train: 0.5
+          em:
+            tol: 1e-10
+            clip: 1e-12
+          platt:
+            lambda: 1.0
+          ece_bins: 15
+          n_point_draws: 1000
+          n_point_splits: 200
+          n_boot: 1000
+          n_jobs: 4
+          min_oracle_gain: 0.02
+          hypotheses:
+            h6a:
+              support: 0.5
+              support_ci_low: 0.35
+              refute: 0.2
+            h6b:
+              method: U2
+              support: 0.25
+              refute_ci_high: 0.1
+            h6c:
+              method: K1
+              k: 50
+              support: 0.5
+              support_ci_low: 0.25
+              refute_ci_high: 0.25
+        a5:
+          base: bertimbau_base
+          methods:
+            rw: {}
+            poe:
+              smoothing: 1.0
+            adv:
+              lambda_max: 1.0
+              gamma: 10.0
+              hidden: 256
+              dropout: 0.1
+              lr_mult: 10.0
+            dro:
+              eta: 0.01
+          matrix:
+            erm_sanity:
+            - protocol: RG
+              fold: '0'
+            - protocol: LODO
+              fold: covid19br
+            methods:
+            - rw
+            - poe
+            - adv
+            - dro
+            protocols:
+              RG:
+                folds: all
+                store: last
+              LODO:
+                folds:
+                - covid19br
+                - fakebr
+                - fakewhatsapp_br
+                - llm4br300
+                - selau_pfn
+                store: none
+            erm_replicates:
+              protocol: LODO
+              n: 2
+          deviations:
+            missing_jobs:
+            - erm_LODO_fakewhatsapp_br_r1
+            - erm_LODO_llm4br300_r1
+            - erm_LODO_selau_pfn_r1
+            - erm_LODO_covid19br_r2
+            - erm_LODO_fakebr_r2
+            - erm_LODO_fakewhatsapp_br_r2
+            - erm_LODO_llm4br300_r2
+            - erm_LODO_selau_pfn_r2
+          val_min_group: 10
+          a3_src: data/external/a3_kaggle
+          analysis:
+            min_per_class: 50
+            min_group_test: 50
+            n_boot: 2000
+            n_boot_probe: 1000
+            alpha: 0.05
+            probe_tasks:
+            - src6
+            - control
+            n_jobs: 4
+          sanity:
+            max_abs_auroc: 0.01
+            max_abs_macro_f1: 0.02
+          hypotheses:
+            h7a:
+              sesoi: 0.02
+            h7b:
+              margin: 0.02
+            h7c:
+              sesoi: 0.03
+        seed: 20261130
+    outs:
+    - path: data/processed/a5
+      hash: md5
+      md5: 47aac5456e0008f0ffb30136b3593589.dir
+      size: 12687795
+      nfiles: 3
+    - path: results/a5
+      hash: md5
+      md5: f55d9a8215b7a3598fb5277c0570ff8b.dir
+      size: 240353
+      nfiles: 31
