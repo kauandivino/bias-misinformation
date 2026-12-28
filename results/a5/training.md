@@ -44,3 +44,11 @@
 | dro_LODO_selau_pfn_r0 | dro | LODO | selau_pfn | 0 | 1 | False | 3 | 0.881 | 0.385 |  |  | 10.434 | Tesla T4 | gpu0 |
 | erm_LODO_covid19br_r1 | erm | LODO | covid19br | 1 | 1 | False | 3 | 0.822 | 0.459 |  |  | 15.830 | Tesla T4 | gpu0 |
 | erm_LODO_fakebr_r1 | erm | LODO | fakebr | 1 | 1 | False | 3 | 0.770 | 0.585 |  |  | 12.968 | Tesla T4 | gpu0 |
+| erm_LODO_fakewhatsapp_br_r1 | erm | LODO | fakewhatsapp_br | 1 | 1 | False | 2 | 0.836 | 0.519 |  |  | 14.047 | Tesla T4 | gpu0 |
+| erm_LODO_llm4br300_r1 | erm | LODO | llm4br300 | 1 | 1 | False | 2 | 0.819 | 0.481 |  |  | 16.442 | Tesla T4 | gpu0 |
+| erm_LODO_selau_pfn_r1 | erm | LODO | selau_pfn | 1 | 1 | False | 3 | 0.877 | 0.732 |  |  | 9.768 | Tesla T4 | gpu0 |
+| erm_LODO_covid19br_r2 | erm | LODO | covid19br | 2 | 1 | False | 3 | 0.821 | 0.444 |  |  | 15.667 | Tesla T4 | gpu0 |
+| erm_LODO_fakebr_r2 | erm | LODO | fakebr | 2 | 1 | False | 3 | 0.767 | 0.578 |  |  | 12.929 | Tesla T4 | gpu0 |
+| erm_LODO_fakewhatsapp_br_r2 | erm | LODO | fakewhatsapp_br | 2 | 1 | False | 3 | 0.839 | 0.519 |  |  | 13.992 | Tesla T4 | gpu0 |
+| erm_LODO_llm4br300_r2 | erm | LODO | llm4br300 | 2 | 1 | False | 2 | 0.827 | 0.407 |  |  | 16.343 | Tesla T4 | gpu0 |
+| erm_LODO_selau_pfn_r2 | erm | LODO | selau_pfn | 2 | 1 | False | 2 | 0.880 | 0.695 |  |  | 9.741 | Tesla T4 | gpu0 |

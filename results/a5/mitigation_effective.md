@@ -1,6 +1,6 @@
 | metodo | H7a | H7b | H7c | mitigacao_efetiva |
 |---|---|---|---|---|
-| rw | inconclusiva | suportada | inconclusiva | inconclusiva |
+| rw | suportada | suportada | inconclusiva | suportada |
 | poe | suportada | suportada | inconclusiva | suportada |
-| adv | inconclusiva | suportada | refutada | inconclusiva |
-| dro | inconclusiva | suportada | inconclusiva | inconclusiva |
+| adv | refutada | suportada | refutada | refutada |
+| dro | refutada | suportada | refutada | refutada |

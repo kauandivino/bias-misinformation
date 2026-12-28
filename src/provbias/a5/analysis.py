@@ -69,8 +69,7 @@ def _jid(model: str, protocol: str, fold: str, r: int = 0) -> tuple[str, str]:
 def collect(paths: Paths, params: dict[str, Any], src5: Path, src3: Path) -> dict[str, Any]:
     corpus, splits = load_inputs(paths)
     folds = folds_for(params, splits)
-    missing = set((params["a5"].get("deviations") or {}).get("missing_jobs") or [])
-    exp = [j for j in jobs(params, folds) if j.id not in missing]
+    exp = jobs(params, folds)
     recs5 = {j.id: load_job(src5, j.id) for j in exp}
     recs3 = {jid: load_job(src3, jid) for jid in a3_reference_ids(params, folds)}
     srcs = {"a3": src3, "a5": src5}
@@ -98,15 +97,14 @@ def collect(paths: Paths, params: dict[str, Any], src5: Path, src3: Path) -> dic
     rg = pd.concat(rg_parts)
     if not rg.index.is_unique:
         raise RuntimeError("RG: item em mais de um fold de teste")
-    lodo, rep_avail = {}, {}
+    lodo = {}
     for f in folds["LODO"]:
         d = c.loc[test[("LODO", f)]["rid"].to_numpy()].copy()
         if set(d["source"]) != {f}:
             raise RuntimeError(f"LODO {f}: teste com outras fontes")
         for m in MODELS:
             d[f"score_{m}"] = fold_scores(m, "LODO", f).to_numpy()
-        rep_avail[f] = [r for r in range(1, n_rep + 1) if f"erm_LODO_{f}_r{r}" not in missing]
-        for r in rep_avail[f]:
+        for r in range(1, n_rep + 1):
             d[f"score_erm_r{r}"] = fold_scores("erm", "LODO", f, r).to_numpy()
         lodo[f] = d
     sr = params["a3"]["matrix"]["seed_replicates"]
@@ -115,9 +113,7 @@ def collect(paths: Paths, params: dict[str, Any], src5: Path, src3: Path) -> dic
     for r in range(0, int(sr["n"]) + 1):
         seeds_rg[f"score_r{r}"] = _preds(src3, f"RG_{f0}_F1_r{r}").loc[seeds_rg.index].to_numpy()
     return {"corpus": corpus, "splits": splits, "folds": folds, "rg": rg, "lodo": lodo, "seeds_rg": seeds_rg,
-            "recs5": recs5, "recs3": recs3,
-            # desvio §7 (réplicas ausentes): referência = só o ERM do A3 (r0); réplicas só para a variância
-            "n_rep": 0 if missing else n_rep, "rep_avail": rep_avail, "missing": sorted(missing)}
+            "recs5": recs5, "recs3": recs3, "n_rep": n_rep}
 
 
 # ----------------------------------------------------------------------------------- bootstrap
@@ -261,42 +257,14 @@ def seed_variance(lodo_pt: dict[str, dict], eligible: list[str], n_rep: int, see
             "n_seeds_lodo": len(names), "n_seeds_rg": len(rcols)}
 
 
-def seed_variance_pooled(lodo: dict[str, pd.DataFrame], rep_avail: dict[str, list[int]], eligible: list[str],
-                         seeds_rg: pd.DataFrame) -> dict[str, Any]:
-    """Desvio §7: sem as réplicas completas, a variância entre sementes do ERM no LODO é AGRUPADA (média
-    das variâncias amostrais das fontes que têm ≥ 2 sementes: r0 do A3 + réplicas do A5) e aplicada a
-    todas as fontes elegíveis."""
-    per, used = {"auroc": {}, "macro_f1": {}}, []
-    for s in eligible:
-        names = ["score_erm"] + [f"score_erm_r{r}" for r in rep_avail.get(s, [])]
-        if len(names) < 2:
-            continue
-        used.append(s)
-        y = lodo[s]["y"].to_numpy()
-        for met in per:
-            per[met][s] = float(np.var([FB.point(met, y, lodo[s][c].to_numpy(float)) for c in names], ddof=1))
-    if not used:
-        raise RuntimeError("nenhuma fonte com ≥ 2 sementes do ERM: variância de semente inestimável")
-    pooled = {met: float(np.mean(list(v.values()))) for met, v in per.items()}
-    y = seeds_rg["y"].to_numpy()
-    src = seeds_rg["source"].to_numpy()
-    rcols = [c for c in seeds_rg.columns if c.startswith("score_r")]
-    within = [EB.AucDecomposition(y, seeds_rg[c].to_numpy(float), src).point()["auc_within"] for c in rcols]
-    return {"lodo": {met: {s: pooled[met] for s in eligible} for met in per}, "lodo_per_source": per,
-            "lodo_pooled": pooled, "lodo_sources_used": used,
-            "rg_fold_within": float(np.var(within, ddof=1)), "rg_fold_within_values": within,
-            "n_seeds_lodo": {s: 1 + len(rep_avail.get(s, [])) for s in eligible}, "n_seeds_rg": len(rcols)}
-
-
-def hypothesis_rows(params: dict[str, Any], ls: dict, rs: dict, sv: dict, eligible: list[str],
-                    n_rep_ref: int | None = None) -> tuple[pd.DataFrame, dict]:
+def hypothesis_rows(params: dict[str, Any], ls: dict, rs: dict, sv: dict, eligible: list[str]) -> tuple[pd.DataFrame, dict]:
     a = params["a5"]
     h = a["hypotheses"]
     alpha = float(a["analysis"]["alpha"])
     methods = list(a["matrix"]["methods"])
     level = 1 - alpha / len(methods)              # Bonferroni nos 4 métodos
     master = int(params["seed"])
-    n_rep = 1 + (int(a["matrix"]["erm_replicates"]["n"]) if n_rep_ref is None else int(n_rep_ref))
+    n_rep = 1 + int(a["matrix"]["erm_replicates"]["n"])
     ref_names = ["erm"] + [f"erm_r{r}" for r in range(1, n_rep)]
     S = len(eligible)
     nF = int(rs["n_folds"])
@@ -697,13 +665,8 @@ def run_analysis(paths: Paths, params: dict[str, Any], src5: Path, src3: Path) -
     log.info("A5: fontes elegíveis no LODO: %s", eligible)
     ls = lodo_stats(col["lodo"], eligible, col["n_rep"], nb, master, mg)
     rs = rg_stats(col["rg"], nb, master, mg)
-    if col["missing"]:
-        log.warning("A5: DESVIO §7 — tarefas ausentes %s; referência = ERM do A3; variância de semente agrupada",
-                    col["missing"])
-        sv = seed_variance_pooled(col["lodo"], col["rep_avail"], eligible, col["seeds_rg"])
-    else:
-        sv = seed_variance(ls["point"], eligible, col["n_rep"], col["seeds_rg"])
-    H, extra = hypothesis_rows(params, ls, rs, sv, eligible, n_rep_ref=col["n_rep"])
+    sv = seed_variance(ls["point"], eligible, col["n_rep"], col["seeds_rg"])
+    H, extra = hypothesis_rows(params, ls, rs, sv, eligible)
     R5 = per_source(ls, sv, eligible, col["n_rep"], master)
     S1 = sensitivity_reference(params, ls, sv, eligible, col["n_rep"])
     RG = rg_table(rs)
@@ -714,13 +677,8 @@ def run_analysis(paths: Paths, params: dict[str, Any], src5: Path, src3: Path) -
     tr = training_table(col)
     sel = selection_rule(params, col, src5, eligible, ls, rs)
     lw = pd.DataFrame([{"metodo": n, "pior_grupo_lodo": v} for n, v in ls["worst_group"].items()])
-    def _seed_pts(s, met):
-        d = col["lodo"][s]
-        y = d["y"].to_numpy()
-        cs = [c for c in d.columns if c == "score_erm" or c.startswith("score_erm_r")]
-        return {c.removeprefix("score_"): FB.point(met, y, d[c].to_numpy(float)) for c in cs}
-    seeds = pd.DataFrame([{"fonte": s, "metrica": met, **_seed_pts(s, met),
-                           "dp_usado": float(np.sqrt(sv["lodo"][met][s]))} for s in eligible for met in ("auroc", "macro_f1")])
+    seeds = pd.DataFrame([{"fonte": s, "metrica": met, **{n: ls["point"][s][n][met] for n in ls["point"][s]},
+                           "dp": float(np.sqrt(sv["lodo"][met][s]))} for s in eligible for met in ("auroc", "macro_f1")])
 
     written = []
     pred = col["rg"].reset_index(drop=True).assign(protocol="RG")
@@ -749,9 +707,6 @@ def run_analysis(paths: Paths, params: dict[str, Any], src5: Path, src3: Path) -
           "Todas as diferenças são método − ERM (o ajuste do A3, mesma semente por fold; no LODO, média de "
           f"{1 + col['n_rep']} sementes). IC das decisões: Bonferroni em 4 métodos, bootstrap dos itens + variabilidade "
           "entre sementes.\n",
-          *([f"\n**Desvio §7:** tarefas ausentes {col['missing']}. Referência = só o ERM do A3 (r0); variância "
-             f"de semente do LODO agrupada nas fontes {sv.get('lodo_sources_used')} e aplicada a todas "
-             f"(var. da diferença = 2σ²/S); S1 indisponível.\n"] if col["missing"] else []),
           "## Decisões\n", to_markdown(H.drop(columns=["ic_low_so_itens", "ic_high_so_itens"])),
           "\n## Mitigação efetiva (H7a e H7b suportadas)\n", to_markdown(extra["effective"]),
           "\n## R5 — por fonte (LODO)\n", to_markdown(R5),

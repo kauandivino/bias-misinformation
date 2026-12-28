@@ -12,24 +12,24 @@
     "restarts": 0
   },
   "decisions": {
-    "H7a·adv": "inconclusiva",
-    "H7a·dro": "inconclusiva",
+    "H7a·adv": "refutada",
+    "H7a·dro": "refutada",
     "H7a·poe": "suportada",
-    "H7a·rw": "inconclusiva",
+    "H7a·rw": "suportada",
     "H7b·adv": "suportada",
     "H7b·dro": "suportada",
     "H7b·poe": "suportada",
     "H7b·rw": "suportada",
     "H7c·adv": "refutada",
-    "H7c·dro": "inconclusiva",
+    "H7c·dro": "refutada",
     "H7c·poe": "inconclusiva",
     "H7c·rw": "inconclusiva"
   },
   "effective": {
-    "adv": "inconclusiva",
-    "dro": "inconclusiva",
+    "adv": "refutada",
+    "dro": "refutada",
     "poe": "suportada",
-    "rw": "inconclusiva"
+    "rw": "suportada"
   },
   "eligible": [
     "covid19br",
@@ -147,9 +147,41 @@
       "preds.parquet": "4d95fdc36ecccdb6ad8013170bb1db3397a92827c2579dd842c98253964bca76",
       "preds_epochs.parquet": "de6946bf4cc72c2420a37426f40550e5d4087cae355fef2c183b28f7cc26d7e5"
     },
+    "erm_LODO_covid19br_r2": {
+      "preds.parquet": "740661c502ddecdf87d6a2bff7601c2e81160d6f0dba64736054b1a65f1c8cf2",
+      "preds_epochs.parquet": "843f30117c7712ce46cced6110a4abbec05013fecc288df3cb8c95345d3fffa6"
+    },
     "erm_LODO_fakebr_r1": {
       "preds.parquet": "0ff3f73770f4e10ddbd2842c0e6c8ae758b74812e916874707651a32807ec06d",
       "preds_epochs.parquet": "ebc345cc0e4de6eb2622bd4813635317c8793d2ce2998e791bd299439adbf987"
+    },
+    "erm_LODO_fakebr_r2": {
+      "preds.parquet": "9836f6224374445975e3de1b835259fb224e15a8abe808bce8082f5f78392db7",
+      "preds_epochs.parquet": "1f544ce82da1716c90955675b1bf5457fd80e8576edf17b16d855f21475444f7"
+    },
+    "erm_LODO_fakewhatsapp_br_r1": {
+      "preds.parquet": "50f6db4bd9fa5608bc1c211e771f2f9c6e789a580708f890baa5508084c9a9b5",
+      "preds_epochs.parquet": "414095ff77c7f38ae708f7e027c6a7de8c21282d1c7ea5b4a6e9e8839b148aad"
+    },
+    "erm_LODO_fakewhatsapp_br_r2": {
+      "preds.parquet": "53feaaee76ec31b13c12d17cfb589d67ed7db9ccf064d3c7cad32e75ae3e9dce",
+      "preds_epochs.parquet": "d86613a234b8239fa43d2220f77eca0bcc67b7f79315d660afcdea3fe1040ef6"
+    },
+    "erm_LODO_llm4br300_r1": {
+      "preds.parquet": "6b2d4a638e4eefe5b8a10596d1fb05a47b7de8b6d118bea316775242351d09d5",
+      "preds_epochs.parquet": "f538d4122c7538a349bbed1ac04c16bdfde346d34308ce9e02944d03baa28b31"
+    },
+    "erm_LODO_llm4br300_r2": {
+      "preds.parquet": "efe9161234417f440be24c05751cb40c49a6fda02b413c2ff901817b75b4edaa",
+      "preds_epochs.parquet": "fd3ee490c516b7708046345954c16003979d21f88ab7ebe6d8e3f76526b1ab6e"
+    },
+    "erm_LODO_selau_pfn_r1": {
+      "preds.parquet": "d9901b7acb3075501738c07227e5c90fa9d21abe3805e0664045fb1aecd16bb9",
+      "preds_epochs.parquet": "f9ddd5990f7c25c01e45dab0ea50aa4895c9f605a26bccf0fb5a491afc17017f"
+    },
+    "erm_LODO_selau_pfn_r2": {
+      "preds.parquet": "e35299bc970f1851041b1b12909fc957ca9e79646a10b5feb7d563b50d07a1e7",
+      "preds_epochs.parquet": "6b5c373561b50523047dad573c525d76efcfd4b568f9caee97edd4508da805ba"
     },
     "erm_RG_0_r0": {
       "preds.parquet": "d8539579b6c950143dc55f3ca88def12afaae2a90d642699a50704cd8bec71f6",
@@ -257,49 +289,25 @@
     }
   },
   "n_jobs_a3": 12,
-  "n_jobs_a5": 44,
+  "n_jobs_a5": 52,
   "seed_variance": {
     "lodo": {
       "auroc": {
-        "covid19br": 0.00031781156494313463,
-        "fakebr": 0.00031781156494313463,
-        "fakewhatsapp_br": 0.00031781156494313463,
-        "llm4br300": 0.00031781156494313463,
-        "selau_pfn": 0.00031781156494313463
+        "covid19br": 1.1754560789487971e-05,
+        "fakebr": 0.0005476970272601255,
+        "fakewhatsapp_br": 0.00012703020688198456,
+        "llm4br300": 0.00021495482926293724,
+        "selau_pfn": 2.3945964181213265e-05
       },
       "macro_f1": {
-        "covid19br": 0.0001906968536434881,
-        "fakebr": 0.0001906968536434881,
-        "fakewhatsapp_br": 0.0001906968536434881,
-        "llm4br300": 0.0001906968536434881,
-        "selau_pfn": 0.0001906968536434881
+        "covid19br": 0.00023649265010486145,
+        "fakebr": 0.000363207636009215,
+        "fakewhatsapp_br": 0.000596998999717184,
+        "llm4br300": 0.00041961057990040347,
+        "selau_pfn": 2.8242256997831643e-06
       }
     },
-    "lodo_per_source": {
-      "auroc": {
-        "covid19br": 9.118428170367319e-06,
-        "fakebr": 0.0006265047017159019
-      },
-      "macro_f1": {
-        "covid19br": 0.00037553065061853735,
-        "fakebr": 5.86305666843887e-06
-      }
-    },
-    "lodo_pooled": {
-      "auroc": 0.00031781156494313463,
-      "macro_f1": 0.0001906968536434881
-    },
-    "lodo_sources_used": [
-      "covid19br",
-      "fakebr"
-    ],
-    "n_seeds_lodo": {
-      "covid19br": 2,
-      "fakebr": 2,
-      "fakewhatsapp_br": 1,
-      "llm4br300": 1,
-      "selau_pfn": 1
-    },
+    "n_seeds_lodo": 3,
     "n_seeds_rg": 3,
     "rg_fold_within": 1.0095944696615812e-06,
     "rg_fold_within_values": [

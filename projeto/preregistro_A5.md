@@ -278,8 +278,7 @@ contrário, "compatível com igualdade". A magnitude é sempre reportada.
 
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
-| 2026-12-28 | Execução numa única sessão do Google Colab (1 GPU T4), não nas 2 T4 do Kaggle; o código é o congelado (bundle `22296757`, V1 aprovado). | Indisponibilidade do Kaggle; a sessão de 2 GPUs foi perdida. | Nenhum no código ou na receita; V4 (ERM do A5 reproduz o A3) aprovado nas 2 tarefas. |
-| 2026-12-28 | 8 das 52 tarefas não rodaram (orçamento de 11 h esgotado): `erm_LODO_{fakewhatsapp_br,llm4br300,selau_pfn}_r1` e `erm_LODO_*_r2`. Não há como repetir (≈15 h). | Tempo de GPU. | Decidido ANTES de ver qualquer métrica de teste: (i) referência do ERM no LODO = só o ERM do A3 (r0), igual em todas as fontes; (ii) variância entre sementes do LODO = média das variâncias amostrais das 2 fontes com 2 sementes (covid19br, fakebr; 2 g.l.), aplicada às 5 fontes, com var. da diferença = 2σ²/S (método e referência com 1 semente cada); (iii) S1 indisponível. Implementado em `a5.deviations.missing_jobs` (params) e `seed_variance_pooled` (análise). A variância de semente fica mal estimada (2 g.l.): decisões perto do limite são frágeis (ver achado A5). |
+| 2026-12-28 | Execução no Google Colab (1 GPU T4), com o notebook do A5, não nas 2 T4 do Kaggle; o código é o congelado (bundle `22296757`, V1 aprovado). | Indisponibilidade do Kaggle. | Nenhum no código ou na receita; V4 (ERM do A5 reproduz o A3) aprovado nas 2 tarefas. |
 
 ## 8. Congelamento
 

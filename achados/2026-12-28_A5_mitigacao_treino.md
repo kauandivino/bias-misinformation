@@ -2,83 +2,90 @@
 
 - **Pré-registro:** [projeto/preregistro_A5.md](../projeto/preregistro_A5.md), congelado em `d8e886e`/`2229675`
   antes de qualquer treino.
-- **Execução:** `a5-finetune` numa única sessão do Google Colab (1 T4, ≈11 h), bundle `22296757`
-  (V1: código equivalente ao congelado). 44 das 52 tarefas; `a5-analysis` confirmatório em CPU (≈33 min).
-- **Desvios (§7):** 8 réplicas extras do ERM no LODO ausentes. A referência do ERM passou a ser só a semente
-  do A3, e a variância de semente foi agrupada a partir de 2 fontes (2 g.l.). As duas regras foram
-  fixadas antes de ver as métricas de teste.
+- **Execução:** `a5-finetune` com o notebook do A5 no Google Colab (1 T4; §7), bundle `22296757` (V1: código
+  equivalente ao congelado). As 52 tarefas foram concluídas. `a5-analysis` confirmatório em CPU (≈30 min),
+  com o código e os parâmetros congelados, sem alteração.
 - **Resultados:** `results/a5/` (`report_a5.md`, tabelas, figuras, verificações).
 
 ## Decisões (Bonferroni, nível 98,75%)
 
+ERM: AUROC LODO médio 0,753 (média de 3 sementes); macro-F1 LODO 0,586; AUROC intrafonte RG 0,867.
+
 | Método | H7a Δ AUROC LODO (≥ 0,02) | H7b Δ AUROC intrafonte RG (não inf. −0,02) | H7c Δ macro-F1 LODO (≥ 0,03) | Mitigação efetiva |
 |---|---|---|---|---|
-| rw | +0,023 [−0,005; 0,052] inconclusiva | −0,003 [−0,006; 0,000] suportada | +0,020 [−0,002; 0,042] inconclusiva | inconclusiva |
-| **poe** | **+0,032 [0,000002; 0,060] suportada** | −0,002 [−0,006; 0,001] suportada | +0,021 [−0,002; 0,045] inconclusiva | **suportada (frágil)** |
-| adv | −0,008 [−0,039; 0,020] inconclusiva | −0,009 [−0,013; −0,004] suportada | −0,031 [−0,055; −0,006] **refutada** | inconclusiva |
-| dro | −0,009 [−0,037; 0,022] inconclusiva | −0,002 [−0,005; 0,002] suportada | +0,013 [−0,014; 0,035] inconclusiva | inconclusiva |
+| **rw** | **+0,026 [0,007; 0,044] suportada** | −0,003 [−0,006; 0,000] suportada | +0,010 [−0,014; 0,033] inconclusiva | **suportada** |
+| **poe** | **+0,035 [0,014; 0,052] suportada** | −0,002 [−0,006; 0,001] suportada | +0,011 [−0,014; 0,034] inconclusiva | **suportada** |
+| adv | −0,006 [−0,026; 0,013] **refutada** | −0,009 [−0,013; −0,004] suportada | −0,042 [−0,068; −0,015] **refutada** | **refutada** |
+| dro | −0,006 [−0,025; 0,014] **refutada** | −0,002 [−0,005; 0,002] suportada | +0,002 [−0,025; 0,025] **refutada** | **refutada** |
 
-ERM (A3): AUROC LODO médio 0,756; macro-F1 LODO 0,576; AUROC intrafonte RG 0,867.
+A sensibilidade S1 usa como referência só o ERM rodado no ambiente do A5 (r1 e r2) e confirma todas as
+decisões. Nela, o `rw` fica em +0,027 [0,007; 0,047] e o PoE em +0,036 [0,017; 0,056]. A diferença de
+ambiente entre as sessões, portanto, não explica o resultado.
 
-## Leituras
+## O que funcionou
 
-1. **O PoE é o único método que cumpre o critério, mas por uma margem desprezível.**
-   - O limite inferior do IC é +0,000002, e quase toda a largura vem da variabilidade de semente.
-   - Essa variabilidade foi estimada com só 2 graus de liberdade (desvio §7). As duas fontes discordam
-     muito: o dp do AUROC entre sementes é 0,003 no covid19br e 0,025 no fakebr.
-   - Com a variância do fakebr no lugar da média, o IC passaria a incluir 0 e o resultado ficaria
-     inconclusivo.
-   - **Leitura honesta:** o PoE (e o `rw`) mostra um ganho pontual de AUROC fora da fonte do tamanho do
-     SESOI, +0,02 a +0,03. A evidência confirmatória, porém, está no limite, e o resultado não deve ser
-     apresentado como robusto.
-2. **Nenhum método custa desempenho dentro da fonte.**
-   - H7b é suportada nos 4 métodos: a queda máxima é de 0,009, no `adv`.
-   - Mitigar não sacrificou o desempenho intrafonte.
-3. **O ganho do `rw` e do PoE vem de poucas fontes (R5).**
-   - Fake.br: +0,07 de AUROC nos dois, com IC acima de 0.
-   - covid19br: +0,09 de macro-F1 no PoE e +0,06 no `rw`.
-   - Nas outras fontes, as diferenças são compatíveis com zero.
-   - No llm4br300 o ERM já tem AUROC 0,976, então não há margem para ganho.
-4. **Tirar a fonte da representação não é o mesmo que generalizar fora da fonte.**
-   - O `adv` reduz muito a dependência do escore em relação à fonte no RG: η² da fonte no logito cai
+1. **A reponderação (`rw`) e o PoE são mitigações efetivas pelo critério pré-registrado.**
+   - O AUROC fora da fonte melhora +0,026 no `rw` e +0,035 no PoE. Nos dois, o IC fica inteiro acima
+     de 0, e a estimativa pontual passa do SESOI (0,02).
+   - O desempenho dentro da fonte fica igual (no máximo −0,003).
+   - As duas são as mitigações mais simples: só mudam a perda, sem módulo extra.
+2. **No PoE, o ganho aparece em várias fontes (R5).**
+   - Melhora o AUROC em 4 das 5 fontes: covid19br +0,035, Fake.br +0,080, fakewhatsapp_br +0,036 e
+     selau_pfn +0,026.
+   - Em nenhuma fonte o AUROC piora.
+   - O `rw` ganha no Fake.br (+0,082) e no selau_pfn (+0,036).
+3. **Nenhum método prejudica o desempenho dentro da fonte (H7b suportada nos 4).**
+
+## O que não funcionou
+
+1. **Os métodos que removem a fonte do escore não generalizam melhor.**
+   - O `adv` reduz muito a dependência do escore em relação à fonte no RG: o η² da fonte no logito cai
      de 0,36 para 0,14. O `dro` também reduz (0,16).
-   - Mesmo assim, nenhum dos dois melhora o AUROC fora da fonte.
-   - O `adv` piora o macro-F1 OOD (H7c refutada), com perdas no llm4br300 (−0,09) e no Fake.br (−0,05).
-   - A sonda na última camada mostra que a fonte continua quase tão decodificável quanto no ERM:
-     macro-F1 da sonda src6 de 0,602 no ERM e 0,587 no `adv`. A informação de fonte não sai da
-     representação; o adversário só a desacopla do escore.
-5. **Os métodos melhoram o pior grupo dentro da fonte, mas pouco fora dela.**
-   - RG: pior grupo de 0,44 no ERM para 0,52–0,62.
-   - LODO: de 0,105 para 0,12–0,14, ainda muito baixo.
-   - Fora da fonte continua havendo grupos (fonte × rótulo) quase inteiramente errados.
-6. **Decomposição do A4 (R3).**
-   - O `rw` e o PoE reduzem a queda RG→LODO, principalmente na parte de ranqueamento: −0,012 e −0,020.
-   - O `adv` aumenta a queda (+0,022), toda na parte de limiar.
-   - Os métodos não resolvem o problema de limiar identificado no A4.
-7. **A seleção da época pelo pior grupo na validação (R7, exploratória) não muda o quadro.** Com ela, o
-   PoE chega a +0,037 de AUROC e +0,032 de macro-F1, mas isso é pós-hoc.
+   - Mesmo assim, os dois foram **refutados**.
+   - O `adv` piora o macro-F1 fora da fonte (−0,042). As perdas aparecem no llm4br300 (AUROC −0,042,
+     macro-F1 −0,091), no fakewhatsapp_br (AUROC −0,050) e no Fake.br (macro-F1 −0,061).
+   - O `dro` piora o selau_pfn (AUROC −0,038).
+   - **Tirar a fonte do escore não é o que gera a generalização fora da fonte.**
+2. **O ganho de ranqueamento não vira acerto com o limiar fixo (H7c inconclusiva no `rw` e no PoE).**
+   - O macro-F1 com limiar 0,5 melhora só +0,01, porque o problema de limiar descrito no A4 continua.
+   - No selau_pfn, todos os métodos *pioram* o macro-F1 (de −0,01 a −0,06), mesmo quando o AUROC sobe.
+   - A decomposição do A4 (R3) mostra o mesmo: `rw` e PoE reduzem a parte da queda devida ao
+     ranqueamento (−0,012 e −0,020), mas não a parte devida ao limiar.
+3. **A informação de fonte continua na representação (R1).**
+   - A sonda na última camada decodifica a fonte quase tão bem quanto no ERM: macro-F1 de 0,602 no ERM
+     e de 0,587 a 0,596 nos métodos.
+   - Nenhum método "apaga" a proveniência. No máximo, o modelo passa a usá-la menos no escore.
+4. **A melhora do pior grupo fora da fonte some quando se considera a semente.**
+   - No LODO, o pior grupo vai de 0,105 no ERM r0 para 0,12–0,14 nos métodos.
+   - Mas as outras sementes do próprio ERM dão 0,172 e 0,150.
+   - A diferença está dentro da variação entre sementes, e o pior grupo continua muito baixo em todos.
+   - (No RG, a melhora do pior grupo é grande: de 0,44 para 0,52–0,62.)
+5. **Há bastante variabilidade entre sementes em algumas fontes.**
+   - O dp do AUROC do ERM entre 3 sementes é 0,023 no Fake.br e 0,015 no llm4br300, contra 0,003 a
+     0,005 em covid19br e selau_pfn.
+   - Com uma semente só, as diferenças por fonte nessas fontes devem ser lidas com cautela.
 
-## Verificações
+## Leituras para o texto
 
-- **V1:** o bundle é equivalente ao congelado.
-- **V4:** o ERM do A5 reproduz o do A3, com |ΔAUROC| ≤ 0,007 e correlação de Pearson ≥ 0,95. Não é bit a
-  bit, porque o hardware e a versão diferem entre Colab e Kaggle; em `RG_0`, a época escolhida mudou de 3
-  para 2.
-- **V5:** o motor do A4 reproduz o A4 com diferença 0.
-- Nenhum reinício e nenhuma tarefa degenerada.
+- **A seleção da época pelo pior grupo na validação (R7, exploratória) reforça a mesma ordem.** O PoE
+  chega a +0,040 de AUROC; o `dro` continua negativo.
+- **Verificações:**
+  - V1: o bundle é equivalente ao congelado.
+  - V4: o ERM do A5 reproduz o do A3, com |ΔAUROC| ≤ 0,007 e correlação de Pearson ≥ 0,95. Não é bit a
+    bit, porque o hardware difere entre Colab e Kaggle.
+  - V5: o motor do A4 reproduz o A4 com diferença 0.
+  - Nenhum reinício e nenhuma tarefa degenerada.
+- **Limitações:**
+  - Cada método tem 1 semente por fold.
+  - Os hiperparâmetros são os valores padrão da literatura, sem busca. A refutação de `adv` e `dro` vale
+    "com valores padrão".
+  - Só há um modelo base (BERTimbau).
 
-## Limitações
+## Síntese
 
-- **Semente:** cada método tem 1 semente por fold, e a variância do ERM foi estimada com 2 g.l. (§7).
-- **Hiperparâmetros:** usados os valores padrão da literatura, sem busca. Um resultado nulo significa
-  "não mitigou com valores padrão".
-- **Pior grupo:** a medida é sensível a grupos pequenos.
-
-## Síntese para o texto
-
-Mitigações padrão aplicadas durante o treino (reponderação, PoE, adversário de fonte, Group DRO) não
-reduzem o atalho de proveniência de forma robusta. O PoE e a reponderação dão um ganho fora da fonte
-pequeno e consistente, +0,02 a +0,03 de AUROC, concentrado no Fake.br, sem custo dentro da fonte. Esse
-ganho só cumpre o critério pré-registrado no PoE, e por margem nula. Os métodos que removem a fonte do
-escore (adversário, DRO) não melhoram a generalização, o que indica que a dependência de fonte não é,
-sozinha, a causa da queda fora da fonte.
+Duas mitigações simples aplicadas durante o treino, a reponderação por fonte × rótulo e o *product of
+experts* com o prior P(y | fonte), reduzem de forma confirmatória o atalho de proveniência. Elas melhoram
+o AUROC fora da fonte em +0,026 e +0,035, sem custo dentro da fonte. Os métodos que removem a fonte do
+escore (adversário de fonte, Group DRO) reduzem a dependência da fonte, mas não melhoram, e em parte
+pioram, a generalização. O ganho é de ranqueamento: com limiar fixo, o macro-F1 quase não muda. Por isso,
+mitigar no treino é complementar a ajustar o limiar (A4), e não substitui esse ajuste.

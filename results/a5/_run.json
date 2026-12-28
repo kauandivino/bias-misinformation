@@ -1,5 +1,5 @@
 {
-  "duration_s": 1977.44,
+  "duration_s": 1809.37,
   "environment": {
     "implementation": "CPython",
     "packages": {
@@ -15,10 +15,10 @@
     "platform": "Windows-11-10.0.22621-SP0",
     "python": "3.12.10"
   },
-  "finished_utc": "2026-12-28T05:41:33+00:00",
+  "finished_utc": "2026-12-28T08:59:27+00:00",
   "git": {
     "branch": "pipeline-e0-e2",
-    "commit": "22296757ac66adf96ae77dc808a7124ee1416267",
+    "commit": "16ec9215af9dc3031ae31799b58799914be18486",
     "dirty": true
   },
   "git_dirty_at_end": true,
@@ -57,7 +57,15 @@
     "data/external/a5_kaggle/jobs/dro_RG_4_r0/job.json": "33429d99cfbd058fa2f1dc073af25d131dbc66c364feedb86b7b9b65e3db5337",
     "data/external/a5_kaggle/jobs/erm_LODO_covid19br_r0/job.json": "7ca8e737437b366a80fc82ca6de493d8f3b95c4ba361003ea0efc474212f90dc",
     "data/external/a5_kaggle/jobs/erm_LODO_covid19br_r1/job.json": "f03509c503c14926b043c6e04f95d3b9e0f9106dc8c52201c1c0eca4afb201b2",
+    "data/external/a5_kaggle/jobs/erm_LODO_covid19br_r2/job.json": "343de6fc028c4421786b3840b3760dce61e44621d3de575ce3d9fd1cc29aaca7",
     "data/external/a5_kaggle/jobs/erm_LODO_fakebr_r1/job.json": "8480ba505139f6f8c9905e077c817734d55ded6a2543a8dd3c031035cf815224",
+    "data/external/a5_kaggle/jobs/erm_LODO_fakebr_r2/job.json": "bd7a00424e7a67b7c34bf26556e395516cc5658d103910512a25928fe03359c1",
+    "data/external/a5_kaggle/jobs/erm_LODO_fakewhatsapp_br_r1/job.json": "91621c92f40746151994a74fc4fc48dd878f8fb2e667c92f1af2d2ce76084465",
+    "data/external/a5_kaggle/jobs/erm_LODO_fakewhatsapp_br_r2/job.json": "075e7675f058e588639f44baf6825e751b57fb1df822f39d3c39e338780bde28",
+    "data/external/a5_kaggle/jobs/erm_LODO_llm4br300_r1/job.json": "6cdf37e264d700bd16fbd4587f77b85d5a3e6b01f7b2d5898e0a92e24f243f84",
+    "data/external/a5_kaggle/jobs/erm_LODO_llm4br300_r2/job.json": "cdb159b1f36ee73f801e6719b6fe2f15f191bda2996ce7ebcb45ac2dec977901",
+    "data/external/a5_kaggle/jobs/erm_LODO_selau_pfn_r1/job.json": "6497b810f96baee1479ceb544b13e323471b55f6488c27ccabd625b24cfb132b",
+    "data/external/a5_kaggle/jobs/erm_LODO_selau_pfn_r2/job.json": "87c0c0961e4e7e75924384615183ad9c74cc79b77c42d2a46f4979785387980a",
     "data/external/a5_kaggle/jobs/erm_RG_0_r0/job.json": "c2a99e99eb95b3808af88484e7c20250cf87017d3813785cee440882dda1ff54",
     "data/external/a5_kaggle/jobs/poe_LODO_covid19br_r0/job.json": "88411bc309f9c8b0bdddc25faba0f9830fa58bda44cbfbec11a678d05ae9294f",
     "data/external/a5_kaggle/jobs/poe_LODO_fakebr_r0/job.json": "cbd45edd473cdc9abb150ab331f233a5a9ebf2d9e27478e505383da31a2eccfc",
@@ -97,24 +105,24 @@
       "restarts": 0
     },
     "decisions": {
-      "H7a·adv": "inconclusiva",
-      "H7a·dro": "inconclusiva",
+      "H7a·adv": "refutada",
+      "H7a·dro": "refutada",
       "H7a·poe": "suportada",
-      "H7a·rw": "inconclusiva",
+      "H7a·rw": "suportada",
       "H7b·adv": "suportada",
       "H7b·dro": "suportada",
       "H7b·poe": "suportada",
       "H7b·rw": "suportada",
       "H7c·adv": "refutada",
-      "H7c·dro": "inconclusiva",
+      "H7c·dro": "refutada",
       "H7c·poe": "inconclusiva",
       "H7c·rw": "inconclusiva"
     },
     "effective": {
-      "adv": "inconclusiva",
-      "dro": "inconclusiva",
+      "adv": "refutada",
+      "dro": "refutada",
       "poe": "suportada",
-      "rw": "inconclusiva"
+      "rw": "suportada"
     },
     "eligible": [
       "covid19br",
@@ -124,13 +132,13 @@
       "selau_pfn"
     ],
     "n_jobs_a3": 12,
-    "n_jobs_a5": 44,
+    "n_jobs_a5": 52,
     "src3": "D:\\Documents\\GitHub\\bias-misinformation\\data\\external\\a3_kaggle",
     "src5": "data\\external\\a5_kaggle"
   },
   "outputs": {
     "data/processed/a5/decomposition_replicates.parquet": "394e1a0cf407c2cd1bf4d53580afc9315684250b20bcdc6c45f035d9753407a4",
-    "data/processed/a5/predictions.parquet": "d49eb783119233eaab6d158a76679297141d317da7ba531c9eb78177dd097080",
+    "data/processed/a5/predictions.parquet": "fa0949cc5f800ab42740c9403d383a7b02f8dab89c52bc404c7982e31b6e558e",
     "data/processed/a5/probe_predictions.parquet": "d3831ae611822e1aa698bf7397322014371e0d4869adcffb6c252ddc16c1161f",
     "results/a5/check_v4_sanity.csv": "f98870372c62eb4f119cc96a522ecfb72d5e3b695865a61d28d0487834b190fc",
     "results/a5/check_v4_sanity.md": "c7c5639760cc945e00e257b8d21684f0ebec6ca295d3c832b155f893c6f2de48",
@@ -138,30 +146,30 @@
     "results/a5/decomposition_contrasts.md": "3e0456b6b0f51c10743e6031ab4419faeab9cbe0135db7a55e912ea99a75b5bb",
     "results/a5/decomposition_summary.csv": "cc666ae3803917e630ee6790ec10bd28cac9f3538d83c182a707756585d4caf7",
     "results/a5/decomposition_summary.md": "1424c0850646bc15931b69b480f6cbe9a215d02e05ab4b776379a9ee1b1b895f",
-    "results/a5/exploratory_selection_rule.csv": "d194250192d0b7b6b57a4368ba4d0448afd4a69e14d0d334985ab03139b7236a",
-    "results/a5/exploratory_selection_rule.md": "b901750a0040dd21813f8d7d50906d3eef947938b312168dae3e1ea4b16394a2",
-    "results/a5/fig_a5_decisions.png": "4752ff5aeba09a1aae4a5e0dc92c19d286d1621eb8656642622e1336f000cd71",
-    "results/a5/fig_a5_lodo_sources.png": "8102d43698837fff638db8d8a7ed649db92b550e7da246f5ef9b6ebb82fcbaef",
-    "results/a5/hypotheses_a5.csv": "ea0ae530cf061e82abb373a50650855d216250e51d8e8034b915cc3addf222bf",
-    "results/a5/hypotheses_a5.md": "7d43878d4d1271dc8c53ffc9c836937e83788cdd0a235f0d716154658008d402",
-    "results/a5/mitigation_effective.csv": "756025fde45b5d7fe823199cf5db14926ca32748041d1c541b5c88754ca2c428",
-    "results/a5/mitigation_effective.md": "f4504679572bca0bb4cda50a955e333a6ae98ce2a423ab423d0596bf49dfa107",
-    "results/a5/per_source_lodo.csv": "4c1df281b64b89711183c6d9c6a8a5be595179bf72c8d67659fc15bd5af29462",
-    "results/a5/per_source_lodo.md": "b59479de31217b326b37a4cf7b9ea3df48ac4e6b86e2b287251eabcf7f9f10dd",
+    "results/a5/exploratory_selection_rule.csv": "248b4c9a9b7b474b760f660de3b23ff76b247f3f5ab73bf1cf6ae9782a58ee92",
+    "results/a5/exploratory_selection_rule.md": "4ca1f2b14f16eb00cbea99625bd40d10d83822b7eadda11ab867033c29a82409",
+    "results/a5/fig_a5_decisions.png": "8296a8a3001457354850ac74f47cf1243e672dbdede70df23e376842d7388d1e",
+    "results/a5/fig_a5_lodo_sources.png": "fe76fc2ffd95dc2a9e2bed49a7e7deaf6fa66b97fa4cd67b592014a5b47adaae",
+    "results/a5/hypotheses_a5.csv": "f1638b8a75b9d543c37e29619252fd5e1bf79193849fb1b239d1adff890e8466",
+    "results/a5/hypotheses_a5.md": "f981dfaf5488328a35fd6bcd31704d6c1badebcd1c79c33794e29cb34c98a391",
+    "results/a5/mitigation_effective.csv": "cd8f4c5a086e79e2900d2b606a0f5ba63e0b68c8bb447629518307d62b337193",
+    "results/a5/mitigation_effective.md": "dd411e2f31174e060f1816c720284455e16c574a85f1dafef19b368e4595b11c",
+    "results/a5/per_source_lodo.csv": "a4bc107d3a5d4322269e5624378c28d8834e534db5207aed50b4968c9520d350",
+    "results/a5/per_source_lodo.md": "6ddf86f40c37fcb1e476d043ae67997db4d72c5bfab4ecb61f9c96437e5d57b3",
     "results/a5/probe_source.csv": "486ee5e46f9eb49d5fd7e431f64b6ad3b88348defdc2b05acb34cc60f18d3751",
     "results/a5/probe_source.md": "c27eab130775a9e2e52b4c1d117daf37ca4a2c68bf9d1e5b9eb379de7a98a011",
-    "results/a5/report_a5.json": "5c6fce31b8e06f40a50d0f08ac927c5684a313a931e85c46f7a19dba2f607870",
-    "results/a5/report_a5.md": "850a967d527e6cb13559c817f36d240feb7442d26649bf3e99c13a1333075304",
+    "results/a5/report_a5.json": "bbb496c5f6575a9eab5c0544776c0aafe511bcc183f6b8c39ec80ba8b5f8a026",
+    "results/a5/report_a5.md": "1e327e0de170cd537954f1430cdef59efa1037be5cd69304031de97995b71bca",
     "results/a5/rg_measures.csv": "45d02130e442948dac5c1645024a9b7052048e3a4325877ec6e57566d54a5d18",
     "results/a5/rg_measures.md": "a657092d4936b963f1ff11415bff5f214ae3c6c8654a43b31d7d59bd815abed4",
-    "results/a5/seed_variability_lodo.csv": "4169667cf4307e1509017763b2cd8fdc20081aca09236b0db3467195214178c5",
-    "results/a5/seed_variability_lodo.md": "7383fec231c1824fb68765e61b71e1af7a697845721228a8b6f030aeaf48feaa",
-    "results/a5/sensitivity_reference_a5env.csv": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
-    "results/a5/sensitivity_reference_a5env.md": "f4d5f85c07ece0ecafc40ab65e0f33a963f97fbe2d2d4ea75f765fb7c63b806d",
-    "results/a5/training.csv": "60b9eed29e0d4ff5ec922cd16a9d94226bfde9c2e065b67b79c7e6c8d6023ae6",
-    "results/a5/training.md": "0599438d45601df06eb812034a5e4eca19f25bd19c4dd78347a39459c3045182",
-    "results/a5/worst_group_lodo.csv": "e7a912aa58178f88c2c34d0a57b577c1615ddbe68a24379c692b8764b1b9d560",
-    "results/a5/worst_group_lodo.md": "6883fc6363245bce9359457929e696529829f1d17d9bcfe2c8bcb5f31d47aef2"
+    "results/a5/seed_variability_lodo.csv": "561ef67a5b058c572150b1d418c7499e4349241f606c97b3dd79e484f992d20e",
+    "results/a5/seed_variability_lodo.md": "d354828df851dd38f03bb53bbd9fa9cce56078619fd251e65bc38e135f97181c",
+    "results/a5/sensitivity_reference_a5env.csv": "aa2c26e21bec0e7ba706a12794789664b7a13d3eeea62e2ada98c90ea7517da9",
+    "results/a5/sensitivity_reference_a5env.md": "198cdaa22e83fcf9f18a62053f1df4aad0e78ae5f1702ab9547bf5260b1ed2d5",
+    "results/a5/training.csv": "d767b796b032c53a10650d59402f4bc833ddb5508be1489b4b80ee5cc86dbe10",
+    "results/a5/training.md": "02d38970ce6d158bbe098d695fff35d8e1c4a456a28833a7185fb51968efca4d",
+    "results/a5/worst_group_lodo.csv": "71fc8f91a2b87859d6dd6f77b85e7f8ef3a1ab0082e9fb380ac0d84aa597d266",
+    "results/a5/worst_group_lodo.md": "ba2f7985935ccbc57279d6588280fcffbb7e8d5ac090c7890288279a00ba5d4d"
   },
   "params": {
     "a2_probe": {
@@ -333,18 +341,6 @@
         ]
       },
       "base": "bertimbau_base",
-      "deviations": {
-        "missing_jobs": [
-          "erm_LODO_fakewhatsapp_br_r1",
-          "erm_LODO_llm4br300_r1",
-          "erm_LODO_selau_pfn_r1",
-          "erm_LODO_covid19br_r2",
-          "erm_LODO_fakebr_r2",
-          "erm_LODO_fakewhatsapp_br_r2",
-          "erm_LODO_llm4br300_r2",
-          "erm_LODO_selau_pfn_r2"
-        ]
-      },
       "hypotheses": {
         "h7a": {
           "sesoi": 0.02
@@ -438,6 +434,6 @@
     "seed": 20261130
   },
   "stage": "a5-analysis:confirmatory",
-  "started_utc": "2026-12-28T05:08:36+00:00",
+  "started_utc": "2026-12-28T08:29:18+00:00",
   "status": "ok"
 }

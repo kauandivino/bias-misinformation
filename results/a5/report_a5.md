@@ -1,82 +1,79 @@
 # A5 — mitigação do atalho de proveniência durante o treino
 
-Todas as diferenças são método − ERM (o ajuste do A3, mesma semente por fold; no LODO, média de 1 sementes). IC das decisões: Bonferroni em 4 métodos, bootstrap dos itens + variabilidade entre sementes.
-
-
-**Desvio §7:** tarefas ausentes ['erm_LODO_covid19br_r2', 'erm_LODO_fakebr_r2', 'erm_LODO_fakewhatsapp_br_r1', 'erm_LODO_fakewhatsapp_br_r2', 'erm_LODO_llm4br300_r1', 'erm_LODO_llm4br300_r2', 'erm_LODO_selau_pfn_r1', 'erm_LODO_selau_pfn_r2']. Referência = só o ERM do A3 (r0); variância de semente do LODO agrupada nas fontes ['covid19br', 'fakebr'] e aplicada a todas (var. da diferença = 2σ²/S); S1 indisponível.
+Todas as diferenças são método − ERM (o ajuste do A3, mesma semente por fold; no LODO, média de 3 sementes). IC das decisões: Bonferroni em 4 métodos, bootstrap dos itens + variabilidade entre sementes.
 
 ## Decisões
 
 | hipotese | metodo | estatistica | metodo_valor | erm_valor | estimativa | ic_low | ic_high | dp_semente | nivel | criterio | decisao |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| H7a·rw | rw | Δ AUROC fora da fonte (média de 5 fontes), método − ERM | 0.779 | 0.756 | 0.023 | -0.005 | 0.052 | 0.011 | 0.988 | >= 0.02 e IC inf > 0; refutação se IC sup < 0.02 | inconclusiva |
-| H7a·poe | poe | Δ AUROC fora da fonte (média de 5 fontes), método − ERM | 0.788 | 0.756 | 0.032 | 0.000 | 0.060 | 0.011 | 0.988 | >= 0.02 e IC inf > 0; refutação se IC sup < 0.02 | suportada |
-| H7a·adv | adv | Δ AUROC fora da fonte (média de 5 fontes), método − ERM | 0.748 | 0.756 | -0.008 | -0.039 | 0.020 | 0.011 | 0.988 | >= 0.02 e IC inf > 0; refutação se IC sup < 0.02 | inconclusiva |
-| H7a·dro | dro | Δ AUROC fora da fonte (média de 5 fontes), método − ERM | 0.747 | 0.756 | -0.009 | -0.037 | 0.022 | 0.011 | 0.988 | >= 0.02 e IC inf > 0; refutação se IC sup < 0.02 | inconclusiva |
+| H7a·rw | rw | Δ AUROC fora da fonte (média de 5 fontes), método − ERM | 0.779 | 0.753 | 0.026 | 0.007 | 0.044 | 0.007 | 0.988 | >= 0.02 e IC inf > 0; refutação se IC sup < 0.02 | suportada |
+| H7a·poe | poe | Δ AUROC fora da fonte (média de 5 fontes), método − ERM | 0.788 | 0.753 | 0.035 | 0.014 | 0.052 | 0.007 | 0.988 | >= 0.02 e IC inf > 0; refutação se IC sup < 0.02 | suportada |
+| H7a·adv | adv | Δ AUROC fora da fonte (média de 5 fontes), método − ERM | 0.748 | 0.753 | -0.006 | -0.026 | 0.013 | 0.007 | 0.988 | >= 0.02 e IC inf > 0; refutação se IC sup < 0.02 | refutada |
+| H7a·dro | dro | Δ AUROC fora da fonte (média de 5 fontes), método − ERM | 0.747 | 0.753 | -0.006 | -0.024 | 0.014 | 0.007 | 0.988 | >= 0.02 e IC inf > 0; refutação se IC sup < 0.02 | refutada |
 | H7b·rw | rw | Δ AUROC intrafonte no RG (média de 5 folds), método − ERM (não inferioridade) | 0.864 | 0.867 | -0.003 | -0.006 | -0.000 | 0.001 | 0.988 | IC inf >= −0.02; refutação se IC sup < −0.02 | suportada |
 | H7b·poe | poe | Δ AUROC intrafonte no RG (média de 5 folds), método − ERM (não inferioridade) | 0.865 | 0.867 | -0.002 | -0.006 | 0.001 | 0.001 | 0.988 | IC inf >= −0.02; refutação se IC sup < −0.02 | suportada |
 | H7b·adv | adv | Δ AUROC intrafonte no RG (média de 5 folds), método − ERM (não inferioridade) | 0.858 | 0.867 | -0.009 | -0.013 | -0.004 | 0.001 | 0.988 | IC inf >= −0.02; refutação se IC sup < −0.02 | suportada |
 | H7b·dro | dro | Δ AUROC intrafonte no RG (média de 5 folds), método − ERM (não inferioridade) | 0.865 | 0.867 | -0.002 | -0.005 | 0.002 | 0.001 | 0.988 | IC inf >= −0.02; refutação se IC sup < −0.02 | suportada |
-| H7c·rw | rw | Δ macro-F1 (0,5) fora da fonte (média de 5 fontes), método − ERM | 0.596 | 0.576 | 0.020 | -0.002 | 0.042 | 0.009 | 0.988 | >= 0.03 e IC inf > 0; refutação se IC sup < 0.03 | inconclusiva |
-| H7c·poe | poe | Δ macro-F1 (0,5) fora da fonte (média de 5 fontes), método − ERM | 0.597 | 0.576 | 0.021 | -0.002 | 0.045 | 0.009 | 0.988 | >= 0.03 e IC inf > 0; refutação se IC sup < 0.03 | inconclusiva |
-| H7c·adv | adv | Δ macro-F1 (0,5) fora da fonte (média de 5 fontes), método − ERM | 0.545 | 0.576 | -0.031 | -0.055 | -0.006 | 0.009 | 0.988 | >= 0.03 e IC inf > 0; refutação se IC sup < 0.03 | refutada |
-| H7c·dro | dro | Δ macro-F1 (0,5) fora da fonte (média de 5 fontes), método − ERM | 0.588 | 0.576 | 0.013 | -0.014 | 0.035 | 0.009 | 0.988 | >= 0.03 e IC inf > 0; refutação se IC sup < 0.03 | inconclusiva |
+| H7c·rw | rw | Δ macro-F1 (0,5) fora da fonte (média de 5 fontes), método − ERM | 0.596 | 0.586 | 0.010 | -0.014 | 0.033 | 0.009 | 0.988 | >= 0.03 e IC inf > 0; refutação se IC sup < 0.03 | inconclusiva |
+| H7c·poe | poe | Δ macro-F1 (0,5) fora da fonte (média de 5 fontes), método − ERM | 0.597 | 0.586 | 0.011 | -0.014 | 0.034 | 0.009 | 0.988 | >= 0.03 e IC inf > 0; refutação se IC sup < 0.03 | inconclusiva |
+| H7c·adv | adv | Δ macro-F1 (0,5) fora da fonte (média de 5 fontes), método − ERM | 0.545 | 0.586 | -0.041 | -0.068 | -0.015 | 0.009 | 0.988 | >= 0.03 e IC inf > 0; refutação se IC sup < 0.03 | refutada |
+| H7c·dro | dro | Δ macro-F1 (0,5) fora da fonte (média de 5 fontes), método − ERM | 0.588 | 0.586 | 0.002 | -0.025 | 0.025 | 0.009 | 0.988 | >= 0.03 e IC inf > 0; refutação se IC sup < 0.03 | refutada |
 
 
 ## Mitigação efetiva (H7a e H7b suportadas)
 
 | metodo | H7a | H7b | H7c | mitigacao_efetiva |
 |---|---|---|---|---|
-| rw | inconclusiva | suportada | inconclusiva | inconclusiva |
+| rw | suportada | suportada | inconclusiva | suportada |
 | poe | suportada | suportada | inconclusiva | suportada |
-| adv | inconclusiva | suportada | refutada | inconclusiva |
-| dro | inconclusiva | suportada | inconclusiva | inconclusiva |
+| adv | refutada | suportada | refutada | refutada |
+| dro | refutada | suportada | refutada | refutada |
 
 
 ## R5 — por fonte (LODO)
 
 | fonte | metrica | metodo | metodo_valor | erm_media_sementes | dp_semente_erm | delta | ic_low | ic_high | leitura |
 |---|---|---|---|---|---|---|---|---|---|
-| covid19br | auroc | rw | 0.751 | 0.744 | 0.018 | 0.007 | -0.041 | 0.060 | compatível com igualdade |
-| covid19br | auroc | poe | 0.782 | 0.744 | 0.018 | 0.038 | -0.012 | 0.091 | compatível com igualdade |
-| covid19br | auroc | adv | 0.772 | 0.744 | 0.018 | 0.028 | -0.027 | 0.084 | compatível com igualdade |
-| covid19br | auroc | dro | 0.746 | 0.744 | 0.018 | 0.002 | -0.049 | 0.054 | compatível com igualdade |
-| covid19br | macro_f1 | rw | 0.477 | 0.419 | 0.014 | 0.059 | 0.018 | 0.100 | melhora |
-| covid19br | macro_f1 | poe | 0.508 | 0.419 | 0.014 | 0.090 | 0.048 | 0.130 | melhora |
-| covid19br | macro_f1 | adv | 0.394 | 0.419 | 0.014 | -0.025 | -0.067 | 0.018 | compatível com igualdade |
-| covid19br | macro_f1 | dro | 0.411 | 0.419 | 0.014 | -0.008 | -0.050 | 0.034 | compatível com igualdade |
-| fakebr | auroc | rw | 0.826 | 0.752 | 0.018 | 0.073 | 0.024 | 0.122 | melhora |
-| fakebr | auroc | poe | 0.823 | 0.752 | 0.018 | 0.071 | 0.022 | 0.121 | melhora |
-| fakebr | auroc | adv | 0.749 | 0.752 | 0.018 | -0.004 | -0.055 | 0.046 | compatível com igualdade |
-| fakebr | auroc | dro | 0.765 | 0.752 | 0.018 | 0.013 | -0.036 | 0.062 | compatível com igualdade |
-| fakebr | macro_f1 | rw | 0.659 | 0.624 | 0.014 | 0.035 | -0.005 | 0.074 | compatível com igualdade |
-| fakebr | macro_f1 | poe | 0.657 | 0.624 | 0.014 | 0.033 | -0.005 | 0.071 | compatível com igualdade |
-| fakebr | macro_f1 | adv | 0.576 | 0.624 | 0.014 | -0.048 | -0.086 | -0.008 | piora |
-| fakebr | macro_f1 | dro | 0.706 | 0.624 | 0.014 | 0.082 | 0.043 | 0.123 | melhora |
-| fakewhatsapp_br | auroc | rw | 0.696 | 0.696 | 0.018 | 0.000 | -0.050 | 0.049 | compatível com igualdade |
-| fakewhatsapp_br | auroc | poe | 0.722 | 0.696 | 0.018 | 0.026 | -0.022 | 0.076 | compatível com igualdade |
-| fakewhatsapp_br | auroc | adv | 0.636 | 0.696 | 0.018 | -0.060 | -0.108 | -0.006 | piora |
-| fakewhatsapp_br | auroc | dro | 0.669 | 0.696 | 0.018 | -0.027 | -0.077 | 0.024 | compatível com igualdade |
-| fakewhatsapp_br | macro_f1 | rw | 0.446 | 0.424 | 0.014 | 0.022 | -0.015 | 0.062 | compatível com igualdade |
-| fakewhatsapp_br | macro_f1 | poe | 0.452 | 0.424 | 0.014 | 0.027 | -0.012 | 0.066 | compatível com igualdade |
-| fakewhatsapp_br | macro_f1 | adv | 0.441 | 0.424 | 0.014 | 0.017 | -0.022 | 0.059 | compatível com igualdade |
-| fakewhatsapp_br | macro_f1 | dro | 0.474 | 0.424 | 0.014 | 0.050 | 0.010 | 0.088 | melhora |
-| llm4br300 | auroc | rw | 0.975 | 0.976 | 0.018 | -0.001 | -0.052 | 0.052 | compatível com igualdade |
-| llm4br300 | auroc | poe | 0.973 | 0.976 | 0.018 | -0.003 | -0.056 | 0.050 | compatível com igualdade |
-| llm4br300 | auroc | adv | 0.934 | 0.976 | 0.018 | -0.042 | -0.098 | 0.015 | compatível com igualdade |
-| llm4br300 | auroc | dro | 0.982 | 0.976 | 0.018 | 0.006 | -0.046 | 0.060 | compatível com igualdade |
-| llm4br300 | macro_f1 | rw | 0.939 | 0.939 | 0.014 | 0.000 | -0.043 | 0.043 | compatível com igualdade |
-| llm4br300 | macro_f1 | poe | 0.925 | 0.939 | 0.014 | -0.014 | -0.058 | 0.028 | compatível com igualdade |
-| llm4br300 | macro_f1 | adv | 0.850 | 0.939 | 0.014 | -0.088 | -0.145 | -0.033 | piora |
-| llm4br300 | macro_f1 | dro | 0.942 | 0.939 | 0.014 | 0.003 | -0.044 | 0.047 | compatível com igualdade |
-| selau_pfn | auroc | rw | 0.648 | 0.611 | 0.018 | 0.037 | -0.011 | 0.083 | compatível com igualdade |
-| selau_pfn | auroc | poe | 0.638 | 0.611 | 0.018 | 0.027 | -0.021 | 0.078 | compatível com igualdade |
-| selau_pfn | auroc | adv | 0.648 | 0.611 | 0.018 | 0.037 | -0.014 | 0.088 | compatível com igualdade |
-| selau_pfn | auroc | dro | 0.574 | 0.611 | 0.018 | -0.036 | -0.088 | 0.013 | compatível com igualdade |
-| selau_pfn | macro_f1 | rw | 0.458 | 0.473 | 0.014 | -0.014 | -0.051 | 0.025 | compatível com igualdade |
-| selau_pfn | macro_f1 | poe | 0.444 | 0.473 | 0.014 | -0.029 | -0.067 | 0.009 | compatível com igualdade |
-| selau_pfn | macro_f1 | adv | 0.463 | 0.473 | 0.014 | -0.009 | -0.048 | 0.030 | compatível com igualdade |
-| selau_pfn | macro_f1 | dro | 0.410 | 0.473 | 0.014 | -0.063 | -0.102 | -0.024 | piora |
+| covid19br | auroc | rw | 0.751 | 0.748 | 0.003 | 0.003 | -0.009 | 0.016 | compatível com igualdade |
+| covid19br | auroc | poe | 0.782 | 0.748 | 0.003 | 0.035 | 0.022 | 0.048 | melhora |
+| covid19br | auroc | adv | 0.772 | 0.748 | 0.003 | 0.024 | 0.003 | 0.047 | melhora |
+| covid19br | auroc | dro | 0.746 | 0.748 | 0.003 | -0.002 | -0.017 | 0.013 | compatível com igualdade |
+| covid19br | macro_f1 | rw | 0.477 | 0.428 | 0.015 | 0.049 | 0.012 | 0.086 | melhora |
+| covid19br | macro_f1 | poe | 0.508 | 0.428 | 0.015 | 0.080 | 0.041 | 0.115 | melhora |
+| covid19br | macro_f1 | adv | 0.394 | 0.428 | 0.015 | -0.035 | -0.073 | 0.004 | compatível com igualdade |
+| covid19br | macro_f1 | dro | 0.411 | 0.428 | 0.015 | -0.017 | -0.055 | 0.020 | compatível com igualdade |
+| fakebr | auroc | rw | 0.826 | 0.744 | 0.023 | 0.082 | 0.030 | 0.134 | melhora |
+| fakebr | auroc | poe | 0.823 | 0.744 | 0.023 | 0.080 | 0.027 | 0.134 | melhora |
+| fakebr | auroc | adv | 0.749 | 0.744 | 0.023 | 0.005 | -0.050 | 0.059 | compatível com igualdade |
+| fakebr | auroc | dro | 0.765 | 0.744 | 0.023 | 0.022 | -0.031 | 0.074 | compatível com igualdade |
+| fakebr | macro_f1 | rw | 0.659 | 0.637 | 0.019 | 0.022 | -0.022 | 0.065 | compatível com igualdade |
+| fakebr | macro_f1 | poe | 0.657 | 0.637 | 0.019 | 0.020 | -0.024 | 0.064 | compatível com igualdade |
+| fakebr | macro_f1 | adv | 0.576 | 0.637 | 0.019 | -0.061 | -0.103 | -0.017 | piora |
+| fakebr | macro_f1 | dro | 0.706 | 0.637 | 0.019 | 0.069 | 0.025 | 0.115 | melhora |
+| fakewhatsapp_br | auroc | rw | 0.696 | 0.687 | 0.011 | 0.010 | -0.016 | 0.035 | compatível com igualdade |
+| fakewhatsapp_br | auroc | poe | 0.722 | 0.687 | 0.011 | 0.036 | 0.010 | 0.062 | melhora |
+| fakewhatsapp_br | auroc | adv | 0.636 | 0.687 | 0.011 | -0.050 | -0.077 | -0.021 | piora |
+| fakewhatsapp_br | auroc | dro | 0.669 | 0.687 | 0.011 | -0.018 | -0.045 | 0.009 | compatível com igualdade |
+| fakewhatsapp_br | macro_f1 | rw | 0.446 | 0.452 | 0.024 | -0.006 | -0.058 | 0.051 | compatível com igualdade |
+| fakewhatsapp_br | macro_f1 | poe | 0.452 | 0.452 | 0.024 | -0.001 | -0.056 | 0.054 | compatível com igualdade |
+| fakewhatsapp_br | macro_f1 | adv | 0.441 | 0.452 | 0.024 | -0.011 | -0.065 | 0.049 | compatível com igualdade |
+| fakewhatsapp_br | macro_f1 | dro | 0.474 | 0.452 | 0.024 | 0.022 | -0.034 | 0.076 | compatível com igualdade |
+| llm4br300 | auroc | rw | 0.975 | 0.976 | 0.015 | -0.001 | -0.035 | 0.035 | compatível com igualdade |
+| llm4br300 | auroc | poe | 0.973 | 0.976 | 0.015 | -0.003 | -0.042 | 0.033 | compatível com igualdade |
+| llm4br300 | auroc | adv | 0.934 | 0.976 | 0.015 | -0.042 | -0.084 | -0.000 | piora |
+| llm4br300 | auroc | dro | 0.982 | 0.976 | 0.015 | 0.006 | -0.030 | 0.042 | compatível com igualdade |
+| llm4br300 | macro_f1 | rw | 0.939 | 0.941 | 0.020 | -0.002 | -0.053 | 0.048 | compatível com igualdade |
+| llm4br300 | macro_f1 | poe | 0.925 | 0.941 | 0.020 | -0.016 | -0.069 | 0.033 | compatível com igualdade |
+| llm4br300 | macro_f1 | adv | 0.850 | 0.941 | 0.020 | -0.091 | -0.153 | -0.033 | piora |
+| llm4br300 | macro_f1 | dro | 0.942 | 0.941 | 0.020 | 0.001 | -0.051 | 0.051 | compatível com igualdade |
+| selau_pfn | auroc | rw | 0.648 | 0.612 | 0.005 | 0.036 | 0.024 | 0.047 | melhora |
+| selau_pfn | auroc | poe | 0.638 | 0.612 | 0.005 | 0.026 | 0.014 | 0.038 | melhora |
+| selau_pfn | auroc | adv | 0.648 | 0.612 | 0.005 | 0.035 | 0.022 | 0.049 | melhora |
+| selau_pfn | auroc | dro | 0.574 | 0.612 | 0.005 | -0.038 | -0.050 | -0.025 | piora |
+| selau_pfn | macro_f1 | rw | 0.458 | 0.474 | 0.002 | -0.015 | -0.020 | -0.010 | piora |
+| selau_pfn | macro_f1 | poe | 0.444 | 0.474 | 0.002 | -0.030 | -0.035 | -0.025 | piora |
+| selau_pfn | macro_f1 | adv | 0.463 | 0.474 | 0.002 | -0.011 | -0.016 | -0.005 | piora |
+| selau_pfn | macro_f1 | dro | 0.410 | 0.474 | 0.002 | -0.064 | -0.069 | -0.059 | piora |
 
 
 ## R1 — decodificação da fonte na última camada (RG)
@@ -205,22 +202,24 @@ Todas as diferenças são método − ERM (o ajuste do A3, mesma semente por fol
 | poe | 0.137 |
 | adv | 0.120 |
 | dro | 0.138 |
+| erm_r1 | 0.172 |
+| erm_r2 | 0.150 |
 
 
 ## R6 — variabilidade entre sementes do ERM (LODO)
 
-| fonte | metrica | erm | erm_r1 | dp_usado |
-|---|---|---|---|---|
-| covid19br | auroc | 0.744 | 0.748 | 0.018 |
-| covid19br | macro_f1 | 0.419 | 0.446 | 0.014 |
-| fakebr | auroc | 0.752 | 0.717 | 0.018 |
-| fakebr | macro_f1 | 0.624 | 0.627 | 0.014 |
-| fakewhatsapp_br | auroc | 0.696 |  | 0.018 |
-| fakewhatsapp_br | macro_f1 | 0.424 |  | 0.014 |
-| llm4br300 | auroc | 0.976 |  | 0.018 |
-| llm4br300 | macro_f1 | 0.939 |  | 0.014 |
-| selau_pfn | auroc | 0.611 |  | 0.018 |
-| selau_pfn | macro_f1 | 0.473 |  | 0.014 |
+| fonte | metrica | erm | rw | poe | adv | dro | erm_r1 | erm_r2 | dp |
+|---|---|---|---|---|---|---|---|---|---|
+| covid19br | auroc | 0.744 | 0.751 | 0.782 | 0.772 | 0.746 | 0.748 | 0.751 | 0.003 |
+| covid19br | macro_f1 | 0.419 | 0.477 | 0.508 | 0.394 | 0.411 | 0.446 | 0.420 | 0.015 |
+| fakebr | auroc | 0.752 | 0.826 | 0.823 | 0.749 | 0.765 | 0.717 | 0.761 | 0.023 |
+| fakebr | macro_f1 | 0.624 | 0.659 | 0.657 | 0.576 | 0.706 | 0.627 | 0.659 | 0.019 |
+| fakewhatsapp_br | auroc | 0.696 | 0.696 | 0.722 | 0.636 | 0.669 | 0.674 | 0.690 | 0.011 |
+| fakewhatsapp_br | macro_f1 | 0.424 | 0.446 | 0.452 | 0.441 | 0.474 | 0.469 | 0.463 | 0.024 |
+| llm4br300 | auroc | 0.976 | 0.975 | 0.973 | 0.934 | 0.982 | 0.991 | 0.961 | 0.015 |
+| llm4br300 | macro_f1 | 0.939 | 0.939 | 0.925 | 0.850 | 0.942 | 0.963 | 0.922 | 0.020 |
+| selau_pfn | auroc | 0.611 | 0.648 | 0.638 | 0.648 | 0.574 | 0.608 | 0.617 | 0.005 |
+| selau_pfn | macro_f1 | 0.473 | 0.458 | 0.444 | 0.463 | 0.410 | 0.473 | 0.476 | 0.002 |
 
 
 RG fold 0 (A3, 3 sementes), AUROC intrafonte: [0.8680300280088975, 0.8686527160523219, 0.86668668834198]
@@ -230,16 +229,24 @@ RG fold 0 (A3, 3 sementes), AUROC intrafonte: [0.8680300280088975, 0.86865271605
 
 | metodo | regra | tarefas_com_outra_epoca | lodo_auroc_media | delta_auroc_vs_erm | lodo_macro_f1_media | delta_macro_f1_vs_erm | rg_intrafonte_media | delta_intrafonte_vs_erm |
 |---|---|---|---|---|---|---|---|---|
-| rw | pior grupo na validação | 8 | 0.783 | 0.028 | 0.601 | 0.025 | 0.870 | 0.004 |
-| poe | pior grupo na validação | 8 | 0.793 | 0.037 | 0.608 | 0.032 | 0.868 | 0.002 |
-| adv | pior grupo na validação | 6 | 0.770 | 0.014 | 0.605 | 0.030 | 0.855 | -0.011 |
-| dro | pior grupo na validação | 9 | 0.745 | -0.010 | 0.600 | 0.024 | 0.863 | -0.004 |
+| rw | pior grupo na validação | 8 | 0.783 | 0.030 | 0.601 | 0.014 | 0.870 | 0.004 |
+| poe | pior grupo na validação | 8 | 0.793 | 0.040 | 0.608 | 0.022 | 0.868 | 0.002 |
+| adv | pior grupo na validação | 6 | 0.770 | 0.017 | 0.605 | 0.019 | 0.855 | -0.011 |
+| dro | pior grupo na validação | 9 | 0.745 | -0.008 | 0.600 | 0.014 | 0.863 | -0.004 |
 
 
 ## S1 — referência só com o ERM do ambiente do A5
 
-|  |
-||
+| hipotese | referencia | estimativa | ic_low | ic_high | nivel |
+|---|---|---|---|---|---|
+| H7a·rw | ERM só no ambiente do A5 (erm_r1, erm_r2) | 0.027 | 0.007 | 0.047 | 0.988 |
+| H7a·poe | ERM só no ambiente do A5 (erm_r1, erm_r2) | 0.036 | 0.017 | 0.056 | 0.988 |
+| H7a·adv | ERM só no ambiente do A5 (erm_r1, erm_r2) | -0.004 | -0.024 | 0.017 | 0.988 |
+| H7a·dro | ERM só no ambiente do A5 (erm_r1, erm_r2) | -0.005 | -0.024 | 0.012 | 0.988 |
+| H7c·rw | ERM só no ambiente do A5 (erm_r1, erm_r2) | 0.004 | -0.021 | 0.029 | 0.988 |
+| H7c·poe | ERM só no ambiente do A5 (erm_r1, erm_r2) | 0.005 | -0.019 | 0.031 | 0.988 |
+| H7c·adv | ERM só no ambiente do A5 (erm_r1, erm_r2) | -0.047 | -0.073 | -0.020 | 0.988 |
+| H7c·dro | ERM só no ambiente do A5 (erm_r1, erm_r2) | -0.003 | -0.029 | 0.023 | 0.988 |
 
 
 ## Verificações
@@ -304,3 +311,11 @@ Reinícios: 0; degeneradas: 0
 | dro_LODO_selau_pfn_r0 | dro | LODO | selau_pfn | 0 | 1 | False | 3 | 0.881 | 0.385 |  |  | 10.434 | Tesla T4 | gpu0 |
 | erm_LODO_covid19br_r1 | erm | LODO | covid19br | 1 | 1 | False | 3 | 0.822 | 0.459 |  |  | 15.830 | Tesla T4 | gpu0 |
 | erm_LODO_fakebr_r1 | erm | LODO | fakebr | 1 | 1 | False | 3 | 0.770 | 0.585 |  |  | 12.968 | Tesla T4 | gpu0 |
+| erm_LODO_fakewhatsapp_br_r1 | erm | LODO | fakewhatsapp_br | 1 | 1 | False | 2 | 0.836 | 0.519 |  |  | 14.047 | Tesla T4 | gpu0 |
+| erm_LODO_llm4br300_r1 | erm | LODO | llm4br300 | 1 | 1 | False | 2 | 0.819 | 0.481 |  |  | 16.442 | Tesla T4 | gpu0 |
+| erm_LODO_selau_pfn_r1 | erm | LODO | selau_pfn | 1 | 1 | False | 3 | 0.877 | 0.732 |  |  | 9.768 | Tesla T4 | gpu0 |
+| erm_LODO_covid19br_r2 | erm | LODO | covid19br | 2 | 1 | False | 3 | 0.821 | 0.444 |  |  | 15.667 | Tesla T4 | gpu0 |
+| erm_LODO_fakebr_r2 | erm | LODO | fakebr | 2 | 1 | False | 3 | 0.767 | 0.578 |  |  | 12.929 | Tesla T4 | gpu0 |
+| erm_LODO_fakewhatsapp_br_r2 | erm | LODO | fakewhatsapp_br | 2 | 1 | False | 3 | 0.839 | 0.519 |  |  | 13.992 | Tesla T4 | gpu0 |
+| erm_LODO_llm4br300_r2 | erm | LODO | llm4br300 | 2 | 1 | False | 2 | 0.827 | 0.407 |  |  | 16.343 | Tesla T4 | gpu0 |
+| erm_LODO_selau_pfn_r2 | erm | LODO | selau_pfn | 2 | 1 | False | 2 | 0.880 | 0.695 |  |  | 9.741 | Tesla T4 | gpu0 |

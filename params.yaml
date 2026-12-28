@@ -286,10 +286,6 @@ a5:
       RG: {folds: all, store: last}                  # última camada para a sonda de fonte (R1)
       LODO: {folds: [covid19br, fakebr, fakewhatsapp_br, llm4br300, selau_pfn], store: none}   # mumin_pt: inelegível (49 verdadeiras)
     erm_replicates: {protocol: LODO, n: 2}           # réplicas r1, r2 do ERM: variabilidade de semente fora da fonte
-  deviations:                      # desvio §7 do adendo A5 (sessão única no Colab; orçamento esgotado)
-    missing_jobs: [erm_LODO_fakewhatsapp_br_r1, erm_LODO_llm4br300_r1, erm_LODO_selau_pfn_r1,
-                   erm_LODO_covid19br_r2, erm_LODO_fakebr_r2, erm_LODO_fakewhatsapp_br_r2,
-                   erm_LODO_llm4br300_r2, erm_LODO_selau_pfn_r2]
   val_min_group: 10                # pior grupo na validação: grupos (fonte, rótulo) com >= 10 itens
   a3_src: data/external/a3_kaggle  # saídas do A3 (ERM r0 e réplicas do RG fold 0; última camada do RG)
   analysis:
