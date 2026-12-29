@@ -1,0 +1,22 @@
+# Estado máquina-legível do adendo A6 (lido por provbias.a6.common.require_frozen_a6).
+# CONGELADO: mudanças em projeto/preregistro_A6.md, params.yaml (a6, a4, seed), no código
+# (src/provbias/a6 e o que ele importa) ou nos artefatos abaixo são DESVIOS (§7).
+status: frozen
+addendum: A6
+frozen_utc: "2026-12-29T07:19:32+00:00"
+frozen_commit: c62f653a6f4251ad61e74a6d07b840d78f86b9b2   # texto, parâmetros, código e testes congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-29"
+advisor_review: "revisão formal do texto: pendente"
+prior_knowledge: "parcial (§0.1): H8a não é cega; H8b é"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A4: 3ee66a63cb0bef284a1902b9ef6bf499faa2619b
+  A5: d8e886e067b037c2afa9a28351ae2d433dbbfa54
+studies: [a6-combine]
+corpus_sha256: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+artifacts_sha256:
+  data/processed/a5/predictions.parquet: fa0949cc5f800ab42740c9403d383a7b02f8dab89c52bc404c7982e31b6e558e
+  data/processed/a5/decomposition_replicates.parquet: 394e1a0cf407c2cd1bf4d53580afc9315684250b20bcdc6c45f035d9753407a4
+  results/a5/seed_variability_lodo.csv: 561ef67a5b058c572150b1d418c7499e4349241f606c97b3dd79e484f992d20e
+  data/processed/embeddings/bertimbau_base/L0.npy: 66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0
+  data/processed/embeddings/bertimbau_base/L0_index.parquet: 3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45
