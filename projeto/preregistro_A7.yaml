@@ -1,0 +1,23 @@
+# Estado máquina-legível do adendo A7 (lido por provbias.a7.common.require_frozen_a7).
+# CONGELADO: mudanças em projeto/preregistro_A7.md, params.yaml (a7, a6, a4, seed), no código
+# (src/provbias/a7 e o que ele importa) ou nos artefatos abaixo são DESVIOS (§7).
+status: frozen
+addendum: A7
+frozen_utc: "2026-12-29T07:53:24+00:00"
+frozen_commit: 1d8b57c028e646aa09518e681750e2418ec759ff   # texto, parâmetros, código e testes congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-29"
+advisor_review: "revisão formal do texto: pendente"
+prior_knowledge: "parcial (§0.1): nenhum valor do classificador conjunto foi visto; os termos de comparação (A6) são conhecidos"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A4: 3ee66a63cb0bef284a1902b9ef6bf499faa2619b
+  A5: d8e886e067b037c2afa9a28351ae2d433dbbfa54
+  A6: c62f653a6f4251ad61e74a6d07b840d78f86b9b2
+studies: [a7-joint]
+corpus_sha256: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+artifacts_sha256:
+  data/processed/a5/predictions.parquet: fa0949cc5f800ab42740c9403d383a7b02f8dab89c52bc404c7982e31b6e558e
+  data/processed/embeddings/bertimbau_base/L0.npy: 66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0
+  data/processed/embeddings/bertimbau_base/L0_index.parquet: 3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45
+  data/processed/a6/draws.parquet: 6d56caea9dbca8bd2244af94821e287f3c4d608315a1842e6942007565185678
+  data/processed/a6/base.parquet: a0d40ff3338832ab5f31b188f7b378ac1161fe42df75a54341fc7831768449b3
