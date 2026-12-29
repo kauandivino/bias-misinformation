@@ -373,6 +373,27 @@ def _cmd_a6(args, paths: Paths) -> None:
     log.info("A6 %s (%s): %s", args.cmd, mode, notes.get("decisions", ""))
 
 
+def _cmd_a7(args, paths: Paths) -> None:
+    """Adendo A7 (detector mitigado e rótulos locais juntos; CPU)."""
+    from provbias.a7.common import addendum_file, artifacts, require_frozen_a7, results_root
+    from provbias.a7.report import run_joint
+
+    params = load_params(paths)
+    mode = require_frozen_a7(paths, params, args.cmd, allow_exploratory=args.exploratory)
+    used = {"seed": params["seed"], "a7": params["a7"], "a6": params["a6"], "a4": params["a4"]}
+    out = results_root(paths)
+    if mode == "exploratory":
+        out = out / "exploratory"
+        params = {**params, "_a7_out": str(out)}
+    with RunManifest(paths.root, f"{args.cmd}:{mode}", out / "_run.json", params=used,
+                     inputs=[paths.corpus, addendum_file(paths), *artifacts(paths, params).values()]) as rm:
+        outputs, notes = run_joint(paths, params)
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+    log.info("A7 %s (%s): %s", args.cmd, mode, notes.get("decisions", ""))
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -491,6 +512,10 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
     s.set_defaults(func=_cmd_a6)
 
+    s = sub.add_parser("a7-joint", help="Adendo A7: detector mitigado e rótulos locais juntos (exige preregistro_A7.yaml)")
+    s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
+    s.set_defaults(func=_cmd_a7)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
     ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
@@ -498,6 +523,7 @@ def build_parser() -> argparse.ArgumentParser:
     ph.add_argument("--a4", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A4")
     ph.add_argument("--a5", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A5")
     ph.add_argument("--a6", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A6")
+    ph.add_argument("--a7", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A7")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -557,6 +583,12 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
 
         print("artifacts_sha256:")
         for name, f in a6_artifacts(paths, load_params(paths)).items():
+            print(f"  {name}: {sha256_file(f)}")
+    if getattr(args, "a7", False):
+        from provbias.a7.common import artifacts as a7_artifacts
+
+        print("artifacts_sha256:")
+        for name, f in a7_artifacts(paths, load_params(paths)).items():
             print(f"  {name}: {sha256_file(f)}")
     if args.a2:
         from provbias.e4.common import artifacts

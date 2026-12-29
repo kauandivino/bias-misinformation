@@ -331,3 +331,23 @@ a6:
   hypotheses:
     h8a: {sesoi: 0.03}             # = H7c do A5 (macro-F1); não afrouxado depois da leitura R3
     h8b: {sesoi: 0.03}
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A7 — detector mitigado e rótulos locais JUNTOS (projeto/preregistro_A7.md). Só CPU, sem treinar
+# detector: mesmas predições, embeddings, sorteios e réplicas do A6 (seções a4 e a6). Congelado junto com
+# projeto/preregistro_A7.yaml.
+# ------------------------------------------------------------------------------------------------
+a7:
+  a6_draws: data/processed/a6/draws.parquet   # só a verificação V2
+  a6_base: data/processed/a6/base.parquet     # limiar 0,5 e desempenho dentro da fonte (R5)
+  methods: [rw, poe]               # com decisão (= A6)
+  descriptive_methods: [adv, dro]  # só leitura (R7), em k_main
+  rhos: [0, 0.01, 0.1, 1, 10, 100, 1000]   # peso do detector no núcleo; 0 = só os rótulos. Escolhido por LOO junto com a6.control.alphas
+  placebo_of: poe                  # N1: escore embaralhado entre os itens
+  figure_method: poe
+  n_jobs: 4
+  chunk: 125
+  hypotheses:                      # = A5 (H7c) e A6: 0,03 de macro-F1
+    h9a: {sesoi: 0.03}
+    h9b: {sesoi: 0.03}
+    h9c: {sesoi: 0.03}
