@@ -301,3 +301,33 @@ a5:
     h7a: {sesoi: 0.02}             # Δ AUROC fora da fonte (média de 5 fontes)
     h7b: {margin: 0.02}            # não inferioridade do AUROC intrafonte no RG (média de 5 folds)
     h7c: {sesoi: 0.03}             # Δ macro-F1 fora da fonte (limiar 0,5)
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A6 — mitigação no treino + k rótulos no limiar (projeto/preregistro_A6.md). Só CPU, sem
+# treinar detector: predições LODO do A5, motor e parâmetros de limiar do A4 (seção a4: k_grid, k_main,
+# n_point_draws, n_point_splits, platt). Congelado junto com projeto/preregistro_A6.yaml.
+# ------------------------------------------------------------------------------------------------
+a6:
+  predictions: data/processed/a5/predictions.parquet
+  a5_replicates: data/processed/a5/decomposition_replicates.parquet   # só a verificação V2
+  a5_seed_table: results/a5/seed_variability_lodo.csv                 # só a verificação V3
+  min_per_class: 50                # elegibilidade das fontes (= H3a, A4, A5)
+  erm_seeds: [erm, erm_r1, erm_r2] # referência = média das 3 sementes (= A5)
+  methods: [rw, poe]               # com decisão: as mitigações efetivas do A5
+  descriptive_methods: [adv, dro]  # só leitura (R7)
+  family_size: 4                   # Bonferroni: rw e poe foram ESCOLHIDOS entre 4 métodos nos mesmos dados
+  alpha: 0.05
+  rule: K2                         # limiar = quantil com a prevalência dos k (receita recomendada pelo A4)
+  rule_sensitivity: K1             # S2: limiar ótimo nos k (método de decisão do A4)
+  n_boot: 2000                     # as 1.000 primeiras réplicas são as do A4/A5 (mesmas sementes)
+  control:                         # "só rótulos": treinado apenas nos k itens rotulados da fonte nova
+    primary: bert
+    sensitivity: [tfidf]           # S4, só em k_main
+    embeddings: data/processed/embeddings/bertimbau_base/L0.npy
+    embeddings_index: data/processed/embeddings/bertimbau_base/L0_index.parquet
+    alphas: {log10_min: -3, log10_max: 3, n: 13}   # penalidade ridge, escolhida por LOO dentro dos k
+  n_jobs: 4
+  chunk: 125                       # tamanho dos blocos paralelos (só tempo)
+  hypotheses:
+    h8a: {sesoi: 0.03}             # = H7c do A5 (macro-F1); não afrouxado depois da leitura R3
+    h8b: {sesoi: 0.03}

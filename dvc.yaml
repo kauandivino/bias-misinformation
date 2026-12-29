@@ -469,3 +469,27 @@ stages:
       - data/processed/a5
       - results/a5:
           cache: false
+
+  # Adendo A6 (mitigação no treino + k rótulos no limiar; CPU). Exige projeto/preregistro_A6.yaml congelado.
+  a6_combine:
+    cmd: python -m provbias a6-combine
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/a5
+      - results/a5/seed_variability_lodo.csv
+      - data/processed/embeddings/bertimbau_base/L0.npy
+      - data/processed/embeddings/bertimbau_base/L0_index.parquet
+      - projeto/preregistro_A6.yaml
+      - src/provbias/a6
+      - src/provbias/a4
+      - src/provbias/models
+      - src/provbias/eval
+      - src/provbias/utils
+    params:
+      - seed
+      - a6
+      - a4
+    outs:
+      - data/processed/a6
+      - results/a6:
+          cache: false
