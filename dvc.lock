@@ -5741,3 +5741,197 @@ stages:
       md5: c9b53911b29717f8dfcf286d275b39d1.dir
       size: 205060
       nfiles: 33
+  a7_joint:
+    cmd: python -m provbias a7-joint
+    deps:
+    - path: data/processed/a5/predictions.parquet
+      hash: md5
+      md5: 7b0ed4b32615993d5e3ed4d7c8b9146d
+      size: 2138059
+    - path: data/processed/a6
+      hash: md5
+      md5: 406bcfb05c0270ee7cbb4f176f874c77.dir
+      size: 16295360
+      nfiles: 2
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/embeddings/bertimbau_base/L0.npy
+      hash: md5
+      md5: 0684cd38d7a5c63bd2b5fe032aca8241
+      size: 122655872
+    - path: data/processed/embeddings/bertimbau_base/L0_index.parquet
+      hash: md5
+      md5: 6b640493ba4bd878b33284dce4ef828c
+      size: 344982
+    - path: projeto/preregistro_A7.yaml
+      hash: md5
+      md5: 40fa5652c6ede9a7e0297724ec11fb80
+      size: 1662
+    - path: src/provbias/a4
+      hash: md5
+      md5: 657c8305222992f53e7b3bbc2828c94f.dir
+      size: 45138
+      nfiles: 5
+    - path: src/provbias/a6
+      hash: md5
+      md5: bfe2de4657da59933075cd1cdcc04cdb.dir
+      size: 44552
+      nfiles: 5
+    - path: src/provbias/a7
+      hash: md5
+      md5: d82ab8b2d2af620443eda6844a57f1a4.dir
+      size: 33917
+      nfiles: 5
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a4:
+          scenario: main
+          id_protocol: RG
+          ood_protocol: LODO
+          min_per_class: 50
+          models:
+            tfidf:
+              label: TF-IDF
+              predictions: data/processed/predictions/e2.parquet
+              h3a: results/e2/main/hyp_h3a_per_source.csv
+            frozen:
+              label: BERTimbau congelado
+              predictions: 
+                data/processed/encoders/bertimbau_base/predictions/e2.parquet
+              h3a: 
+                results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv
+            ft:
+              label: BERTimbau ajustado
+              predictions: 
+                data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet
+              h3a: 
+                results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv
+          primary_model: ft
+          k_grid:
+          - 10
+          - 20
+          - 50
+          - 100
+          k_main: 50
+          pi_train: 0.5
+          em:
+            tol: 1e-10
+            clip: 1e-12
+          platt:
+            lambda: 1.0
+          ece_bins: 15
+          n_point_draws: 1000
+          n_point_splits: 200
+          n_boot: 1000
+          n_jobs: 4
+          min_oracle_gain: 0.02
+          hypotheses:
+            h6a:
+              support: 0.5
+              support_ci_low: 0.35
+              refute: 0.2
+            h6b:
+              method: U2
+              support: 0.25
+              refute_ci_high: 0.1
+            h6c:
+              method: K1
+              k: 50
+              support: 0.5
+              support_ci_low: 0.25
+              refute_ci_high: 0.25
+        a6:
+          predictions: data/processed/a5/predictions.parquet
+          a5_replicates: data/processed/a5/decomposition_replicates.parquet
+          a5_seed_table: results/a5/seed_variability_lodo.csv
+          min_per_class: 50
+          erm_seeds:
+          - erm
+          - erm_r1
+          - erm_r2
+          methods:
+          - rw
+          - poe
+          descriptive_methods:
+          - adv
+          - dro
+          family_size: 4
+          alpha: 0.05
+          rule: K2
+          rule_sensitivity: K1
+          n_boot: 2000
+          control:
+            primary: bert
+            sensitivity:
+            - tfidf
+            embeddings: data/processed/embeddings/bertimbau_base/L0.npy
+            embeddings_index: 
+              data/processed/embeddings/bertimbau_base/L0_index.parquet
+            alphas:
+              log10_min: -3
+              log10_max: 3
+              n: 13
+          n_jobs: 4
+          chunk: 125
+          hypotheses:
+            h8a:
+              sesoi: 0.03
+            h8b:
+              sesoi: 0.03
+        a7:
+          a6_draws: data/processed/a6/draws.parquet
+          a6_base: data/processed/a6/base.parquet
+          methods:
+          - rw
+          - poe
+          descriptive_methods:
+          - adv
+          - dro
+          rhos:
+          - 0
+          - 0.01
+          - 0.1
+          - 1
+          - 10
+          - 100
+          - 1000
+          placebo_of: poe
+          figure_method: poe
+          n_jobs: 4
+          chunk: 125
+          hypotheses:
+            h9a:
+              sesoi: 0.03
+            h9b:
+              sesoi: 0.03
+            h9c:
+              sesoi: 0.03
+        seed: 20261130
+    outs:
+    - path: data/processed/a7
+      hash: md5
+      md5: 1a7d676a1e7c64a980e9a44b4a0d861c.dir
+      size: 17003328
+      nfiles: 1
+    - path: results/a7
+      hash: md5
+      md5: 053314b0ae2674ce116d99803ff043dc.dir
+      size: 199146
+      nfiles: 29

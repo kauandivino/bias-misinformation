@@ -178,7 +178,12 @@ resultados.
 
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
-| — | — | — | — |
+| — | Nenhum desvio. | — | — |
+
+**Análises acrescentadas depois dos resultados (exploratórias, não decidem nada):** controle positivo com
+escore sintético e soma simples em todos os k e em AUROC (`provbias.exploratory.a7_ceiling`,
+`results/a7_exploratory/`). O controle positivo mostrou que o critério de 0,03 da H9a não era alcançável
+pela mistura aprendida nem no caso favorável.
 
 ## 8. Congelamento
 

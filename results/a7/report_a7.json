@@ -1,0 +1,37 @@
+{
+  "checks": {
+    "N1_placebo_ok": true,
+    "V2_a6": {
+      "max_abs_diff": 0.0,
+      "n": 405000,
+      "ok": true
+    }
+  },
+  "decisions": {
+    "H9a·poe": "refutada",
+    "H9a·rw": "refutada",
+    "H9b·poe": "suportada",
+    "H9b·rw": "suportada",
+    "H9c·poe": "refutada",
+    "H9c·rw": "refutada"
+  },
+  "directions": {
+    "H9a·poe": "compatível com igualdade",
+    "H9a·rw": "compatível com igualdade",
+    "H9b·poe": "positivo",
+    "H9b·rw": "positivo",
+    "H9c·poe": "compatível com igualdade",
+    "H9c·rw": "compatível com igualdade"
+  },
+  "eligible": [
+    "covid19br",
+    "fakebr",
+    "fakewhatsapp_br",
+    "llm4br300",
+    "selau_pfn"
+  ],
+  "joint_use": {
+    "poe": "refutada",
+    "rw": "refutada"
+  }
+}

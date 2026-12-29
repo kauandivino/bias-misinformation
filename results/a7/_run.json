@@ -1,0 +1,255 @@
+{
+  "duration_s": 1614.76,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-29T08:22:51+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "c5b8fb41ee816983dc363e891c05da6ee0bcf0b1",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/a5/predictions.parquet": "fa0949cc5f800ab42740c9403d383a7b02f8dab89c52bc404c7982e31b6e558e",
+    "data/processed/a6/base.parquet": "a0d40ff3338832ab5f31b188f7b378ac1161fe42df75a54341fc7831768449b3",
+    "data/processed/a6/draws.parquet": "6d56caea9dbca8bd2244af94821e287f3c4d608315a1842e6942007565185678",
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "projeto/preregistro_A7.yaml": "8952d947fe1e5416579706eeb543effd606ef3e4a7afa8ad2574fc54deb81a62"
+  },
+  "notes": {
+    "checks": {
+      "N1_placebo_ok": true,
+      "V2_a6": {
+        "max_abs_diff": 0.0,
+        "n": 405000,
+        "ok": true
+      }
+    },
+    "decisions": {
+      "H9a·poe": "refutada",
+      "H9a·rw": "refutada",
+      "H9b·poe": "suportada",
+      "H9b·rw": "suportada",
+      "H9c·poe": "refutada",
+      "H9c·rw": "refutada"
+    },
+    "directions": {
+      "H9a·poe": "compatível com igualdade",
+      "H9a·rw": "compatível com igualdade",
+      "H9b·poe": "positivo",
+      "H9b·rw": "positivo",
+      "H9c·poe": "compatível com igualdade",
+      "H9c·rw": "compatível com igualdade"
+    },
+    "eligible": [
+      "covid19br",
+      "fakebr",
+      "fakewhatsapp_br",
+      "llm4br300",
+      "selau_pfn"
+    ],
+    "joint_use": {
+      "poe": "refutada",
+      "rw": "refutada"
+    }
+  },
+  "outputs": {
+    "data/processed/a7/draws.parquet": "8b5e06ed1c7b30a30f6423e254f54b63b174f680a6c23dd66c1dcebdfe10966d",
+    "results/a7/fig_a7_budget.png": "8ecf1a491e432d09d93f3fb743feecc02a1e6ad42a036a0b0ba62075afbffbc5",
+    "results/a7/fig_a7_sources.png": "e935e2cd046da6e337bb2a3d3d12078104f6af6018d07821adff0bb2eb8557dc",
+    "results/a7/hypotheses_a7.csv": "b5d6817f7b5b68cdf7fac10e0219277a1a79e3c1053ffaf56290c155588ecef6",
+    "results/a7/hypotheses_a7.md": "c53dd149877c105819a2ae1f713dfba4bfad82f7591c495d8cf6469c8667b671",
+    "results/a7/joint_use.csv": "5872b42801342b3f0ea61bbc1dacecae47b5ce64c34a4c1190a94a94cf993299",
+    "results/a7/joint_use.md": "5405c35c724c4b722392204d69c479051810eb3bf9484b74135fafa65385daab",
+    "results/a7/n1_placebo.csv": "d16267ab394f5d2365ba7a9b9ddd170ed0e24bde4266c48ddde13cb440121830",
+    "results/a7/n1_placebo.md": "ee204847780500b0fda16f6fe2dca7eb5e2cfb159fb52b50e92e945b88273f20",
+    "results/a7/r1_budget_contrasts.csv": "7aac44e2273f21d0d41243b5d019274a682fd9f705df19dcd9d65964745731b4",
+    "results/a7/r1_budget_contrasts.md": "adfef53f3d6af48c577b29237f42e9d55f1d6805dac3e3780abe2b0d79b3a1f9",
+    "results/a7/r1_budget_levels.csv": "39573a9f0cd221015b56d38c8d5313668dbeae2f8b68ad626c26860a58416061",
+    "results/a7/r1_budget_levels.md": "d5e96691f7db30c419393963fa811622412353d7534a12d9b5a3e96a43641c20",
+    "results/a7/r2_mixture.csv": "892ec48131e9d5c4122c275a405ff61c75905e842d033f520b422d1eaecfebb1",
+    "results/a7/r2_mixture.md": "f022dd7625e068ae3271e7857f348e6d036711a9bfb4bfe2bb3f6fd98d949043",
+    "results/a7/r3_per_source.csv": "60c7a57c7002febc0328fdf12bc5b47e290665dec27690dbb50ba2ba9c31a031",
+    "results/a7/r3_per_source.md": "ee5d2af015d118658f180358ecc3cacea1f96ebc06e059073f8c3684ae05926d",
+    "results/a7/r4_auroc.csv": "e1cab808be00050fa77cd77678b1f4c6ae4b23726eea59849ccee11e7834bd6d",
+    "results/a7/r4_auroc.md": "03bd72dd0a6f03f5eeeecd8a7aabcb3053b68d07b2df4312a3a11691ab820038",
+    "results/a7/r5_recovered_drop.csv": "e4b730b4576a0181d92ed59cc5def4506633fdd0578bb31b9fbbf02ee59fa769",
+    "results/a7/r5_recovered_drop.md": "8fe7e374e3307f8eb4187a2bb2ee64192328f451b7af7e4caf967e810f3895ac",
+    "results/a7/r6_draw_risk.csv": "ab3992885b9f11b126cacbbc9531b1da70757b64b0b42fcf2afb077f4d1ba824",
+    "results/a7/r6_draw_risk.md": "8d684003f98f952b8c902cf7bd168625fd34ee7801d381df11a8003996030437",
+    "results/a7/r7_other_methods.csv": "ab8645c86c1d5972ddc29ce6b4f2629ed5d43becb96e5d83c0f4ecf47681f7b1",
+    "results/a7/r7_other_methods.md": "4dc47b4b47ff40662561a54c57450c05a9ba43f05221137b41c134698d5ba08e",
+    "results/a7/report_a7.json": "e3d0b1c4c122f059e352f3b1e334468a830fe980d37e0b0a5be854d420378f14",
+    "results/a7/report_a7.md": "bb71c22c5e8466b41ef61cede7fa0c1893b9f64b09b35ef30380773cf129ba80",
+    "results/a7/sensitivity.csv": "b69b2d72a6433a96b62b85071d2598455a61a121ac660cfb1210feabcb42306b",
+    "results/a7/sensitivity.md": "2deeb85114c6a9615732e5bb7a7526d906f8bc6deb7147e21be11b12b3cc79e7"
+  },
+  "params": {
+    "a4": {
+      "ece_bins": 15,
+      "em": {
+        "clip": 1e-12,
+        "tol": 1e-10
+      },
+      "hypotheses": {
+        "h6a": {
+          "refute": 0.2,
+          "support": 0.5,
+          "support_ci_low": 0.35
+        },
+        "h6b": {
+          "method": "U2",
+          "refute_ci_high": 0.1,
+          "support": 0.25
+        },
+        "h6c": {
+          "k": 50,
+          "method": "K1",
+          "refute_ci_high": 0.25,
+          "support": 0.5,
+          "support_ci_low": 0.25
+        }
+      },
+      "id_protocol": "RG",
+      "k_grid": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "k_main": 50,
+      "min_oracle_gain": 0.02,
+      "min_per_class": 50,
+      "models": {
+        "frozen": {
+          "h3a": "results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau congelado",
+          "predictions": "data/processed/encoders/bertimbau_base/predictions/e2.parquet"
+        },
+        "ft": {
+          "h3a": "results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau ajustado",
+          "predictions": "data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet"
+        },
+        "tfidf": {
+          "h3a": "results/e2/main/hyp_h3a_per_source.csv",
+          "label": "TF-IDF",
+          "predictions": "data/processed/predictions/e2.parquet"
+        }
+      },
+      "n_boot": 1000,
+      "n_jobs": 4,
+      "n_point_draws": 1000,
+      "n_point_splits": 200,
+      "ood_protocol": "LODO",
+      "pi_train": 0.5,
+      "platt": {
+        "lambda": 1.0
+      },
+      "primary_model": "ft",
+      "scenario": "main"
+    },
+    "a6": {
+      "a5_replicates": "data/processed/a5/decomposition_replicates.parquet",
+      "a5_seed_table": "results/a5/seed_variability_lodo.csv",
+      "alpha": 0.05,
+      "chunk": 125,
+      "control": {
+        "alphas": {
+          "log10_max": 3,
+          "log10_min": -3,
+          "n": 13
+        },
+        "embeddings": "data/processed/embeddings/bertimbau_base/L0.npy",
+        "embeddings_index": "data/processed/embeddings/bertimbau_base/L0_index.parquet",
+        "primary": "bert",
+        "sensitivity": [
+          "tfidf"
+        ]
+      },
+      "descriptive_methods": [
+        "adv",
+        "dro"
+      ],
+      "erm_seeds": [
+        "erm",
+        "erm_r1",
+        "erm_r2"
+      ],
+      "family_size": 4,
+      "hypotheses": {
+        "h8a": {
+          "sesoi": 0.03
+        },
+        "h8b": {
+          "sesoi": 0.03
+        }
+      },
+      "methods": [
+        "rw",
+        "poe"
+      ],
+      "min_per_class": 50,
+      "n_boot": 2000,
+      "n_jobs": 4,
+      "predictions": "data/processed/a5/predictions.parquet",
+      "rule": "K2",
+      "rule_sensitivity": "K1"
+    },
+    "a7": {
+      "a6_base": "data/processed/a6/base.parquet",
+      "a6_draws": "data/processed/a6/draws.parquet",
+      "chunk": 125,
+      "descriptive_methods": [
+        "adv",
+        "dro"
+      ],
+      "figure_method": "poe",
+      "hypotheses": {
+        "h9a": {
+          "sesoi": 0.03
+        },
+        "h9b": {
+          "sesoi": 0.03
+        },
+        "h9c": {
+          "sesoi": 0.03
+        }
+      },
+      "methods": [
+        "rw",
+        "poe"
+      ],
+      "n_jobs": 4,
+      "placebo_of": "poe",
+      "rhos": [
+        0,
+        0.01,
+        0.1,
+        1,
+        10,
+        100,
+        1000
+      ]
+    },
+    "seed": 20261130
+  },
+  "stage": "a7-joint:confirmatory",
+  "started_utc": "2026-12-29T07:55:56+00:00",
+  "status": "ok"
+}

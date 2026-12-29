@@ -1,0 +1,51 @@
+sensibilidade,hipotese,estimativa,ic_low,ic_high,decisao,direcao
+S1: ERM só com as sementes r1 e r2,H9c·rw,0.0005006514692893038,-0.020242845168776284,0.019720163258079057,refutada,compatível com igualdade
+S1: ERM só com as sementes r1 e r2,H9c·poe,0.0032498179277650418,-0.019780006984898287,0.02288166255776465,refutada,compatível com igualdade
+S2: soma simples dos dois escores (nada aprendido),H9a·rw,0.007987724538860829,-0.008559501312763054,0.02692071344735224,refutada,compatível com igualdade
+S2: soma simples dos dois escores (nada aprendido),H9a·poe,0.010421968761289003,-0.003929063965973263,0.030587680382629646,inconclusiva,compatível com igualdade
+S2: soma simples dos dois escores (nada aprendido),H9b·rw,0.05739365607210263,0.030805176998168458,0.08131040509805734,suportada,positivo
+S2: soma simples dos dois escores (nada aprendido),H9b·poe,0.05054002943420843,0.025237237567467197,0.07310579723410143,suportada,positivo
+S2: soma simples dos dois escores (nada aprendido),H9c·rw,0.0102096149807686,0.0005232964946525209,0.02003651618087466,refutada,positivo
+S2: soma simples dos dois escores (nada aprendido),H9c·poe,0.012643859203196772,0.0018119169907082646,0.023545082308974483,refutada,positivo
+S3: sem a fonte covid19br,H9a·rw,-0.004187630732812475,-0.03105930923221455,0.01845427249111115,refutada,compatível com igualdade
+S3: sem a fonte covid19br,H9a·poe,-0.0018311308583477959,-0.03189989629527929,0.02370716467872845,refutada,compatível com igualdade
+S3: sem a fonte covid19br,H9b·rw,0.04487922360342558,0.003970333710417997,0.08300956213840123,suportada,positivo
+S3: sem a fonte covid19br,H9b·poe,0.04375883805342415,-0.00043704702960765306,0.08085258979617978,inconclusiva,compatível com igualdade
+S3: sem a fonte covid19br,H9c·rw,0.0004397867766038066,-0.02230714286647562,0.021234587414263182,refutada,compatível com igualdade
+S3: sem a fonte covid19br,H9c·poe,0.002796286651068486,-0.021592907570259237,0.025185154998640446,refutada,compatível com igualdade
+S3: sem a fonte fakebr,H9a·rw,-0.001286433196977993,-0.02896794176408181,0.025414995462830086,refutada,compatível com igualdade
+S3: sem a fonte fakebr,H9a·poe,0.0021026400955592717,-0.02975034496533921,0.029878623106282646,refutada,compatível com igualdade
+S3: sem a fonte fakebr,H9b·rw,0.031941693542475225,-0.00954774843132943,0.06813294254916857,inconclusiva,compatível com igualdade
+S3: sem a fonte fakebr,H9b·poe,0.02220374756954671,-0.02157179343676366,0.05677147516747136,inconclusiva,compatível com igualdade
+S3: sem a fonte fakebr,H9c·rw,0.0002624212893548028,-0.02289653313971719,0.021064117349304714,refutada,compatível com igualdade
+S3: sem a fonte fakebr,H9c·poe,0.0036514945818920674,-0.0213042144028334,0.026497661863876767,refutada,compatível com igualdade
+S3: sem a fonte fakewhatsapp_br,H9a·rw,-0.00542748482057312,-0.03309006481356323,0.01524881563943727,refutada,compatível com igualdade
+S3: sem a fonte fakewhatsapp_br,H9a·poe,-0.004264864890050291,-0.03469072720792845,0.017615448064603266,refutada,compatível com igualdade
+S3: sem a fonte fakewhatsapp_br,H9b·rw,0.058747955676894587,0.015168491075249906,0.0974353512235637,suportada,positivo
+S3: sem a fonte fakewhatsapp_br,H9b·poe,0.05383145412406751,0.010442398984772373,0.08979380775380649,suportada,positivo
+S3: sem a fonte fakewhatsapp_br,H9c·rw,-0.00014322670906100066,-0.023835471020894512,0.020233236801942184,refutada,compatível com igualdade
+S3: sem a fonte fakewhatsapp_br,H9c·poe,0.0010193932214618284,-0.023197023120605,0.02275901853901424,refutada,compatível com igualdade
+S3: sem a fonte llm4br300,H9a·rw,-0.0017716280341003587,-0.03037380580566141,0.022707621528951633,refutada,compatível com igualdade
+S3: sem a fonte llm4br300,H9a·poe,0.001630666246427409,-0.030595561367241036,0.029009379184263433,refutada,compatível com igualdade
+S3: sem a fonte llm4br300,H9b·rw,0.05524604311380801,0.014711079224635312,0.08972892035151257,suportada,positivo
+S3: sem a fonte llm4br300,H9b·poe,0.04745125539813197,0.005226084077216531,0.08122499348325754,suportada,positivo
+S3: sem a fonte llm4br300,H9c·rw,0.0004240447944997283,-0.0219029141681848,0.021425274090824134,refutada,compatível com igualdade
+S3: sem a fonte llm4br300,H9c·poe,0.003826339075027496,-0.02171065254657087,0.025430728741146748,refutada,compatível com igualdade
+S3: sem a fonte selau_pfn,H9a·rw,0.004474391264917943,-0.01573149891262388,0.026201400779799135,refutada,compatível com igualdade
+S3: sem a fonte selau_pfn,H9a·poe,0.007909736179244092,-0.013496992061468129,0.034312142266089835,inconclusiva,compatível com igualdade
+S3: sem a fonte selau_pfn,H9b·rw,0.04801595621005958,0.0077176000186323845,0.08253445368291827,suportada,positivo
+S3: sem a fonte selau_pfn,H9b·poe,0.038892054992259506,-0.0010638164075670645,0.07091622059589192,inconclusiva,compatível com igualdade
+S3: sem a fonte selau_pfn,H9c·rw,0.0003059469820019256,-0.01495050043443191,0.013498993989882978,refutada,compatível com igualdade
+S3: sem a fonte selau_pfn,H9c·poe,0.003741291896328075,-0.011924274139368854,0.019925938223472914,refutada,compatível com igualdade
+S4: TF-IDF no lugar do embedding,H9a·rw,0.011253706209459757,-0.017132679096028173,0.035248922703413746,inconclusiva,compatível com igualdade
+S4: TF-IDF no lugar do embedding,H9a·poe,0.016460187453608287,-0.010568845602956243,0.040569077818579206,inconclusiva,compatível com igualdade
+S4: TF-IDF no lugar do embedding,H9b·rw,0.013173178434581278,-0.01025747088930707,0.03314557822659549,inconclusiva,compatível com igualdade
+S4: TF-IDF no lugar do embedding,H9b·poe,0.009091788818407442,-0.016596766412543262,0.02527392759667394,refutada,compatível com igualdade
+S4: TF-IDF no lugar do embedding,H9c·rw,0.012764932287391373,-0.004755200995114229,0.031902166594971706,inconclusiva,compatível com igualdade
+S4: TF-IDF no lugar do embedding,H9c·poe,0.017971413531539904,-0.00029147063330866186,0.03691591412933945,inconclusiva,compatível com igualdade
+S5: avaliação sem quase-duplicatas dos rotulados,H9a·rw,-0.0013710152244338803,-0.02431738761689807,0.020804284652918288,refutada,compatível com igualdade
+S5: avaliação sem quase-duplicatas dos rotulados,H9a·poe,0.0014756863528738728,-0.02504725641741804,0.024464278218044797,refutada,compatível com igualdade
+S5: avaliação sem quase-duplicatas dos rotulados,H9b·rw,0.046946334834544266,0.012511528359022398,0.07913968265543758,suportada,positivo
+S5: avaliação sem quase-duplicatas dos rotulados,H9b·poe,0.04047171371095446,0.00282254558318896,0.07193161617452627,suportada,positivo
+S5: avaliação sem quase-duplicatas dos rotulados,H9c·rw,0.0002843891266692822,-0.01875335999404392,0.017555985656647018,refutada,compatível com igualdade
+S5: avaliação sem quase-duplicatas dos rotulados,H9c·poe,0.003131090703977035,-0.017561544279132403,0.02164712740741771,refutada,compatível com igualdade

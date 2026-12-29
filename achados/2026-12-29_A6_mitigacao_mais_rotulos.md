@@ -121,3 +121,4 @@ específica da coleção.
   - ≈10–20: detector com PoE + limiar pela prevalência dos rotulados;
   - ≈50 ou mais: treinar com os rótulos locais.
 - **Próxima pergunta:** usar o detector mitigado e os rótulos locais **juntos** supera os dois separados?
+  Respondida no [A7](2026-12-29_A7_mitigado_e_rotulos_juntos.md): com 50 rótulos, não.

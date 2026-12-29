@@ -28,6 +28,7 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **Adendo A4: calibração e limiar fora da fonte** — pré-registro [projeto/preregistro_A4.md](projeto/preregistro_A4.md); só CPU; H6c (50 rótulos fecham a lacuna de limiar) suportada no TF-IDF e no ajustado, H6b (EM sem rótulos) refutada, H6a inconclusiva/refutada ([achados](achados/2026-12-27_A4_calibracao_limiar.md))
 - [x] **Adendo A5: mitigação do atalho durante o treino** — pré-registro [projeto/preregistro_A5.md](projeto/preregistro_A5.md); GPU ([kaggle/README.md](kaggle/README.md)); reponderação e PoE são mitigações efetivas (H7a e H7b suportadas), adversário de fonte e Group DRO refutados ([achados](achados/2026-12-28_A5_mitigacao_treino.md))
 - [x] **Adendo A6: mitigação no treino + poucos rótulos no limiar** — pré-registro [projeto/preregistro_A6.md](projeto/preregistro_A6.md); só CPU; H8a (a mitigação acrescenta aos rótulos) inconclusiva, com direção positiva; H8b (o detector acrescenta aos rótulos) refutada: com 50 rótulos, treinar só neles rende mais ([achados](achados/2026-12-29_A6_mitigacao_mais_rotulos.md))
+- [x] **Adendo A7: detector mitigado e rótulos locais juntos** — pré-registro [projeto/preregistro_A7.md](projeto/preregistro_A7.md); só CPU; com 50 rótulos, o escore do detector não acrescenta a quem treina neles (H9a refutada) e a mitigação deixa de importar (H9c refutada); treinar sobre os dois supera só ajustar o limiar (H9b suportada) ([achados](achados/2026-12-29_A7_mitigado_e_rotulos_juntos.md))
 - [ ] E3, E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir
@@ -80,6 +81,10 @@ python -m provbias a5-analysis --src data/external/a5_kaggle   # H7a–H7c, leit
 
 # Adendo A6 (mitigação no treino + poucos rótulos no limiar; CPU, ≈10 min)
 python -m provbias a6-combine                                  # H8a, H8b, leituras R1–R7, S1–S5
+
+# Adendo A7 (detector mitigado e rótulos locais juntos; CPU, ≈27 min)
+python -m provbias a7-joint                                    # H9a–H9c, leituras R1–R7, S1–S5, N1
+python -m provbias.exploratory.a7_ceiling                      # exploratório: controle positivo e soma simples
 ```
 
 Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`
@@ -132,6 +137,7 @@ src/provbias/
   splits/           protocolos de avaliação e seus invariantes
   eval/             métricas (PSR, AUROC intrafonte, ECE), bootstrap, testes, permutação
   models/           baselines de proveniência (B0–B4) e TF-IDF+LR
+  exploratory/      análises feitas depois dos resultados; não decidem hipóteses
   experiments/      E1, E2, escada de normalização, portão do pré-registro
 tests/              testes unitários + validação metodológica sintética
 results/            saídas pequenas, versionadas (CSV/MD/PNG + _run.json)
