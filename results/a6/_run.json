@@ -1,0 +1,225 @@
+{
+  "duration_s": 609.64,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-29T07:30:05+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "9ef70f1c5c60980cfd563354a7732d51d2af8916",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/a5/decomposition_replicates.parquet": "394e1a0cf407c2cd1bf4d53580afc9315684250b20bcdc6c45f035d9753407a4",
+    "data/processed/a5/predictions.parquet": "fa0949cc5f800ab42740c9403d383a7b02f8dab89c52bc404c7982e31b6e558e",
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "projeto/preregistro_A6.yaml": "b4bee37fa2d34afbf0585b7d47f254910dc92af3fec6ef209ca9e846a63c3470",
+    "results/a5/seed_variability_lodo.csv": "561ef67a5b058c572150b1d418c7499e4349241f606c97b3dd79e484f992d20e"
+  },
+  "notes": {
+    "checks": {
+      "V2_a5_engine": {
+        "max_abs_diff": 0.0,
+        "n": 455455,
+        "ok": true
+      },
+      "V3_seed_table": {
+        "max_abs_diff": 0.0,
+        "n": 35,
+        "ok": true
+      },
+      "V4_flags": 1
+    },
+    "decisions": {
+      "H8a·poe": "inconclusiva",
+      "H8a·rw": "inconclusiva",
+      "H8b·poe": "refutada",
+      "H8b·rw": "refutada"
+    },
+    "directions": {
+      "H8a·poe": "positivo",
+      "H8a·rw": "positivo",
+      "H8b·poe": "negativo",
+      "H8b·rw": "negativo"
+    },
+    "eligible": [
+      "covid19br",
+      "fakebr",
+      "fakewhatsapp_br",
+      "llm4br300",
+      "selau_pfn"
+    ],
+    "full_recipe": {
+      "poe": "refutada",
+      "rw": "refutada"
+    }
+  },
+  "outputs": {
+    "data/processed/a6/base.parquet": "a0d40ff3338832ab5f31b188f7b378ac1161fe42df75a54341fc7831768449b3",
+    "data/processed/a6/draws.parquet": "6d56caea9dbca8bd2244af94821e287f3c4d608315a1842e6942007565185678",
+    "results/a6/check_v4_single_class.csv": "795677427da8c8c1290684393ea60fb0e1922e38e8678dfc630334671a6f2c17",
+    "results/a6/check_v4_single_class.md": "08b2e402ef5fab71f14dce232a3045042d7847210c53b5b372d55339fe7c804f",
+    "results/a6/control_only_labels.csv": "67dd787d8e74a769da2a5ecf2dd991860e1f9ea1f34a19c5b2197291ac513c8f",
+    "results/a6/control_only_labels.md": "b9118d61b6533e3cb8b881eb88a1fb40d912dfd06446cc0fccd215e6aadd6549",
+    "results/a6/fig_a6_budget.png": "252e4ea8e495551e758ec471246708f9c948deb63126c69bbb5710f409d5e949",
+    "results/a6/fig_a6_recipes.png": "fe47e06b64afeec34121dfc6b8c63a0a56f187f294c040f77d87555d833fb67c",
+    "results/a6/full_recipe.csv": "2ec19f588dbedf9b62c95484ec1876da9f8c3b83ad0be2010169b756a94d1664",
+    "results/a6/full_recipe.md": "042c37b9f4efe6e88e562a0cadcf5ab8439dbc90b29eb93ad72a00612cb71006",
+    "results/a6/hypotheses_a6.csv": "efefedbc84dfc2fead967b3cc8cddcab3d98c5cb92bf0ec54e744f20b8aa77e6",
+    "results/a6/hypotheses_a6.md": "c0db16e31996c9a66c6797fba4f9176bbb342b5450d15468aa3e795ca8fade39",
+    "results/a6/r1_levels.csv": "27aea431f856bf46318e0b9c1fbe2f7e8e6b740f310cd20ab2a2be877172416f",
+    "results/a6/r1_levels.md": "19dcddad73bd0248674943f115cf264bbc0ab33a7cf27346d3b41de1594481d1",
+    "results/a6/r1_r2_effects.csv": "d878bfb3460bbabf82fd6e5deda88fce71a0dfe5565490d78d9a56f7b43c79ff",
+    "results/a6/r1_r2_effects.md": "432cc3e258e1577693d94be2a35fc0a1228624c3ab3d56f5780dc4f09ea134d0",
+    "results/a6/r3_budget_contrasts.csv": "11199467bce1633d4496672269637658627403b5673c22e4124822a8b1f0fdbe",
+    "results/a6/r3_budget_contrasts.md": "4565968cd431468b1bd0e06ee9a136cb0de270146eef32103ff52ef831581cc2",
+    "results/a6/r3_budget_levels.csv": "4d1cd8200a8ed206e2836e21275fea9abfe68d477365c8116c30d76d8ecdf09a",
+    "results/a6/r3_budget_levels.md": "1bf4d4281c855f0bf12844db69f59c5fed50258c5e252ef0ced69a0650204850",
+    "results/a6/r3_label_equivalence.csv": "9e42b9332bfc45d7ece622ba095a39b6e11e5a196c5ca099bb3f714562e8d531",
+    "results/a6/r3_label_equivalence.md": "298c4acb8ef43600dc9c0ecd1e061092a7ad0d288bb186c4ebf0be81a8242e20",
+    "results/a6/r4_per_source.csv": "c2e55b64e9923141d0513a5f157255186d4e9921d7d1cbf5280d3ed9898d8f93",
+    "results/a6/r4_per_source.md": "a7e70baeae9a62387fec53c21639e01c295b041f3e68e54f201a1d2ea9beb7ba",
+    "results/a6/r5_draw_risk.csv": "c16fc04e7447f789e4cbcd881181cff87eb957f230ac266080b64664d762b68e",
+    "results/a6/r5_draw_risk.md": "8288abd72584da462d68e03e4e3aaa5726306deb6f668d1a102a01d96d23187d",
+    "results/a6/r6_recovered_drop.csv": "b4af78ed7b3c92eda977edf12511386d4f5a8794ceb4881182caa16ecbea38a9",
+    "results/a6/r6_recovered_drop.md": "9c3538ff33c2e524ff9c258efeb8458b26c4e71f057a1cef56e4d23707c48807",
+    "results/a6/r7_other_methods.csv": "f6548e68607c2be61618e9a5773ee5e6c33c168956aa1d6f511962a0fd854534",
+    "results/a6/r7_other_methods.md": "d172e9024ffa9ceffb2bea2a386333934172fb9a081ef2f2ad1623e6681c7df0",
+    "results/a6/report_a6.json": "5a89ff94bf329c226b9eea94a686e3ab09135e7044a3c75ba3eb01088d8022cd",
+    "results/a6/report_a6.md": "6adf6f479dc315a53c0176cdf7f421b69241c6ae41501d016052bbfa1e2457fc",
+    "results/a6/sensitivity.csv": "4a9a853c4fc33b9f83f80150bd2e4448506c41a6e0b616627237ea783841787b",
+    "results/a6/sensitivity.md": "0893a8d5959cf9cccc25085fa5cdc9f0783342782be1d933834b5d998e0c3088"
+  },
+  "params": {
+    "a4": {
+      "ece_bins": 15,
+      "em": {
+        "clip": 1e-12,
+        "tol": 1e-10
+      },
+      "hypotheses": {
+        "h6a": {
+          "refute": 0.2,
+          "support": 0.5,
+          "support_ci_low": 0.35
+        },
+        "h6b": {
+          "method": "U2",
+          "refute_ci_high": 0.1,
+          "support": 0.25
+        },
+        "h6c": {
+          "k": 50,
+          "method": "K1",
+          "refute_ci_high": 0.25,
+          "support": 0.5,
+          "support_ci_low": 0.25
+        }
+      },
+      "id_protocol": "RG",
+      "k_grid": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "k_main": 50,
+      "min_oracle_gain": 0.02,
+      "min_per_class": 50,
+      "models": {
+        "frozen": {
+          "h3a": "results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau congelado",
+          "predictions": "data/processed/encoders/bertimbau_base/predictions/e2.parquet"
+        },
+        "ft": {
+          "h3a": "results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau ajustado",
+          "predictions": "data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet"
+        },
+        "tfidf": {
+          "h3a": "results/e2/main/hyp_h3a_per_source.csv",
+          "label": "TF-IDF",
+          "predictions": "data/processed/predictions/e2.parquet"
+        }
+      },
+      "n_boot": 1000,
+      "n_jobs": 4,
+      "n_point_draws": 1000,
+      "n_point_splits": 200,
+      "ood_protocol": "LODO",
+      "pi_train": 0.5,
+      "platt": {
+        "lambda": 1.0
+      },
+      "primary_model": "ft",
+      "scenario": "main"
+    },
+    "a6": {
+      "a5_replicates": "data/processed/a5/decomposition_replicates.parquet",
+      "a5_seed_table": "results/a5/seed_variability_lodo.csv",
+      "alpha": 0.05,
+      "chunk": 125,
+      "control": {
+        "alphas": {
+          "log10_max": 3,
+          "log10_min": -3,
+          "n": 13
+        },
+        "embeddings": "data/processed/embeddings/bertimbau_base/L0.npy",
+        "embeddings_index": "data/processed/embeddings/bertimbau_base/L0_index.parquet",
+        "primary": "bert",
+        "sensitivity": [
+          "tfidf"
+        ]
+      },
+      "descriptive_methods": [
+        "adv",
+        "dro"
+      ],
+      "erm_seeds": [
+        "erm",
+        "erm_r1",
+        "erm_r2"
+      ],
+      "family_size": 4,
+      "hypotheses": {
+        "h8a": {
+          "sesoi": 0.03
+        },
+        "h8b": {
+          "sesoi": 0.03
+        }
+      },
+      "methods": [
+        "rw",
+        "poe"
+      ],
+      "min_per_class": 50,
+      "n_boot": 2000,
+      "n_jobs": 4,
+      "predictions": "data/processed/a5/predictions.parquet",
+      "rule": "K2",
+      "rule_sensitivity": "K1"
+    },
+    "seed": 20261130
+  },
+  "stage": "a6-combine:confirmatory",
+  "started_utc": "2026-12-29T07:19:56+00:00",
+  "status": "ok"
+}

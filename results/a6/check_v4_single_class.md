@@ -1,0 +1,22 @@
+| source | k | frac_uma_classe | sinalizado |
+|---|---|---|---|
+| covid19br | 10 | 0.009 | False |
+| covid19br | 20 | 0.000 | False |
+| covid19br | 50 | 0.000 | False |
+| covid19br | 100 | 0.000 | False |
+| fakebr | 10 | 0.000 | False |
+| fakebr | 20 | 0.000 | False |
+| fakebr | 50 | 0.000 | False |
+| fakebr | 100 | 0.000 | False |
+| fakewhatsapp_br | 10 | 0.002 | False |
+| fakewhatsapp_br | 20 | 0.000 | False |
+| fakewhatsapp_br | 50 | 0.000 | False |
+| fakewhatsapp_br | 100 | 0.000 | False |
+| llm4br300 | 10 | 0.000 | False |
+| llm4br300 | 20 | 0.000 | False |
+| llm4br300 | 50 | 0.000 | False |
+| llm4br300 | 100 | 0.000 | False |
+| selau_pfn | 10 | 0.283 | False |
+| selau_pfn | 20 | 0.085 | True |
+| selau_pfn | 50 | 0.003 | False |
+| selau_pfn | 100 | 0.000 | False |

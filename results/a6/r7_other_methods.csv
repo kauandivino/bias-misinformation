@@ -1,0 +1,5 @@
+metodo,contraste,estimativa,ic_low,ic_high,dp_semente,leitura
+adv,sem a mitigação: método + 50 rótulos − ERM + 50 rótulos,-0.007226429297424364,-0.028081177766105695,0.012456754890173203,0.006323471720764334,compatível com igualdade
+dro,sem a mitigação: método + 50 rótulos − ERM + 50 rótulos,0.001038483772516674,-0.01480698973535058,0.015722463990088312,0.006323471720764334,compatível com igualdade
+adv,sem o detector: método + 50 rótulos − treinado só nos 50 rótulos,-0.07473556620289448,-0.10370815420602927,-0.04423105972795164,0.005476287150294411,negativo
+dro,sem o detector: método + 50 rótulos − treinado só nos 50 rótulos,-0.06647065313295344,-0.09096787542410113,-0.03778032180800517,0.005476287150294411,negativo

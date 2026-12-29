@@ -92,3 +92,11 @@
   limiar é corrigido.
 - **Não muda o diagnóstico central do projeto:** mais da metade da perda fora da fonte é de
   ranqueamento, ou seja, aprendizado que não se transfere.
+
+## Atualização (2026-12-29, adendo A6)
+
+A receita "rotular cerca de 50 itens e alinhar a taxa prevista" foi comparada, no
+[A6](2026-12-29_A6_mitigacao_mais_rotulos.md), com treinar um classificador **só** nesses 50 rótulos. Com
+50 rótulos, treinar neles rende mais (macro-F1 médio de 0,749, contra 0,682 do ERM com limiar ajustado). O
+H6c continua válido: os rótulos fecham a lacuna de *limiar*. A recomendação prática passa a valer sobretudo
+para orçamentos menores (≈10–20 rótulos).

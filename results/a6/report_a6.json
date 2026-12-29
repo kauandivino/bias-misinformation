@@ -1,0 +1,38 @@
+{
+  "checks": {
+    "V2_a5_engine": {
+      "max_abs_diff": 0.0,
+      "n": 455455,
+      "ok": true
+    },
+    "V3_seed_table": {
+      "max_abs_diff": 0.0,
+      "n": 35,
+      "ok": true
+    },
+    "V4_flags": 1
+  },
+  "decisions": {
+    "H8a·poe": "inconclusiva",
+    "H8a·rw": "inconclusiva",
+    "H8b·poe": "refutada",
+    "H8b·rw": "refutada"
+  },
+  "directions": {
+    "H8a·poe": "positivo",
+    "H8a·rw": "positivo",
+    "H8b·poe": "negativo",
+    "H8b·rw": "negativo"
+  },
+  "eligible": [
+    "covid19br",
+    "fakebr",
+    "fakewhatsapp_br",
+    "llm4br300",
+    "selau_pfn"
+  ],
+  "full_recipe": {
+    "poe": "refutada",
+    "rw": "refutada"
+  }
+}
