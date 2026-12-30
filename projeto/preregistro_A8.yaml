@@ -1,0 +1,29 @@
+# Estado máquina-legível do adendo A8 (lido por provbias.a8.common.require_frozen_a8).
+# CONGELADO: mudanças em projeto/preregistro_A8.md, params.yaml (a8, a6, a5, a4, a3.finetune, seed), no código
+# (src/provbias/a8 e o que ele importa) ou nos artefatos abaixo são DESVIOS (§7).
+status: frozen
+addendum: A8
+frozen_utc: "2026-12-30T01:21:14+00:00"
+frozen_commit: f405583549206267fb2bb34433673b3a33b86f0b   # texto, parâmetros, código e testes congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-29"
+advisor_review: "revisão formal do texto: pendente"
+prior_knowledge: "parcial (§0.1): a soma foi vista no A7 (exploratório) com o BERTimbau PoE r0, rw r0 e ERM r0-r2; nada com detectores lineares, PoE r1/r2, XLM-R, RoBERTaCrawlPT ou representação interna"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A4: 3ee66a63cb0bef284a1902b9ef6bf499faa2619b
+  A5: d8e886e067b037c2afa9a28351ae2d433dbbfa54
+  A6: c62f653a6f4251ad61e74a6d07b840d78f86b9b2
+  A7: 1d8b57c028e646aa09518e681750e2418ec759ff
+studies: [a8-linear, a8-gpu, a8-analysis]
+corpus_sha256: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+splits_sha256: 2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210
+content_sha256:   # conteúdo canônico: é o que vale na GPU, onde o corpus é reconstruído
+  corpus.parquet: bf81bdbd4d1ffd2110978f6d933be6fd194cdfa796f6ebd5f5383926b03544a4
+  splits.parquet: 5923193c6cc94dec83f10414f47956676de46a5af2ad766eea3d88ee04877920
+artifacts_sha256:
+  data/processed/a5/predictions.parquet: fa0949cc5f800ab42740c9403d383a7b02f8dab89c52bc404c7982e31b6e558e
+  data/processed/embeddings/bertimbau_base/L0.npy: 66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0
+  data/processed/embeddings/bertimbau_base/L0_index.parquet: 3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45
+  data/processed/a7/draws.parquet: 8b5e06ed1c7b30a30f6423e254f54b63b174f680a6c23dd66c1dcebdfe10966d
+  data/processed/predictions/e2.parquet: 1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5
+  data/processed/encoders/bertimbau_base/predictions/e2.parquet: 5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c
