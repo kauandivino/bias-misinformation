@@ -1,0 +1,43 @@
+{
+  "checks": {
+    "N1_placebo_ok": true,
+    "V2_a7": {
+      "max_abs_diff": 0.0,
+      "n": 75000,
+      "ok": true
+    },
+    "V3_embedding_max_abs_diff": 4.857778549194336e-06,
+    "V4_degenerados": [],
+    "horas_gpu": 12.6,
+    "opcionais": []
+  },
+  "conclusion": {
+    "mitigacao": "refutada",
+    "representacao": "refutada",
+    "soma": "confirmada"
+  },
+  "decisions": {
+    "H10a·G": "suportada",
+    "H10b·G": "suportada",
+    "H10c·G": "refutada",
+    "H11·G": "refutada"
+  },
+  "directions": {
+    "H10a·G": "positivo",
+    "H10b·G": "positivo",
+    "H10c·G": "positivo",
+    "H11·G": "compatível com igualdade"
+  },
+  "members": [
+    "bertimbau_base",
+    "xlmr_base",
+    "crawlpt_base"
+  ],
+  "sources": [
+    "covid19br",
+    "fakebr",
+    "fakewhatsapp_br",
+    "llm4br300",
+    "selau_pfn"
+  ]
+}

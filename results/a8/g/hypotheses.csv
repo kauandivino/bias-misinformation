@@ -1,0 +1,5 @@
+hipotese,estatistica,estimativa,ic_low,ic_high,dp_semente,nivel,sesoi,decisao,direcao
+H10a·G,soma(PoE) − só os rótulos,0.025440032707106677,0.018750861540880587,0.032176586729338534,0.0004934647706487076,0.99,0.02,suportada,positivo
+H10b·G,soma(PoE) − detector PoE com o limiar ajustado,0.03152264225759296,0.02284878212506994,0.03962123981788125,0.000873232107428348,0.99,0.02,suportada,positivo
+H10c·G,soma(PoE) − soma(ERM),0.010842500513168433,0.007422655216835906,0.014120917664554717,0.0011093475416292383,0.99,0.02,refutada,positivo
+H11·G,treino sobre a representação do PoE − sobre o encoder congelado,0.007198289371709302,-0.003253186289282248,0.017913006128090866,0.001106599164035823,0.99,0.02,refutada,compatível com igualdade

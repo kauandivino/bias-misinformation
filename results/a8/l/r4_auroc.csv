@@ -1,0 +1,4 @@
+grupo,k,contraste,estimativa,ic_low,ic_high,dp_semente,leitura
+média,20,soma(PoE) − só os rótulos,0.032283955204364126,0.010562685023787101,0.05680409344450181,0.0,positivo
+média,20,soma(PoE) − detector PoE com o limiar ajustado,0.0695392606562651,0.03740807024997452,0.09495461320647074,0.0,positivo
+média,20,soma(PoE) − soma(ERM),0.0158893458083856,0.008216840901732903,0.025623186716718822,0.0,positivo

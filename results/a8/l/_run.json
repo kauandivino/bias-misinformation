@@ -1,0 +1,442 @@
+{
+  "duration_s": 1950.3,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-30T01:54:25+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "3591a65de9873a908228c75fb24c4c2421646bd7",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/a5/predictions.parquet": "fa0949cc5f800ab42740c9403d383a7b02f8dab89c52bc404c7982e31b6e558e",
+    "data/processed/a7/draws.parquet": "8b5e06ed1c7b30a30f6423e254f54b63b174f680a6c23dd66c1dcebdfe10966d",
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "data/processed/encoders/bertimbau_base/predictions/e2.parquet": "5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c",
+    "data/processed/predictions/e2.parquet": "1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro_A8.yaml": "71fc6cf00e544de7c15a2bd706a938e41614c67920244ded5fd76da3138f17c5"
+  },
+  "notes": {
+    "checks": {
+      "N1_placebo_ok": true,
+      "V2_a7": {
+        "max_abs_diff": 0.0,
+        "n": 45000,
+        "ok": true
+      }
+    },
+    "conclusion": {
+      "mitigacao": "refutada",
+      "soma": "inconclusiva"
+    },
+    "decisions": {
+      "H10a·L": "inconclusiva",
+      "H10b·L": "suportada",
+      "H10c·L": "refutada"
+    },
+    "directions": {
+      "H10a·L": "positivo",
+      "H10b·L": "positivo",
+      "H10c·L": "positivo"
+    },
+    "members": [
+      "tfidf",
+      "bert"
+    ],
+    "sources": [
+      "covid19br",
+      "fakebr",
+      "fakewhatsapp_br",
+      "llm4br300",
+      "selau_pfn"
+    ]
+  },
+  "outputs": {
+    "data/processed/a8/l/predictions.parquet": "48762d9237daa417c25cc2ad655b2bdbe19a9a6d8091a1138a8875efc50d507e",
+    "data/processed/a8/l/replicates.parquet": "81c756524240d3f8e1b7e8f431b1fbdfcc1fba86be03cb60ffd0f49d73fd7130",
+    "results/a8/l/detectors.csv": "43171a5720e58c32ee522b92479e3b29b48ce9904b2878944cee86dfc7bf7f11",
+    "results/a8/l/detectors.md": "06d31c02a7ad53e69f0a87f850231ffc08e9208367ef506666902df8007d5cf5",
+    "results/a8/l/fig_a8_l.png": "0d886170bfc38a93948c0f1e15d6a0a9eea3b4e325ab101c8487e97c2b0d5e78",
+    "results/a8/l/hypotheses.csv": "dd0c004cfb60a89cb6550982461a2050d111ed8aa197d646c24a207911c611e7",
+    "results/a8/l/hypotheses.md": "14f73eb3c3d00d127083d78cacb79956875d7bd27856ecff3aab24a2f5696b45",
+    "results/a8/l/linear_fits.csv": "6e9a45ed75327e8928134e61765dce6cd4b66b8df3995eb950592a32ed0d6839",
+    "results/a8/l/linear_fits.md": "aead7298a03119861797a7d804aee877f85b31cf586840a4859a7d089218c3b8",
+    "results/a8/l/n1_placebo.csv": "6e7c27e54117bb89561f39bec5351caab2fc70b4642d931d6cecf0be5e10b6b8",
+    "results/a8/l/n1_placebo.md": "7869a99367cab0c6763fe9138c3cf476e28d521494f4a02f39b51777cc346874",
+    "results/a8/l/r1_contrasts.csv": "10a21c16eda6e50b43aa58d1de281749e0d7ac909395e144c45b31a64e6537f8",
+    "results/a8/l/r1_contrasts.md": "5f9f051afe79c692ac5ce522831e4f26b32754d9d99824fb9473f8739121c3be",
+    "results/a8/l/r1_levels.csv": "507fb5ffd2e4d11de31b763a5049569e9009c5b0b490969b2be4ca2c8d284ca4",
+    "results/a8/l/r1_levels.md": "879b6c601020d778d6465f7b2dde8af8bb78503cd2f2c88a15356a552dee1089",
+    "results/a8/l/r2_members.csv": "37f656d9df4cbae352c642ee3886e6d9a08031896fc099f4558e3cc7096b95ea",
+    "results/a8/l/r2_members.md": "f4c56a9e8c101facc233d9ec622b629cd573c2b47b672aa842157806c7da11ef",
+    "results/a8/l/r3_sources.csv": "1d8069f6598825b4cf0df5673de2dfb1a2c78b94a8f688fec0d3e81750c7607e",
+    "results/a8/l/r3_sources.md": "c9ae3d886404fd2c709674c96ffacc39bc6b0bd7ceff34070ae9af274b11d8a7",
+    "results/a8/l/r4_auroc.csv": "4910701ac6d42fbc487f5c14085cc6a65d486cb8c6161a0b1f021e67539e48f3",
+    "results/a8/l/r4_auroc.md": "3107783fe463d9992e695eb59352a83b8d8b462d0adb01140873173f3ffc08c7",
+    "results/a8/l/r4_auroc_levels.csv": "bea1757511f2141d88f78a2d05f1658b5a14c300488262f38a6882af25765274",
+    "results/a8/l/r4_auroc_levels.md": "8518806ad313b5d6729d4c8afe328424597fc84a7b7f653f14a9c4402d1c9c03",
+    "results/a8/l/r5_draw_risk.csv": "d1761531f94a5ff09248071f80f36669a1f4ff4702b170a7134104f9095f19dd",
+    "results/a8/l/r5_draw_risk.md": "6a5ca2e9002282fa83a5d51d42138b24f6e6b93fd81abb887084e3dc3ff05e31",
+    "results/a8/l/report.json": "16d8b15b24606bd36fee6cc35b51fef1c50b311142911b595d93c0296e3cf15d",
+    "results/a8/l/report.md": "8aa9094a29fc47e65a5100d59034b4e53eecb3084e8429c420a5a18e5934c8db",
+    "results/a8/l/sensitivity.csv": "78b6ee2b358c6114822f90ad12e30a6cfebf4638abe371c7e490580e14830fad",
+    "results/a8/l/sensitivity.md": "c2e3a13f63e480c1618a3cdb28c51027148f1e4ed09c01b291038d50cc1baeec"
+  },
+  "params": {
+    "a3_finetune": {
+      "batch_size": 16,
+      "dropout": 0.1,
+      "epochs": 3,
+      "eval_token_budget": 16384,
+      "fp16": true,
+      "lr": 2e-05,
+      "max_grad_norm": 1.0,
+      "max_length": 512,
+      "max_restarts": 2,
+      "megabatch": 50,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    },
+    "a4": {
+      "ece_bins": 15,
+      "em": {
+        "clip": 1e-12,
+        "tol": 1e-10
+      },
+      "hypotheses": {
+        "h6a": {
+          "refute": 0.2,
+          "support": 0.5,
+          "support_ci_low": 0.35
+        },
+        "h6b": {
+          "method": "U2",
+          "refute_ci_high": 0.1,
+          "support": 0.25
+        },
+        "h6c": {
+          "k": 50,
+          "method": "K1",
+          "refute_ci_high": 0.25,
+          "support": 0.5,
+          "support_ci_low": 0.25
+        }
+      },
+      "id_protocol": "RG",
+      "k_grid": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "k_main": 50,
+      "min_oracle_gain": 0.02,
+      "min_per_class": 50,
+      "models": {
+        "frozen": {
+          "h3a": "results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau congelado",
+          "predictions": "data/processed/encoders/bertimbau_base/predictions/e2.parquet"
+        },
+        "ft": {
+          "h3a": "results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau ajustado",
+          "predictions": "data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet"
+        },
+        "tfidf": {
+          "h3a": "results/e2/main/hyp_h3a_per_source.csv",
+          "label": "TF-IDF",
+          "predictions": "data/processed/predictions/e2.parquet"
+        }
+      },
+      "n_boot": 1000,
+      "n_jobs": 4,
+      "n_point_draws": 1000,
+      "n_point_splits": 200,
+      "ood_protocol": "LODO",
+      "pi_train": 0.5,
+      "platt": {
+        "lambda": 1.0
+      },
+      "primary_model": "ft",
+      "scenario": "main"
+    },
+    "a5": {
+      "a3_src": "data/external/a3_kaggle",
+      "analysis": {
+        "alpha": 0.05,
+        "min_group_test": 50,
+        "min_per_class": 50,
+        "n_boot": 2000,
+        "n_boot_probe": 1000,
+        "n_jobs": 4,
+        "probe_tasks": [
+          "src6",
+          "control"
+        ]
+      },
+      "base": "bertimbau_base",
+      "hypotheses": {
+        "h7a": {
+          "sesoi": 0.02
+        },
+        "h7b": {
+          "margin": 0.02
+        },
+        "h7c": {
+          "sesoi": 0.03
+        }
+      },
+      "matrix": {
+        "erm_replicates": {
+          "n": 2,
+          "protocol": "LODO"
+        },
+        "erm_sanity": [
+          {
+            "fold": "0",
+            "protocol": "RG"
+          },
+          {
+            "fold": "covid19br",
+            "protocol": "LODO"
+          }
+        ],
+        "methods": [
+          "rw",
+          "poe",
+          "adv",
+          "dro"
+        ],
+        "protocols": {
+          "LODO": {
+            "folds": [
+              "covid19br",
+              "fakebr",
+              "fakewhatsapp_br",
+              "llm4br300",
+              "selau_pfn"
+            ],
+            "store": "none"
+          },
+          "RG": {
+            "folds": "all",
+            "store": "last"
+          }
+        }
+      },
+      "methods": {
+        "adv": {
+          "dropout": 0.1,
+          "gamma": 10.0,
+          "hidden": 256,
+          "lambda_max": 1.0,
+          "lr_mult": 10.0
+        },
+        "dro": {
+          "eta": 0.01
+        },
+        "poe": {
+          "smoothing": 1.0
+        },
+        "rw": {}
+      },
+      "sanity": {
+        "max_abs_auroc": 0.01,
+        "max_abs_macro_f1": 0.02
+      },
+      "val_min_group": 10
+    },
+    "a6": {
+      "a5_replicates": "data/processed/a5/decomposition_replicates.parquet",
+      "a5_seed_table": "results/a5/seed_variability_lodo.csv",
+      "alpha": 0.05,
+      "chunk": 125,
+      "control": {
+        "alphas": {
+          "log10_max": 3,
+          "log10_min": -3,
+          "n": 13
+        },
+        "embeddings": "data/processed/embeddings/bertimbau_base/L0.npy",
+        "embeddings_index": "data/processed/embeddings/bertimbau_base/L0_index.parquet",
+        "primary": "bert",
+        "sensitivity": [
+          "tfidf"
+        ]
+      },
+      "descriptive_methods": [
+        "adv",
+        "dro"
+      ],
+      "erm_seeds": [
+        "erm",
+        "erm_r1",
+        "erm_r2"
+      ],
+      "family_size": 4,
+      "hypotheses": {
+        "h8a": {
+          "sesoi": 0.03
+        },
+        "h8b": {
+          "sesoi": 0.03
+        }
+      },
+      "methods": [
+        "rw",
+        "poe"
+      ],
+      "min_per_class": 50,
+      "n_boot": 2000,
+      "n_jobs": 4,
+      "predictions": "data/processed/a5/predictions.parquet",
+      "rule": "K2",
+      "rule_sensitivity": "K1"
+    },
+    "a8": {
+      "a7_draws": "data/processed/a7/draws.parquet",
+      "adapt": {
+        "batch_size": 8,
+        "k": [
+          20,
+          50
+        ],
+        "lr": 2e-05,
+        "n_draws": 10,
+        "n_eval": 3000,
+        "steps": 60
+      },
+      "alpha": 0.05,
+      "chunk": 125,
+      "draws_per_boot": 10,
+      "encoders": {
+        "albertina_100m": {
+          "hf_id": "PORTULAN/albertina-100m-portuguese-ptbr-encoder",
+          "revision": "d2a39d3d82408cc2a2618beb57a4fe908ee44b27",
+          "use_safetensors": true,
+          "weights_sha256": "9d0d08f1027ebbceeade46bf5e6e9ed8f0635e569a1c7e49f2fa3893d43a6b2f"
+        },
+        "bertimbau_base": {
+          "hf_id": "neuralmind/bert-base-portuguese-cased",
+          "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+          "use_safetensors": false,
+          "weights_sha256": "cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955"
+        },
+        "bertimbau_large": {
+          "gradient_checkpointing": true,
+          "hf_id": "neuralmind/bert-large-portuguese-cased",
+          "revision": "aa302f6ea73b759f7df9cad58bd272127b67ec28",
+          "use_safetensors": false,
+          "weights_sha256": "48f211712fdad2263e35c368b0ec79ad635c2df0acb275152e0f7cbd165bb7ca"
+        },
+        "crawlpt_base": {
+          "hf_id": "eduagarcia/RoBERTaCrawlPT-base",
+          "revision": "e15643ed1997d137ec35dba7f40b0b67f358ab2d",
+          "use_safetensors": true,
+          "weights_sha256": "f1c94871146df8d9050419a32dbcac3271b362ab1ae78ba8155b45047da17c44"
+        },
+        "xlmr_base": {
+          "hf_id": "FacebookAI/xlm-roberta-base",
+          "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+          "use_safetensors": true,
+          "weights_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb"
+        }
+      },
+      "family_size": 5,
+      "folds": [
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300",
+        "selau_pfn"
+      ],
+      "gpu_src": "data/external/a8_gpu",
+      "hypotheses": {
+        "h10a": {
+          "sesoi": 0.02
+        },
+        "h10b": {
+          "sesoi": 0.02
+        },
+        "h10c": {
+          "sesoi": 0.02
+        },
+        "h11": {
+          "sesoi": 0.02
+        }
+      },
+      "k_grid": [
+        10,
+        20,
+        50
+      ],
+      "k_main": 20,
+      "linear": {
+        "detectors": {
+          "bert": {
+            "c_grid": [
+              0.01,
+              0.1,
+              1.0
+            ],
+            "erm": "data/processed/encoders/bertimbau_base/predictions/e2.parquet"
+          },
+          "tfidf": {
+            "c_grid": [
+              0.25,
+              1.0,
+              4.0
+            ],
+            "erm": "data/processed/predictions/e2.parquet",
+            "features": "word12"
+          }
+        },
+        "smoothing": 1.0
+      },
+      "matrix": {
+        "adapt_replicate": 1,
+        "encoders": [
+          "bertimbau_base",
+          "xlmr_base",
+          "crawlpt_base"
+        ],
+        "erm_from_a5": [
+          "bertimbau_base"
+        ],
+        "optional_encoders": [
+          "albertina_100m",
+          "bertimbau_large"
+        ],
+        "replicates": [
+          1,
+          2
+        ]
+      },
+      "n_boot": 2000,
+      "n_jobs": 4,
+      "n_point_draws": 1000
+    },
+    "seed": 20261130
+  },
+  "stage": "a8-linear:confirmatory",
+  "started_utc": "2026-12-30T01:21:54+00:00",
+  "status": "ok"
+}

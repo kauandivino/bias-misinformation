@@ -1,0 +1,35 @@
+{
+  "checks": {
+    "N1_placebo_ok": true,
+    "V2_a7": {
+      "max_abs_diff": 0.0,
+      "n": 45000,
+      "ok": true
+    }
+  },
+  "conclusion": {
+    "mitigacao": "refutada",
+    "soma": "inconclusiva"
+  },
+  "decisions": {
+    "H10a·L": "inconclusiva",
+    "H10b·L": "suportada",
+    "H10c·L": "refutada"
+  },
+  "directions": {
+    "H10a·L": "positivo",
+    "H10b·L": "positivo",
+    "H10c·L": "positivo"
+  },
+  "members": [
+    "tfidf",
+    "bert"
+  ],
+  "sources": [
+    "covid19br",
+    "fakebr",
+    "fakewhatsapp_br",
+    "llm4br300",
+    "selau_pfn"
+  ]
+}

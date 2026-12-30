@@ -547,3 +547,33 @@ stages:
       - data/processed/a8/l
       - results/a8/l:
           cache: false
+
+  a8_analysis:
+    cmd: python -m provbias a8-analysis --src data/external/a8_gpu
+    deps:
+      - data/external/a8_gpu
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/a5/predictions.parquet
+      - data/processed/a7/draws.parquet
+      - data/processed/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - data/processed/embeddings/bertimbau_base/L0.npy
+      - data/processed/embeddings/bertimbau_base/L0_index.parquet
+      - projeto/preregistro_A8.yaml
+      - src/provbias/a8
+      - src/provbias/a7
+      - src/provbias/a6
+      - src/provbias/a4
+      - src/provbias/models
+      - src/provbias/eval
+      - src/provbias/utils
+    params:
+      - seed
+      - a8
+      - a6
+      - a4
+    outs:
+      - data/processed/a8/g
+      - results/a8/g:
+          cache: false

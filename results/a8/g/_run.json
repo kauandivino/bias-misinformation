@@ -1,0 +1,504 @@
+{
+  "duration_s": 8904.5,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-30T19:42:44+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "3591a65de9873a908228c75fb24c4c2421646bd7",
+    "dirty": true
+  },
+  "git_dirty_at_end": true,
+  "inputs": {
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_covid19br_r1/job.json": "44790c8c212f092c9aaa6ad6a20f2dc98616296cd4c81040e492072257c0b291",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_covid19br_r2/job.json": "7c39600c0f6be8801c80f3044d5b26ff8239ce87d904151ce5534f6650bcf5ad",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_fakebr_r1/job.json": "34d284a219ae1b6279ce2046dbfbd722fd651838e937848c4c061693f8373c4a",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_fakebr_r2/job.json": "f7999d9ac8912a0d537adce811f25e8bc36f8e3eb4bca380c0e0ef5cd8ce38c5",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_fakewhatsapp_br_r1/job.json": "9192e3b15e1852788bd5b11c7fe735deb00177e283c52e4209fb8aab4de3df9e",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_fakewhatsapp_br_r2/job.json": "dfeeeac3fca351c5cde66f2fcbe3d59ea6d63c7a78037879947707a5cbacbcf1",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_llm4br300_r1/job.json": "ec07c9c6245e3712e28b79f5d03f1922550cdc9ec0378961200d45674a45f4bf",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_llm4br300_r2/job.json": "586ab43b778cefc7fce544667ad80fdc48a0bfb5c22b7001225720dd4767edf0",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_selau_pfn_r1/job.json": "c507ab3b06cfac2234e9a8e709dc9f1238a1611af8a6cbd98aacffe98b72499c",
+    "data/external/a8_gpu/jobs/bertimbau_base_poe_selau_pfn_r2/job.json": "a96e0024378395b22c05c7a8d4d9ad8efc80129988c60f8374e47bf2e03af8f7",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_covid19br_r1/job.json": "137388853ea77c7875ca53875f1c995cc84b431d03abb3389fabe6e7fccc1867",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_covid19br_r2/job.json": "cd84030dfda72347dd4b2fc960c7108cb8f4e527a6527678cb725fbc6bd5c4ff",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_fakebr_r1/job.json": "ae973a1dabf42b86e63bc3415bad0917199216912b566ad5f0359297b747471f",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_fakebr_r2/job.json": "e068788f01e662603b1ba1478d170207ee78af423452ddbdb9cc17019e65b7b1",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_fakewhatsapp_br_r1/job.json": "34a51ad6ced37abf298678ea0f06fc906f6c45f0497f63f9ba477e8559e9d7ea",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_fakewhatsapp_br_r2/job.json": "6b47880c72f95310151ce94e7ed24a15fc7275a7c33e1885ff61209a779a3a6d",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_llm4br300_r1/job.json": "a28e49daf3152e6262402b7af3b02d5e1499e8c883b2ee604d21a15bdae54621",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_llm4br300_r2/job.json": "b617b5e7e698fda84c3ce71dd99c1642b103e6a76b15a773f7b3a947e24cae5d",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_selau_pfn_r1/job.json": "4414370c8b2c99433bdf61ce6c105955fc7a35f658fcdf418409cc24731c5ea9",
+    "data/external/a8_gpu/jobs/crawlpt_base_erm_selau_pfn_r2/job.json": "001032f58d057400fd375fd224785a84a636eb49697af0bd8ca44f636d2d7860",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_covid19br_r1/job.json": "6c5995c1e93e22317eaf00d4d8ea6b124efeea82efcf1e9dc450ea2df5001a61",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_covid19br_r2/job.json": "b274fc5d0f3ef2087b1ee1265e8af1f7f557f4d4666df02bce8266c61b194349",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_fakebr_r1/job.json": "bf27c1a01566ed3f0b44d576c8466c993b62a6edf71b3480d0d5f295084f157c",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_fakebr_r2/job.json": "df7a9d027bec10adfae3c4c3980e11312317eecbc83b53f43b9a14f3b1a2da82",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_fakewhatsapp_br_r1/job.json": "a0409b9b41117feb223c06049041fe735ad185e84b47e0c97321d454efaccba4",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_fakewhatsapp_br_r2/job.json": "483bb0072284862af9dc95ec6d8e18509e57e1d51119e57ab74db8cb41aead7a",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_llm4br300_r1/job.json": "122fde91d413f745f218c62fa99bf12b224053c84a83a0b393dddf507eaa3b9d",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_llm4br300_r2/job.json": "7a5059dd841e2feca25efc69ff43c459c585db70814fe35b4d14e82ea0ba410b",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_selau_pfn_r1/job.json": "3e2e7d6b8572c2d003f58b327b30bd64367eeed0518fc85a84af8e02f54bcc53",
+    "data/external/a8_gpu/jobs/crawlpt_base_poe_selau_pfn_r2/job.json": "adb92be2e67efcd59c19e5bcc88968b6a4b3c98560ca554729f41808b9909801",
+    "data/external/a8_gpu/jobs/emb_bertimbau_base/job.json": "97997de8c4f111c433b0c6248c581090a0241b8e78ae4e4ec2a24be03b9fd017",
+    "data/external/a8_gpu/jobs/emb_crawlpt_base/job.json": "4e7861809a0d4778524858bd4b09b815652f213fc84c6c0ae7ecf4f80f15a8e9",
+    "data/external/a8_gpu/jobs/emb_xlmr_base/job.json": "84a3fa84d1e6692d9e0fe20097fb6e7c07ea8a60862f34ea96e717aa9055e798",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_covid19br_r1/job.json": "84a91f32da79c0d3fb6d2673be34360446c18799f955f4593d8dcff80a480dfc",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_covid19br_r2/job.json": "ce2257ff185a5e10de4f574c175cb78d318480f8c1453a9a418f7b9359ddf7df",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_fakebr_r1/job.json": "4956f7863a3c4eae847cd8152c88e3444fc5131427c8a183b35fea866a2a8fa3",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_fakebr_r2/job.json": "eba23949badb53cf026b28e926f2e1b6ac4b4eaa8e96586ab1d2606478ae7400",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_fakewhatsapp_br_r1/job.json": "4979967f39741fa434a3bda4d5ca0133f3cb05aa3f54a64452297b27af4e85fe",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_fakewhatsapp_br_r2/job.json": "a02f6717f015df47bf8492a6a802b3f726985bfe9a9b46ea5928ecfda8d697df",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_llm4br300_r1/job.json": "2abcd8f143756093fded1ee7dcbcadd6eb31b765c5e62f2307c13cd220e73cd0",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_llm4br300_r2/job.json": "c89ef72044c1f19516377be5e32b2a12ba8f635d1ccd6c95e60b833e1042b40d",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_selau_pfn_r1/job.json": "ecc34f481b084abba32f71a1b5d01033ee458002ff9526d392f1e912e42e8bef",
+    "data/external/a8_gpu/jobs/xlmr_base_erm_selau_pfn_r2/job.json": "5a35225e0e6e296e40c971dc40c90f1bfca59571e7e1bf0647f769e2e58f5c7c",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_covid19br_r1/job.json": "3e2207bb8731bb96c782aed02ba7564562fdd48429fee1b458cac675101c08f0",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_covid19br_r2/job.json": "fc1fa8d56d3bc2340493b86c64829aad781d56669b71d24089d311ee976e7901",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_fakebr_r1/job.json": "e6334cfdf771e1d5b05c83fb3451d612a534737726c8757e41affe10d694ed03",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_fakebr_r2/job.json": "f25e56a7f961f7a7d66e38dc748487e6d654fbd9b4947ae6672ff434a1648a5d",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_fakewhatsapp_br_r1/job.json": "78bdf0443260a3ce5d5d14cf8ffb9aadd2da7cb4cec0c603fbaf39fe4b842453",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_fakewhatsapp_br_r2/job.json": "e9cba5b6d0a6c4ef07651f9db6e72c5410f15c22a50c64432d9c573af3cab47a",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_llm4br300_r1/job.json": "26b174f65de2079f9cb5b1100b89179b7ec38134877711872358796a9c38524c",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_llm4br300_r2/job.json": "c38caee03bc987c4c5772cc0b2b2049aa5678ad0d70165e5e4ae3f5603befbd2",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_selau_pfn_r1/job.json": "b60ae9ad87e54d22ed171777187341aee15d4c2ec662cfae2ccc6472040c8d37",
+    "data/external/a8_gpu/jobs/xlmr_base_poe_selau_pfn_r2/job.json": "049b9c87f585c4b920df1987f79c0d68a380ea1857f0db7d44ac3c252d124b31",
+    "data/processed/a5/predictions.parquet": "fa0949cc5f800ab42740c9403d383a7b02f8dab89c52bc404c7982e31b6e558e",
+    "data/processed/a7/draws.parquet": "8b5e06ed1c7b30a30f6423e254f54b63b174f680a6c23dd66c1dcebdfe10966d",
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "data/processed/encoders/bertimbau_base/predictions/e2.parquet": "5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c",
+    "data/processed/predictions/e2.parquet": "1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro_A8.yaml": "71fc6cf00e544de7c15a2bd706a938e41614c67920244ded5fd76da3138f17c5"
+  },
+  "notes": {
+    "checks": {
+      "N1_placebo_ok": true,
+      "V2_a7": {
+        "max_abs_diff": 0.0,
+        "n": 75000,
+        "ok": true
+      },
+      "V3_embedding_max_abs_diff": 4.857778549194336e-06,
+      "V4_degenerados": [],
+      "horas_gpu": 12.6,
+      "opcionais": []
+    },
+    "conclusion": {
+      "mitigacao": "refutada",
+      "representacao": "refutada",
+      "soma": "confirmada"
+    },
+    "decisions": {
+      "H10a·G": "suportada",
+      "H10b·G": "suportada",
+      "H10c·G": "refutada",
+      "H11·G": "refutada"
+    },
+    "directions": {
+      "H10a·G": "positivo",
+      "H10b·G": "positivo",
+      "H10c·G": "positivo",
+      "H11·G": "compatível com igualdade"
+    },
+    "members": [
+      "bertimbau_base",
+      "xlmr_base",
+      "crawlpt_base"
+    ],
+    "sources": [
+      "covid19br",
+      "fakebr",
+      "fakewhatsapp_br",
+      "llm4br300",
+      "selau_pfn"
+    ]
+  },
+  "outputs": {
+    "data/processed/a8/g/replicates.parquet": "fdb370165c30b41c97d5844d4a9d9560d74a9d8fa22444d07da4c9148df874a7",
+    "results/a8/g/detectors.csv": "7a97c776c8c80c364af72340784be0edc69b55eca689f81cb2ce15602580381c",
+    "results/a8/g/detectors.md": "ccf7ea91a3fde8d9a94e04f151c0620dfb4ce603459137ed9fb767d0e2cb73d8",
+    "results/a8/g/fig_a8_g.png": "fafbb226d8f1a68991087dc2e46fd1e9ced254250e6c180ad752481211af594c",
+    "results/a8/g/hypotheses.csv": "1771865f0e29b76482538955a39803b6fe186ea5466394a0a214f8c2254aad06",
+    "results/a8/g/hypotheses.md": "33443da68a1e95511858fd4c3813ce6076f08eb7d5b40ada3f625c90b29975da",
+    "results/a8/g/n1_placebo.csv": "8a9f735d751117aeb8fa898d63ce030bc214fd02c44fac382cca3f21067279a2",
+    "results/a8/g/n1_placebo.md": "1aa975584ea22329aea380b5fd2503be17a91f6a32b1c42a56377da68e432476",
+    "results/a8/g/r1_contrasts.csv": "da7953b7599f614bf510b2bb5698eb2cc06313aef1814f9e91fe3a9c81d00225",
+    "results/a8/g/r1_contrasts.md": "801db95c9f05617dbbaa56b1b965ace247cb80ab8529dda42156f90ad123548d",
+    "results/a8/g/r1_levels.csv": "a99a8b266de7fc52a91cdc1e1a9dba08cf1ae81781ca5567da754612c15a3db1",
+    "results/a8/g/r1_levels.md": "41010189e5dc889ab55f4aadf60da0455423a681f2328bb55ee8b3efaa05b632",
+    "results/a8/g/r2_members.csv": "8f8b163a381dfe7f77a98c220ecf5c5f29f88af67e6819f2bb80f49040bc7a5b",
+    "results/a8/g/r2_members.md": "b19a2f78995492e2cea7653ffa7eed89a52bed24b9bdfc06da093bb895443593",
+    "results/a8/g/r3_sources.csv": "49b5b64a70c62cfa15b8fc56c317b16f00102e104d4490f01268f576cf1e1100",
+    "results/a8/g/r3_sources.md": "07033d115bf41eb4a9226ff7e6a7cbcc93b5aad4ebae212f2a7c89a3b07eb6c5",
+    "results/a8/g/r4_auroc.csv": "b2f03b4253fa664f8d779c5c5c028c53b648f21458f5f604afb63b2755124f4f",
+    "results/a8/g/r4_auroc.md": "eda2d798e80f8a4c70c8601496b0a73a435b025a70087ecacc6d649ef2afe9dc",
+    "results/a8/g/r4_auroc_levels.csv": "e38a437f91862ab9b82df7daee26d2d6404f19ea5f0b7bb16e7d8bbf4958fa21",
+    "results/a8/g/r4_auroc_levels.md": "519681ce96584ed2342741455f0abb4719c591391740096c07c015dcf99cc056",
+    "results/a8/g/r5_draw_risk.csv": "bfa653a4e65123f98fa1f8ebb8ff1cd6cc125c1f8d2649f18510fa45d824f2a7",
+    "results/a8/g/r5_draw_risk.md": "22e999ea3b0aea11b7205a7926216bae913a0670d9ef818a712e12b060e79204",
+    "results/a8/g/r6_representation.csv": "2bbf3eb14e32bc4ad29943fe2a64a4c6f21f421f42b750911773b96eea164dbe",
+    "results/a8/g/r6_representation.md": "a039bf919f489424b57e6246c6a8814688bf1f93f43b7d9412a5bc7409ac6bb6",
+    "results/a8/g/r7_adaptation.csv": "3aa59ed477eb257653e19a65b8b461468791965f5cfe79956f4b3fee63c16e59",
+    "results/a8/g/r7_adaptation.md": "460d6aead655869575ab29856b492bc042069203deaed07ebccc512895accfc0",
+    "results/a8/g/report.json": "0e955c78eade88e63756cef2a099f79ccb24a515b08146c0bc11b3bf083799d8",
+    "results/a8/g/report.md": "f0693e9697b6fc182cae365c54d977d3ee339b84f1abb853f6e8f0d8f14dad9d",
+    "results/a8/g/sensitivity.csv": "5f6848f8ca19db2e5f687e1430ca9cb8aa28f5b8e0ac6c84af847c9ea32e3738",
+    "results/a8/g/sensitivity.md": "b6effdacc5db7022dad2147c9ddc110e6a1e95771672d5d32475b76ea1138c89"
+  },
+  "params": {
+    "a3_finetune": {
+      "batch_size": 16,
+      "dropout": 0.1,
+      "epochs": 3,
+      "eval_token_budget": 16384,
+      "fp16": true,
+      "lr": 2e-05,
+      "max_grad_norm": 1.0,
+      "max_length": 512,
+      "max_restarts": 2,
+      "megabatch": 50,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    },
+    "a4": {
+      "ece_bins": 15,
+      "em": {
+        "clip": 1e-12,
+        "tol": 1e-10
+      },
+      "hypotheses": {
+        "h6a": {
+          "refute": 0.2,
+          "support": 0.5,
+          "support_ci_low": 0.35
+        },
+        "h6b": {
+          "method": "U2",
+          "refute_ci_high": 0.1,
+          "support": 0.25
+        },
+        "h6c": {
+          "k": 50,
+          "method": "K1",
+          "refute_ci_high": 0.25,
+          "support": 0.5,
+          "support_ci_low": 0.25
+        }
+      },
+      "id_protocol": "RG",
+      "k_grid": [
+        10,
+        20,
+        50,
+        100
+      ],
+      "k_main": 50,
+      "min_oracle_gain": 0.02,
+      "min_per_class": 50,
+      "models": {
+        "frozen": {
+          "h3a": "results/encoders/bertimbau_base/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau congelado",
+          "predictions": "data/processed/encoders/bertimbau_base/predictions/e2.parquet"
+        },
+        "ft": {
+          "h3a": "results/encoders/bertimbau_base_ft/e2/main/hyp_h3a_per_source.csv",
+          "label": "BERTimbau ajustado",
+          "predictions": "data/processed/encoders/bertimbau_base_ft/predictions/e2.parquet"
+        },
+        "tfidf": {
+          "h3a": "results/e2/main/hyp_h3a_per_source.csv",
+          "label": "TF-IDF",
+          "predictions": "data/processed/predictions/e2.parquet"
+        }
+      },
+      "n_boot": 1000,
+      "n_jobs": 4,
+      "n_point_draws": 1000,
+      "n_point_splits": 200,
+      "ood_protocol": "LODO",
+      "pi_train": 0.5,
+      "platt": {
+        "lambda": 1.0
+      },
+      "primary_model": "ft",
+      "scenario": "main"
+    },
+    "a5": {
+      "a3_src": "data/external/a3_kaggle",
+      "analysis": {
+        "alpha": 0.05,
+        "min_group_test": 50,
+        "min_per_class": 50,
+        "n_boot": 2000,
+        "n_boot_probe": 1000,
+        "n_jobs": 4,
+        "probe_tasks": [
+          "src6",
+          "control"
+        ]
+      },
+      "base": "bertimbau_base",
+      "hypotheses": {
+        "h7a": {
+          "sesoi": 0.02
+        },
+        "h7b": {
+          "margin": 0.02
+        },
+        "h7c": {
+          "sesoi": 0.03
+        }
+      },
+      "matrix": {
+        "erm_replicates": {
+          "n": 2,
+          "protocol": "LODO"
+        },
+        "erm_sanity": [
+          {
+            "fold": "0",
+            "protocol": "RG"
+          },
+          {
+            "fold": "covid19br",
+            "protocol": "LODO"
+          }
+        ],
+        "methods": [
+          "rw",
+          "poe",
+          "adv",
+          "dro"
+        ],
+        "protocols": {
+          "LODO": {
+            "folds": [
+              "covid19br",
+              "fakebr",
+              "fakewhatsapp_br",
+              "llm4br300",
+              "selau_pfn"
+            ],
+            "store": "none"
+          },
+          "RG": {
+            "folds": "all",
+            "store": "last"
+          }
+        }
+      },
+      "methods": {
+        "adv": {
+          "dropout": 0.1,
+          "gamma": 10.0,
+          "hidden": 256,
+          "lambda_max": 1.0,
+          "lr_mult": 10.0
+        },
+        "dro": {
+          "eta": 0.01
+        },
+        "poe": {
+          "smoothing": 1.0
+        },
+        "rw": {}
+      },
+      "sanity": {
+        "max_abs_auroc": 0.01,
+        "max_abs_macro_f1": 0.02
+      },
+      "val_min_group": 10
+    },
+    "a6": {
+      "a5_replicates": "data/processed/a5/decomposition_replicates.parquet",
+      "a5_seed_table": "results/a5/seed_variability_lodo.csv",
+      "alpha": 0.05,
+      "chunk": 125,
+      "control": {
+        "alphas": {
+          "log10_max": 3,
+          "log10_min": -3,
+          "n": 13
+        },
+        "embeddings": "data/processed/embeddings/bertimbau_base/L0.npy",
+        "embeddings_index": "data/processed/embeddings/bertimbau_base/L0_index.parquet",
+        "primary": "bert",
+        "sensitivity": [
+          "tfidf"
+        ]
+      },
+      "descriptive_methods": [
+        "adv",
+        "dro"
+      ],
+      "erm_seeds": [
+        "erm",
+        "erm_r1",
+        "erm_r2"
+      ],
+      "family_size": 4,
+      "hypotheses": {
+        "h8a": {
+          "sesoi": 0.03
+        },
+        "h8b": {
+          "sesoi": 0.03
+        }
+      },
+      "methods": [
+        "rw",
+        "poe"
+      ],
+      "min_per_class": 50,
+      "n_boot": 2000,
+      "n_jobs": 4,
+      "predictions": "data/processed/a5/predictions.parquet",
+      "rule": "K2",
+      "rule_sensitivity": "K1"
+    },
+    "a8": {
+      "a7_draws": "data/processed/a7/draws.parquet",
+      "adapt": {
+        "batch_size": 8,
+        "k": [
+          20,
+          50
+        ],
+        "lr": 2e-05,
+        "n_draws": 10,
+        "n_eval": 3000,
+        "steps": 60
+      },
+      "alpha": 0.05,
+      "chunk": 125,
+      "draws_per_boot": 10,
+      "encoders": {
+        "albertina_100m": {
+          "hf_id": "PORTULAN/albertina-100m-portuguese-ptbr-encoder",
+          "revision": "d2a39d3d82408cc2a2618beb57a4fe908ee44b27",
+          "use_safetensors": true,
+          "weights_sha256": "9d0d08f1027ebbceeade46bf5e6e9ed8f0635e569a1c7e49f2fa3893d43a6b2f"
+        },
+        "bertimbau_base": {
+          "hf_id": "neuralmind/bert-base-portuguese-cased",
+          "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+          "use_safetensors": false,
+          "weights_sha256": "cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955"
+        },
+        "bertimbau_large": {
+          "gradient_checkpointing": true,
+          "hf_id": "neuralmind/bert-large-portuguese-cased",
+          "revision": "aa302f6ea73b759f7df9cad58bd272127b67ec28",
+          "use_safetensors": false,
+          "weights_sha256": "48f211712fdad2263e35c368b0ec79ad635c2df0acb275152e0f7cbd165bb7ca"
+        },
+        "crawlpt_base": {
+          "hf_id": "eduagarcia/RoBERTaCrawlPT-base",
+          "revision": "e15643ed1997d137ec35dba7f40b0b67f358ab2d",
+          "use_safetensors": true,
+          "weights_sha256": "f1c94871146df8d9050419a32dbcac3271b362ab1ae78ba8155b45047da17c44"
+        },
+        "xlmr_base": {
+          "hf_id": "FacebookAI/xlm-roberta-base",
+          "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+          "use_safetensors": true,
+          "weights_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb"
+        }
+      },
+      "family_size": 5,
+      "folds": [
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300",
+        "selau_pfn"
+      ],
+      "gpu_src": "data/external/a8_gpu",
+      "hypotheses": {
+        "h10a": {
+          "sesoi": 0.02
+        },
+        "h10b": {
+          "sesoi": 0.02
+        },
+        "h10c": {
+          "sesoi": 0.02
+        },
+        "h11": {
+          "sesoi": 0.02
+        }
+      },
+      "k_grid": [
+        10,
+        20,
+        50
+      ],
+      "k_main": 20,
+      "linear": {
+        "detectors": {
+          "bert": {
+            "c_grid": [
+              0.01,
+              0.1,
+              1.0
+            ],
+            "erm": "data/processed/encoders/bertimbau_base/predictions/e2.parquet"
+          },
+          "tfidf": {
+            "c_grid": [
+              0.25,
+              1.0,
+              4.0
+            ],
+            "erm": "data/processed/predictions/e2.parquet",
+            "features": "word12"
+          }
+        },
+        "smoothing": 1.0
+      },
+      "matrix": {
+        "adapt_replicate": 1,
+        "encoders": [
+          "bertimbau_base",
+          "xlmr_base",
+          "crawlpt_base"
+        ],
+        "erm_from_a5": [
+          "bertimbau_base"
+        ],
+        "optional_encoders": [
+          "albertina_100m",
+          "bertimbau_large"
+        ],
+        "replicates": [
+          1,
+          2
+        ]
+      },
+      "n_boot": 2000,
+      "n_jobs": 4,
+      "n_point_draws": 1000
+    },
+    "seed": 20261130
+  },
+  "stage": "a8-analysis:confirmatory",
+  "started_utc": "2026-12-30T17:14:20+00:00",
+  "status": "ok"
+}
