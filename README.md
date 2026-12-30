@@ -29,6 +29,7 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **Adendo A5: mitigação do atalho durante o treino** — pré-registro [projeto/preregistro_A5.md](projeto/preregistro_A5.md); GPU ([kaggle/README.md](kaggle/README.md)); reponderação e PoE são mitigações efetivas (H7a e H7b suportadas), adversário de fonte e Group DRO refutados ([achados](achados/2026-12-28_A5_mitigacao_treino.md))
 - [x] **Adendo A6: mitigação no treino + poucos rótulos no limiar** — pré-registro [projeto/preregistro_A6.md](projeto/preregistro_A6.md); só CPU; H8a (a mitigação acrescenta aos rótulos) inconclusiva, com direção positiva; H8b (o detector acrescenta aos rótulos) refutada: com 50 rótulos, treinar só neles rende mais ([achados](achados/2026-12-29_A6_mitigacao_mais_rotulos.md))
 - [x] **Adendo A7: detector mitigado e rótulos locais juntos** — pré-registro [projeto/preregistro_A7.md](projeto/preregistro_A7.md); só CPU; com 50 rótulos, o escore do detector não acrescenta a quem treina neles (H9a refutada) e a mitigação deixa de importar (H9c refutada); treinar sobre os dois supera só ajustar o limiar (H9b suportada) ([achados](achados/2026-12-29_A7_mitigado_e_rotulos_juntos.md))
+- [ ] **Adendo A8: a soma de escores em detectores novos** — pré-registro [projeto/preregistro_A8.md](projeto/preregistro_A8.md); parte L (lineares, CPU) e parte G (sementes novas do BERTimbau, XLM-R e RoBERTaCrawlPT; GPU no Kaggle ou no Colab, ver [kaggle/README.md](kaggle/README.md))
 - [ ] E3, E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir
@@ -85,6 +86,12 @@ python -m provbias a6-combine                                  # H8a, H8b, leitu
 # Adendo A7 (detector mitigado e rótulos locais juntos; CPU, ≈27 min)
 python -m provbias a7-joint                                    # H9a–H9c, leituras R1–R7, S1–S5, N1
 python -m provbias.exploratory.a7_ceiling                      # exploratório: controle positivo e soma simples
+
+# Adendo A8 (soma de escores em detectores novos)
+python -m provbias.exploratory.a8_reach                        # alcance do desenho, calculado antes do congelamento
+python -m provbias a8-linear                                   # parte L (CPU): H10a–H10c em detectores lineares
+python kaggle/make_notebooks.py                                # notebooks da parte G -> dist/a8_{kaggle,colab}.ipynb
+python -m provbias a8-analysis --src data/external/a8_gpu      # parte G: H10a–H10c, H11, leituras R1–R8
 ```
 
 Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`

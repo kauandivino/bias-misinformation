@@ -351,3 +351,46 @@ a7:
     h9a: {sesoi: 0.03}
     h9b: {sesoi: 0.03}
     h9c: {sesoi: 0.03}
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A8 — confirmação da soma de escores com poucos rótulos, em detectores novos
+# (projeto/preregistro_A8.md). Parte L: detectores lineares (CPU). Parte G: sementes novas do BERTimbau e
+# outros modelos pré-treinados (GPU, Kaggle/Colab; receita de treino = a3.finetune e a5.methods).
+# Congelado junto com projeto/preregistro_A8.yaml.
+# ------------------------------------------------------------------------------------------------
+a8:
+  a7_draws: data/processed/a7/draws.parquet   # só a verificação V2
+  folds: [covid19br, fakebr, fakewhatsapp_br, llm4br300, selau_pfn]   # fontes elegíveis (= A4–A7)
+  k_grid: [10, 20, 50]
+  k_main: 20                       # decisões; único k em que o A7 viu a soma superar os DOIS sinais
+  n_point_draws: 1000              # os mesmos sorteios pontuais do A4–A7
+  n_boot: 2000
+  draws_per_boot: 10               # sorteios por réplica (o alvo é a média sobre sorteios); 1 = sensibilidade S3
+  alpha: 0.05
+  family_size: 5                   # Bonferroni: soma e mitigação (L e G) e representação (G) -> IC de 99%
+  n_jobs: 4
+  chunk: 125
+  hypotheses:                      # 0,02 = ganho de 30 rótulos em vez de 20, na curva "só os rótulos" do A7
+    h10a: {sesoi: 0.02}            # soma(PoE) − só os rótulos
+    h10b: {sesoi: 0.02}            # soma(PoE) − detector PoE com o limiar ajustado
+    h10c: {sesoi: 0.02}            # soma(PoE) − soma(ERM)
+    h11: {sesoi: 0.02}             # treino nos rótulos sobre a representação do PoE − sobre o encoder congelado (só G)
+  linear:
+    smoothing: 1.0                 # = a5.methods.poe
+    detectors:                     # mesma representação e mesma grade de C do detector ERM já gravado
+      tfidf: {features: word12, c_grid: [0.25, 1.0, 4.0], erm: data/processed/predictions/e2.parquet}
+      bert: {c_grid: [0.01, 0.1, 1.0], erm: data/processed/encoders/bertimbau_base/predictions/e2.parquet}
+  gpu_src: data/external/a8_gpu
+  matrix:                          # ordem de execução = prioridade (a8.common.jobs)
+    encoders: [bertimbau_base, xlmr_base, crawlpt_base]
+    erm_from_a5: [bertimbau_base]  # ERM r1 e r2 já existem no A5
+    replicates: [1, 2]             # sementes NOVAS (o A7 usou o PoE r0)
+    adapt_replicate: 1             # réplica com ajuste fino continuado (R7) e única dos encoders opcionais
+    optional_encoders: [albertina_100m, bertimbau_large]   # só leitura (R8)
+  adapt: {k: [20, 50], n_draws: 10, n_eval: 3000, lr: 2.0e-5, steps: 60, batch_size: 8}
+  encoders:                        # revisão e pesos fixados (SHA-256 do arquivo de pesos)
+    bertimbau_base: {hf_id: neuralmind/bert-base-portuguese-cased, revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa, use_safetensors: false, weights_sha256: cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955}   # = A1/A3/A5
+    xlmr_base: {hf_id: FacebookAI/xlm-roberta-base, revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089, use_safetensors: true, weights_sha256: 6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb}   # multilíngue
+    crawlpt_base: {hf_id: eduagarcia/RoBERTaCrawlPT-base, revision: e15643ed1997d137ec35dba7f40b0b67f358ab2d, use_safetensors: true, weights_sha256: f1c94871146df8d9050419a32dbcac3271b362ab1ae78ba8155b45047da17c44}   # português, outra arquitetura e outro corpus
+    albertina_100m: {hf_id: PORTULAN/albertina-100m-portuguese-ptbr-encoder, revision: d2a39d3d82408cc2a2618beb57a4fe908ee44b27, use_safetensors: true, weights_sha256: 9d0d08f1027ebbceeade46bf5e6e9ed8f0635e569a1c7e49f2fa3893d43a6b2f}   # DeBERTa, PT-BR
+    bertimbau_large: {hf_id: neuralmind/bert-large-portuguese-cased, revision: aa302f6ea73b759f7df9cad58bd272127b67ec28, use_safetensors: false, weights_sha256: 48f211712fdad2263e35c368b0ec79ad635c2df0acb275152e0f7cbd165bb7ca, gradient_checkpointing: true}   # checkpointing: cabe numa T4

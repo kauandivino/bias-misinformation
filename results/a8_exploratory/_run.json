@@ -1,0 +1,40 @@
+{
+  "duration_s": 145.11,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-30T01:07:24+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "a93679f75edbf2735ff61d5c412cc847904132c7",
+    "dirty": true
+  },
+  "git_dirty_at_end": true,
+  "inputs": {
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06"
+  },
+  "notes": {},
+  "outputs": {
+    "results/a8_exploratory/reach.csv": "81005fe55197d5f1d39b8e8c21bcec6f44645531f7cb3ec21f63d47ab4b712f1",
+    "results/a8_exploratory/reach.md": "5d724747b7353480d804216f88a14da4dc0329fd744704a1215527aa7f621e16"
+  },
+  "params": {
+    "draws": 10,
+    "replicas": 240
+  },
+  "stage": "a8_reach:exploratory",
+  "started_utc": "2026-12-30T01:04:59+00:00",
+  "status": "ok"
+}

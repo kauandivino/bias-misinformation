@@ -394,6 +394,50 @@ def _cmd_a7(args, paths: Paths) -> None:
     log.info("A7 %s (%s): %s", args.cmd, mode, notes.get("decisions", ""))
 
 
+def _cmd_a8(args, paths: Paths) -> None:
+    """Adendo A8 (soma de escores em detectores novos): a8-linear (CPU) | a8-gpu (GPU) | a8-analysis (CPU)."""
+    from pathlib import Path
+
+    from provbias.a8.common import addendum_file, artifacts, check_bundle, require_frozen_a8, results_root
+
+    params = load_params(paths)
+    mode = require_frozen_a8(paths, params, args.cmd, allow_exploratory=args.exploratory)
+    used = {"seed": params["seed"], **{k: params[k] for k in ("a8", "a6", "a5", "a4")}, "a3_finetune": params["a3"]["finetune"]}
+    base = [paths.corpus, paths.splits, addendum_file(paths)]
+    if args.cmd == "a8-gpu":
+        from provbias.a8.gpu import run_gpu
+
+        out = Path(args.out)
+        with RunManifest(paths.root, f"{args.cmd}:{mode}", out / f"_run_{args.worker}.json", params=used, inputs=base) as rm:
+            notes = run_gpu(paths, params, out, tier=args.tier, max_hours=args.max_hours, only=args.only, exploratory=args.exploratory,
+                            worker=args.worker, limit=args.limit)
+            for k, v in notes.items():
+                rm.note(k, v)
+        log.info("A8 %s: concluídas %d, puladas %d, com outro processo %d, falharam %d, faltam %d", args.worker, len(notes["done"]),
+                 len(notes["skipped"]), len(notes["taken_by_other"]), len(notes["failed"]), len(notes["remaining"]))
+        if notes["failed"]:
+            sys.exit(2)
+        return
+    from provbias.a8.run import run_analysis, run_linear
+
+    part = "l" if args.cmd == "a8-linear" else "g"
+    out, src = results_root(paths, part), []
+    if mode == "exploratory":
+        params = {**params, "_a8_out": str(out.parent / "exploratory")}
+        out = out.parent / "exploratory" / part
+    if part == "g":
+        src = sorted(Path(args.src).glob("jobs/*/job.json"))
+        if mode == "confirmatory":
+            check_bundle(paths, Path(args.src))
+    with RunManifest(paths.root, f"{args.cmd}:{mode}", out / "_run.json", params=used,
+                     inputs=[*base, *artifacts(paths, params).values(), *src]) as rm:
+        outputs, notes = run_linear(paths, params) if part == "l" else run_analysis(paths, params, Path(args.src))
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+    log.info("A8 %s (%s): %s", args.cmd, mode, notes.get("conclusion", ""))
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -516,6 +560,23 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
     s.set_defaults(func=_cmd_a7)
 
+    s = sub.add_parser("a8-linear", help="Adendo A8, parte L: soma de escores em detectores lineares (CPU; exige preregistro_A8.yaml)")
+    s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
+    s.set_defaults(func=_cmd_a8)
+    s = sub.add_parser("a8-gpu", help="Adendo A8, parte G: detectores novos na GPU (Kaggle/Colab); retomável, 1 processo por GPU")
+    s.add_argument("--out", required=True, help="diretório das saídas")
+    s.add_argument("--tier", default="nucleo", choices=["nucleo", "opcional", "tudo"], help="parte da matriz pré-registrada")
+    s.add_argument("--max-hours", type=float, default=11.0, help="não inicia tarefa que estoure este orçamento")
+    s.add_argument("--only", nargs="*", help="ids de tarefas (padrão: todas do nível)")
+    s.add_argument("--worker", default="w0", help="nome deste processo (reservas em <out>/claims)")
+    s.add_argument("--limit", type=int, help="itens por parte, para testar o ambiente (só com --exploratory)")
+    s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
+    s.set_defaults(func=_cmd_a8)
+    s = sub.add_parser("a8-analysis", help="Adendo A8, parte G: verificação, decisões e leituras (CPU)")
+    s.add_argument("--src", required=True, help="diretório baixado da GPU (contém jobs/)")
+    s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
+    s.set_defaults(func=_cmd_a8)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
     ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
@@ -524,6 +585,7 @@ def build_parser() -> argparse.ArgumentParser:
     ph.add_argument("--a5", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A5")
     ph.add_argument("--a6", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A6")
     ph.add_argument("--a7", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A7")
+    ph.add_argument("--a8", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A8")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -589,6 +651,16 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
 
         print("artifacts_sha256:")
         for name, f in a7_artifacts(paths, load_params(paths)).items():
+            print(f"  {name}: {sha256_file(f)}")
+    if getattr(args, "a8", False):
+        from provbias.a3.common import CONTENT_KEYS, content_sha256
+        from provbias.a8.common import artifacts as a8_artifacts
+
+        print("content_sha256:")
+        for n, k in CONTENT_KEYS.items():
+            print(f"  {n}: {content_sha256(paths.processed / n, k)}")
+        print("artifacts_sha256:")
+        for name, f in a8_artifacts(paths, load_params(paths)).items():
             print(f"  {name}: {sha256_file(f)}")
     if args.a2:
         from provbias.e4.common import artifacts

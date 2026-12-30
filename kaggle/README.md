@@ -99,3 +99,44 @@ a segunda sessão retoma de onde parou).
    para `data/external/a5_kaggle/` nesta máquina. Daí eu rodo `a5-analysis`.
 
 As regras de "O que NÃO fazer" acima valem igualmente.
+
+---
+
+# Adendo A8 no Kaggle e no Colab — detectores novos
+
+Treina os detectores da parte G ([projeto/preregistro_A8.md](../projeto/preregistro_A8.md)): BERTimbau com
+sementes novas, XLM-R e RoBERTaCrawlPT. São **53 tarefas** (3 embeddings e 50 ajustes), ≈ 15 h de GPU T4. Os
+opcionais (Albertina 100M e BERTimbau-large) somam 12 tarefas e ≈ 7 h.
+
+**Os notebooks são autossuficientes:** levam o código congelado embutido. Não há pacote para enviar nem
+código para colar. Gere-os uma vez, no commit congelado e com a árvore limpa:
+
+```bash
+python kaggle/make_notebooks.py     # gera dist/a8_kaggle.ipynb e dist/a8_colab.ipynb (só código; sem dados)
+```
+
+| | Kaggle (recomendado) | Colab |
+|---|---|---|
+| Arquivo | `dist/a8_kaggle.ipynb` | `dist/a8_colab.ipynb` |
+| GPU | T4 ×2 (não a P100) | T4 |
+| Tempo do núcleo | ≈ 8 h, uma sessão | ≈ 15 h, duas ou mais sessões |
+| Onde salva | dataset privado `provbias-a8-saidas` no Hugging Face (segredo `HF_TOKEN`) | `MyDrive/provbias_a8` |
+
+**Kaggle.** *Create → New Notebook → File → Import Notebook* e envie o arquivo. Em *Settings*: **GPU T4 ×2** e
+**Internet On**. Em *Add-ons → Secrets*: marque `HF_TOKEN`. Depois, *Save Version → Save & Run All (Commit)*.
+
+**Colab.** *Arquivo → Fazer upload de notebook*. Em *Ambiente de execução → Alterar o tipo*: **GPU T4**.
+Depois, *Executar tudo* e autorize o Drive.
+
+**Se a sessão cair,** rode tudo de novo: o que já foi salvo é pulado. Antes do treino longo, os notebooks
+conferem o corpus reconstruído com o congelado e fazem um teste de poucos minutos na GPU.
+
+**A primeira célula tem as únicas opções que podem mudar:**
+- `NIVEL`: `"nucleo"` primeiro. Só com o núcleo completo use `"opcional"`.
+- `DIVIDIR`: `True` nas **duas** plataformas reparte a matriz (2/3 no Kaggle, 1/3 no Colab), para rodar as
+  duas ao mesmo tempo. Junte depois as duas pastas `jobs/`.
+
+**Trazer as saídas:** coloque `bundle.json` e `jobs/` em `data/external/a8_gpu/`. A análise (`a8-analysis`)
+só roda com as 53 tarefas do núcleo completas.
+
+As regras de "O que NÃO fazer" acima valem igualmente.
