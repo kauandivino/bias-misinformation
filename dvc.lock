@@ -6508,3 +6508,138 @@ stages:
       md5: 8c463a5e1d0a3d341719372da4b228ea.dir
       size: 219746
       nfiles: 30
+  a9_data:
+    cmd: python -m provbias a9-data
+    deps:
+    - path: configs/sources_a9.yaml
+      hash: md5
+      md5: fc5eebca53640f6e6f6b0bb244f8ec4e
+      size: 2169
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: src/provbias/a9/common.py
+      hash: md5
+      md5: 1ab4ae504335160653c3545a6784e8c1
+      size: 6004
+    - path: src/provbias/a9/data.py
+      hash: md5
+      md5: ecfefcf93f45fdccee2b129fdc01a46b
+      size: 11889
+    - path: src/provbias/audit/duplicates.py
+      hash: md5
+      md5: 1205abcedcb901ebe2df6df0af631acb
+      size: 7089
+    - path: src/provbias/splits/build.py
+      hash: md5
+      md5: 616e397fd3bb1e8c29a380ea023c6729
+      size: 10067
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    params:
+      params.yaml:
+        audit:
+          min_tokens: 5
+          prefix_tokens: 20
+          near_dup:
+            char_ngram: 5
+            num_perm: 128
+            seed: 3
+            lsh_threshold: 0.5
+            report_thresholds:
+            - 0.5
+            - 0.6
+            - 0.7
+            - 0.8
+            - 0.9
+            cluster_threshold: 0.7
+          policies:
+            drop_too_short: true
+            drop_exact_dup_within_source: true
+            drop_exact_label_conflicts: true
+          fakenewsbr_reported:
+            selau_pfn:
+              fake: 20364
+              'true': 2717
+            fakebr:
+              fake: 7180
+              'true': 7179
+            fakewhatsapp_br:
+              fake: 3055
+              'true': 3328
+            covid19br:
+              fake: 1723
+              'true': 2554
+            mumin_pt:
+              fake: 2680
+              'true': 126
+            llm4br300:
+              fake: 148
+              'true': 151
+          original_reported:
+            fakebr:
+              fake: 3600
+              'true': 3600
+              ref: Monteiro et al. 2018
+            covid19br:
+              fake: 865
+              'true': 1178
+              ref: Martins et al. 2021
+            fakewhatsapp_br:
+              fake: 2193
+              'true': 3091
+              ref: Cabral et al. 2021
+            llm4br300:
+              fake: 148
+              'true': 152
+              ref: Gôlo et al. 2024
+        seed: 20261130
+        splits:
+          n_folds: 5
+          val_fraction: 0.1
+          min_per_class_intrasource: 30
+          platform_groups:
+            news_article:
+            - fakebr
+            whatsapp_message:
+            - covid19br
+            - fakewhatsapp_br
+            factcheck_claim:
+            - mumin_pt
+            - selau_pfn
+          lopo_always_train:
+          - llm4br300
+          within_platform_pairs:
+          - - covid19br
+            - fakewhatsapp_br
+          - - fakewhatsapp_br
+            - covid19br
+          - - mumin_pt
+            - selau_pfn
+          - - selau_pfn
+            - mumin_pt
+          temporal:
+            sources:
+            - selau_pfn
+            - fakebr
+            - fakewhatsapp_br
+            test_quantile: 0.7
+            min_date_coverage: 0.8
+    outs:
+    - path: data/processed/a9/corpus.parquet
+      hash: md5
+      md5: 4a9b55224710447b2cb65b2d73f6a897
+      size: 38934007
+    - path: data/processed/a9/splits.parquet
+      hash: md5
+      md5: 805c12db4d71fc765276be1f5aad6819
+      size: 383011
+    - path: results/a9/data
+      hash: md5
+      md5: 89bef2faf74b58a5a8f3423d2cebe4ff.dir
+      size: 6656
+      nfiles: 5

@@ -1,0 +1,33 @@
+# Fontes NOVAS do adendo A9 (nenhuma entrou no treino, na escolha de métodos ou nas análises do A1 ao A8).
+# Registro separado de configs/sources.yaml, para não alterar o estágio `acquire` já congelado. Mesmas regras: URL
+# imutável, arquivos em data/external/a9_raw, SHA-256 no lock (sources_a9.lock.json), textos nunca redistribuídos. Escolha e exclusões: ADR 0010.
+sources:
+  whavax:
+    display_name: WhaVax
+    citation: "WhaVax: An Expert-Annotated Dataset and Benchmark for Health Misinformation Detection (Zenodo 18190030)"
+    homepage: https://zenodo.org/records/18190030
+    license: CC-BY-4.0
+    files:
+      - {name: dataset, url: "https://zenodo.org/api/records/18190030/files/WhaVax_dataset.csv/content", dest: whavax/WhaVax_dataset.csv, kind: file}
+  faketweet_br:
+    display_name: FakeTweet.Br
+    citation: "Cordeiro & Pinheiro (2019), STIL"
+    homepage: https://github.com/prc992/FakeTweet.Br
+    license: "não declarada no repositório"
+    files:
+      - {name: train, url: "https://raw.githubusercontent.com/prc992/FakeTweet.Br/6c349a0cd69dc381625b7fc456b8049c977f6c5d/FakeTweetBr.csv", dest: faketweet_br/FakeTweetBr.csv, kind: file}
+      - {name: test, url: "https://raw.githubusercontent.com/prc992/FakeTweet.Br/6c349a0cd69dc381625b7fc456b8049c977f6c5d/FakeTweetBr-Test.csv", dest: faketweet_br/FakeTweetBr-Test.csv, kind: file}
+  faketrue_br:
+    display_name: FakeTrue.Br
+    citation: "Chavarro et al. (2023), ERBD"
+    homepage: https://github.com/jpchav98/FakeTrue.Br
+    license: "não declarada no repositório"
+    files:
+      - {name: corpus, url: "https://raw.githubusercontent.com/jpchav98/FakeTrue.Br/37cdd5f2ac697a7cd3d678373f29a9d731a13e02/FakeTrueBr_corpus.csv", dest: faketrue_br/FakeTrueBr_corpus.csv, kind: file}
+  brace_br:
+    display_name: BRACE.br v1.1.1
+    citation: "Mota (2026), Zenodo 24019899"
+    homepage: https://doi.org/10.5281/zenodo.24019899
+    license: "CC-BY-4.0 (registro); verdadeiras: Agência Brasil, CC BY 3.0 BR"
+    files:
+      - {name: corpus, url: "https://zenodo.org/api/records/24019899/files/brace_br_v1.1.1.jsonl.gz/content", dest: brace_br/brace_br_v1.1.1.jsonl.gz, kind: file}

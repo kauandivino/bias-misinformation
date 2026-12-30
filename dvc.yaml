@@ -577,3 +577,95 @@ stages:
       - data/processed/a8/g
       - results/a8/g:
           cache: false
+
+  # --- Adendo A9 (fontes nunca usadas) ------------------------------------------------------------
+  a9_data:
+    cmd: python -m provbias a9-data
+    deps:
+      - data/processed/corpus.parquet
+      - configs/sources_a9.yaml
+      - src/provbias/a9/data.py
+      - src/provbias/a9/common.py
+      - src/provbias/audit/duplicates.py
+      - src/provbias/splits/build.py
+      - src/provbias/text
+    params:
+      - seed
+      - audit
+      - splits
+    outs:
+      - data/processed/a9/corpus.parquet
+      - data/processed/a9/splits.parquet
+      - results/a9/data:
+          cache: false
+
+  a9_embed:
+    cmd: python -m provbias a9-embed
+    deps:
+      - data/processed/a9/corpus.parquet
+      - projeto/preregistro_A9.yaml
+      - src/provbias/a9/linear.py
+      - src/provbias/encoders/embed.py
+    params:
+      - encoders.bertimbau_base
+    outs:
+      - data/processed/a9/embeddings
+      - results/a9/embed:
+          cache: false
+
+  a9_linear:
+    cmd: python -m provbias a9-linear
+    deps:
+      - data/processed/a9/corpus.parquet
+      - data/processed/a9/splits.parquet
+      - data/processed/a9/embeddings
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/a8/l
+      - data/processed/embeddings/bertimbau_base/L0.npy
+      - data/processed/embeddings/bertimbau_base/L0_index.parquet
+      - projeto/preregistro_A9.yaml
+      - src/provbias/a9
+      - src/provbias/a8
+      - src/provbias/a7
+      - src/provbias/a6
+      - src/provbias/a4
+      - src/provbias/models
+      - src/provbias/encoders
+      - src/provbias/eval
+      - src/provbias/utils
+    params:
+      - seed
+      - a9
+      - a6
+    outs:
+      - data/processed/a9/l
+      - results/a9/l:
+          cache: false
+
+  a9_analysis:
+    cmd: python -m provbias a9-analysis --src data/external/a9_gpu
+    deps:
+      - data/external/a9_gpu
+      - data/processed/a9/corpus.parquet
+      - data/processed/a9/splits.parquet
+      - data/processed/a9/embeddings
+      - data/processed/embeddings/bertimbau_base/L0.npy
+      - data/processed/embeddings/bertimbau_base/L0_index.parquet
+      - projeto/preregistro_A9.yaml
+      - src/provbias/a9
+      - src/provbias/a8
+      - src/provbias/a7
+      - src/provbias/a6
+      - src/provbias/a4
+      - src/provbias/eval
+      - src/provbias/utils
+    params:
+      - seed
+      - a9
+      - a6
+      - a8.encoders
+    outs:
+      - data/processed/a9/g
+      - results/a9/g:
+          cache: false

@@ -140,3 +140,27 @@ conferem o corpus reconstruído com o congelado e fazem um teste de poucos minut
 só roda com as 53 tarefas do núcleo completas.
 
 As regras de "O que NÃO fazer" acima valem igualmente.
+
+---
+
+# Adendo A9 no Colab e no Kaggle — fontes nunca usadas
+
+Treina os detectores da parte G ([projeto/preregistro_A9.md](../projeto/preregistro_A9.md)): BERTimbau, XLM-R e
+RoBERTaCrawlPT em todas as fontes antigas, com e sem PoE, 3 sementes. São **21 tarefas** (3 embeddings e 18
+treinos), ≈ 5 h de treino numa L4. Como no A8, os notebooks são autossuficientes:
+
+```bash
+python kaggle/make_notebooks_a9.py  # gera dist/a9_colab.ipynb e dist/a9_kaggle.ipynb (só código; sem dados)
+```
+
+| | Colab | Kaggle |
+|---|---|---|
+| Arquivo | `dist/a9_colab.ipynb` | `dist/a9_kaggle.ipynb` |
+| GPU | L4 (T4 e A100 também servem) | T4 ×2 (não a P100) |
+| Onde salva | `MyDrive/provbias_a9` | dataset privado `provbias-a9-saidas` no Hugging Face (segredo `HF_TOKEN`) |
+
+Use **uma** das duas plataformas. Os passos de importação são os do A8. Se a sessão cair, rode tudo de novo: o que
+já foi salvo é pulado.
+
+**Trazer as saídas:** coloque `bundle.json` e `jobs/` (ou o zip) em `data/external/a9_gpu/`. A análise
+(`a9-analysis`) só roda com as 21 tarefas completas.

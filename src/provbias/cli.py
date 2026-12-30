@@ -438,6 +438,72 @@ def _cmd_a8(args, paths: Paths) -> None:
     log.info("A8 %s (%s): %s", args.cmd, mode, notes.get("conclusion", ""))
 
 
+def _cmd_a9(args, paths: Paths) -> None:
+    """Adendo A9 (soma de escores em fontes nunca usadas): a9-data | a9-embed | a9-linear (CPU) | a9-gpu (GPU) | a9-analysis (CPU)."""
+    from pathlib import Path
+
+    from provbias.a9.common import (
+        a9_paths,
+        addendum_file,
+        artifacts,
+        check_bundle,
+        processed_root,
+        require_frozen_a9,
+        results_root,
+    )
+
+    params, p9 = load_params(paths), a9_paths(paths)
+    used = {"seed": params["seed"], "a9": params["a9"], "a6_control": params["a6"]["control"], "a8_encoders": params["a8"]["encoders"],
+            "a5_methods": params["a5"]["methods"], "a3_finetune": params["a3"]["finetune"]}
+    if args.cmd == "a9-data":                                   # sem portão: só textos, rótulos e divisão; nenhum modelo
+        from provbias.a9.data import run_data
+
+        with RunManifest(paths.root, args.cmd, results_root(paths, "data") / "_run.json",
+                         params={k: params[k] for k in ("seed", "audit", "splits")}, inputs=[paths.corpus, p9.sources_yaml]) as rm:
+            outputs, notes = run_data(paths, params)
+            rm.add_outputs(outputs)
+            for k, v in notes.items():
+                rm.note(k, v)
+        return
+    mode = require_frozen_a9(paths, params, args.cmd, allow_exploratory=args.exploratory)
+    base = [p9.corpus, p9.splits, addendum_file(paths)]
+    if args.cmd == "a9-gpu":
+        from provbias.a9.gpu import run_gpu
+
+        out = Path(args.out)
+        with RunManifest(paths.root, f"{args.cmd}:{mode}", out / f"_run_{args.worker}.json", params=used, inputs=base) as rm:
+            notes = run_gpu(paths, params, out, max_hours=args.max_hours, only=args.only, exploratory=args.exploratory, worker=args.worker,
+                            limit=args.limit)
+            for k, v in notes.items():
+                rm.note(k, v)
+        log.info("A9 %s: concluídas %d, puladas %d, com outro processo %d, falharam %d, faltam %d", args.worker, len(notes["done"]),
+                 len(notes["skipped"]), len(notes["taken_by_other"]), len(notes["failed"]), len(notes["remaining"]))
+        if notes["failed"]:
+            sys.exit(2)
+        return
+    from provbias.a9.linear import run_embed
+    from provbias.a9.run import run_analysis, run_linear
+
+    part = {"a9-embed": "embed", "a9-linear": "l", "a9-analysis": "g"}[args.cmd]
+    out, src = results_root(paths, part), []
+    if mode == "exploratory":
+        params = {**params, "_a9_out": str(out.parent / "exploratory")}
+        out = out.parent / "exploratory" / part
+    if part == "g":
+        src = sorted(Path(args.src).glob("jobs/*/job.json"))
+        if mode == "confirmatory":
+            check_bundle(paths, Path(args.src))
+    if part != "embed":
+        src += [processed_root(paths) / "embeddings" / n for n in ("L0.npy", "L0_index.parquet")]
+    with RunManifest(paths.root, f"{args.cmd}:{mode}", out / "_run.json", params=used, inputs=[*base, *artifacts(paths, params).values(), *src]) as rm:
+        outputs, notes = {"embed": lambda: run_embed(paths, params), "l": lambda: run_linear(paths, params),
+                          "g": lambda: run_analysis(paths, params, Path(args.src))}[part]()
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+    log.info("A9 %s (%s): %s", args.cmd, mode, notes.get("conclusion", ""))
+
+
 def _cmd_study(args, paths: Paths) -> None:
     from provbias.experiments.common import e2_out_dir, results_dir
     from provbias.experiments.gate import require_frozen_preregistration
@@ -577,6 +643,26 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
     s.set_defaults(func=_cmd_a8)
 
+    s = sub.add_parser("a9-data", help="Adendo A9: baixa e audita as fontes novas e monta a divisão (sem modelo; não exige portão)")
+    s.set_defaults(func=_cmd_a9)
+    for name, text in (("a9-embed", "BERTimbau congelado nas fontes novas (CPU; retomável)"),
+                       ("a9-linear", "parte L: soma de escores em fontes novas, detectores lineares (CPU)")):
+        s = sub.add_parser(name, help=f"Adendo A9, {text}; exige preregistro_A9.yaml")
+        s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
+        s.set_defaults(func=_cmd_a9)
+    s = sub.add_parser("a9-gpu", help="Adendo A9, parte G: detectores ajustados na GPU (Kaggle/Colab); retomável, 1 processo por GPU")
+    s.add_argument("--out", required=True, help="diretório das saídas")
+    s.add_argument("--max-hours", type=float, default=11.0, help="não inicia tarefa que estoure este orçamento")
+    s.add_argument("--only", nargs="*", help="ids de tarefas (padrão: todas)")
+    s.add_argument("--worker", default="w0", help="nome deste processo (reservas em <out>/claims)")
+    s.add_argument("--limit", type=int, help="itens por parte, para testar o ambiente (só com --exploratory)")
+    s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
+    s.set_defaults(func=_cmd_a9)
+    s = sub.add_parser("a9-analysis", help="Adendo A9, parte G: verificação, decisões e leituras (CPU)")
+    s.add_argument("--src", required=True, help="diretório baixado da GPU (contém jobs/)")
+    s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
+    s.set_defaults(func=_cmd_a9)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
     ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
@@ -586,6 +672,7 @@ def build_parser() -> argparse.ArgumentParser:
     ph.add_argument("--a6", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A6")
     ph.add_argument("--a7", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A7")
     ph.add_argument("--a8", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A8")
+    ph.add_argument("--a9", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A9")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -661,6 +748,17 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
             print(f"  {n}: {content_sha256(paths.processed / n, k)}")
         print("artifacts_sha256:")
         for name, f in a8_artifacts(paths, load_params(paths)).items():
+            print(f"  {name}: {sha256_file(f)}")
+    if getattr(args, "a9", False):
+        from provbias.a3.common import CONTENT_KEYS, content_sha256
+        from provbias.a9.common import a9_paths
+        from provbias.a9.common import artifacts as a9_artifacts
+
+        p9 = a9_paths(paths)
+        for n, f in (("corpus.parquet", p9.corpus), ("splits.parquet", p9.splits)):
+            print(f"A9 {n}: file {sha256_file(f)} content {content_sha256(f, CONTENT_KEYS[n])}")
+        print("artifacts_sha256:")
+        for name, f in a9_artifacts(paths, load_params(paths)).items():
             print(f"  {name}: {sha256_file(f)}")
     if args.a2:
         from provbias.e4.common import artifacts

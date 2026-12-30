@@ -1,0 +1,37 @@
+{
+  "brace_br/corpus": {
+    "bytes": 10284301,
+    "kind": "file",
+    "locked_utc": "2026-12-30T20:57:13+00:00",
+    "sha256": "1f370c1008cbd5aa06bc8abb3b6b3ebc85431a48108928065663388fb171ad91",
+    "url": "https://zenodo.org/api/records/24019899/files/brace_br_v1.1.1.jsonl.gz/content"
+  },
+  "faketrue_br/corpus": {
+    "bytes": 7741570,
+    "kind": "file",
+    "locked_utc": "2026-12-30T20:57:13+00:00",
+    "sha256": "ead09c28f3a17dd9951a83174b3db02ac419f1267df2a27255789d2bc4b62480",
+    "url": "https://raw.githubusercontent.com/jpchav98/FakeTrue.Br/37cdd5f2ac697a7cd3d678373f29a9d731a13e02/FakeTrueBr_corpus.csv"
+  },
+  "faketweet_br/test": {
+    "bytes": 7334,
+    "kind": "file",
+    "locked_utc": "2026-12-30T20:57:13+00:00",
+    "sha256": "057520d86eb878d4a66f9de19a60b0f3c7e420ae98d52d14de491bf53f899a91",
+    "url": "https://raw.githubusercontent.com/prc992/FakeTweet.Br/6c349a0cd69dc381625b7fc456b8049c977f6c5d/FakeTweetBr-Test.csv"
+  },
+  "faketweet_br/train": {
+    "bytes": 96140,
+    "kind": "file",
+    "locked_utc": "2026-12-30T20:57:13+00:00",
+    "sha256": "ec3224abfa83296229b8a00e29af5444237919c269ab1c7841eb88b327b96883",
+    "url": "https://raw.githubusercontent.com/prc992/FakeTweet.Br/6c349a0cd69dc381625b7fc456b8049c977f6c5d/FakeTweetBr.csv"
+  },
+  "whavax/dataset": {
+    "bytes": 580197,
+    "kind": "file",
+    "locked_utc": "2026-12-30T20:57:13+00:00",
+    "sha256": "5f9e9381551f4244882f9586072d557888d391bb491d6e109a2f78ad7b7f52f1",
+    "url": "https://zenodo.org/api/records/18190030/files/WhaVax_dataset.csv/content"
+  }
+}

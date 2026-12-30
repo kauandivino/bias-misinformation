@@ -394,3 +394,36 @@ a8:
     crawlpt_base: {hf_id: eduagarcia/RoBERTaCrawlPT-base, revision: e15643ed1997d137ec35dba7f40b0b67f358ab2d, use_safetensors: true, weights_sha256: f1c94871146df8d9050419a32dbcac3271b362ab1ae78ba8155b45047da17c44}   # português, outra arquitetura e outro corpus
     albertina_100m: {hf_id: PORTULAN/albertina-100m-portuguese-ptbr-encoder, revision: d2a39d3d82408cc2a2618beb57a4fe908ee44b27, use_safetensors: true, weights_sha256: 9d0d08f1027ebbceeade46bf5e6e9ed8f0635e569a1c7e49f2fa3893d43a6b2f}   # DeBERTa, PT-BR
     bertimbau_large: {hf_id: neuralmind/bert-large-portuguese-cased, revision: aa302f6ea73b759f7df9cad58bd272127b67ec28, use_safetensors: false, weights_sha256: 48f211712fdad2263e35c368b0ec79ad635c2df0acb275152e0f7cbd165bb7ca, gradient_checkpointing: true}   # checkpointing: cabe numa T4
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A9 — a soma de escores em fontes nunca usadas (projeto/preregistro_A9.md). Encoders, receita de treino e
+# classificador local são os do A8/A5/A6 (seções a8.encoders, a3.finetune, a5.methods.poe, a6.control), sem mudança.
+# ------------------------------------------------------------------------------------------------
+a9:
+  groups:                          # como o rótulo se relaciona com a origem do texto DENTRO da fonte nova (R4)
+    same_origin: [whavax, faketweet_br]
+    different_origin: [faketrue_br, brace_br]
+  k_grid: [10, 20, 50]
+  k_main: 20                       # = A8
+  n_point_draws: 1000
+  n_boot: 2000
+  draws_per_boot: 10
+  alpha: 0.05
+  family_size: 4                   # Bonferroni: soma e mitigação, nas partes L e G -> IC de 98,75%
+  n_jobs: 4
+  chunk: 125
+  hypotheses:
+    h12a: {sesoi: 0.02}            # soma(PoE) − só os rótulos (= H10a)
+    h12b: {sesoi: 0.02}            # soma(PoE) − detector PoE com o limiar ajustado (= H10b)
+    h12c: {sesoi: 0.02}            # AUROC do PoE − AUROC do ERM, sem rótulos (= H7a do A5)
+  linear:
+    smoothing: 1.0                 # = a8.linear, a5.methods.poe
+    detectors:
+      tfidf: {features: word12, c_grid: [0.25, 1.0, 4.0]}
+      bert: {c_grid: [0.01, 0.1, 1.0]}
+    check_fold: llm4br300          # V2: refaz um fold já conhecido do LODO e compara com o A8
+    check_predictions: data/processed/a8/l/predictions.parquet
+  gpu_src: data/external/a9_gpu
+  matrix:                          # ordem de execução = prioridade (a9.common.jobs)
+    encoders: [bertimbau_base, xlmr_base, crawlpt_base]
+    replicates: [1, 2, 3]          # 3 sementes: o mesmo detector atende todas as fontes novas

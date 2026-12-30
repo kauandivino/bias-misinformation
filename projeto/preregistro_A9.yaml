@@ -1,0 +1,5 @@
+# Estado máquina-legível do adendo A9 (lido por provbias.a9.common.require_frozen_a9).
+# RASCUNHO: preenchido no commit de congelamento.
+status: draft
+addendum: A9
+studies: [a9-embed, a9-linear, a9-gpu, a9-analysis]
