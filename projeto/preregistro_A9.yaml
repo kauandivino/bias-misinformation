@@ -1,5 +1,27 @@
 # Estado máquina-legível do adendo A9 (lido por provbias.a9.common.require_frozen_a9).
-# RASCUNHO: preenchido no commit de congelamento.
-status: draft
+# CONGELADO: mudanças em projeto/preregistro_A9.md, params.yaml (a9, a8.encoders, a6.control, a5.methods, a3.finetune, audit,
+# splits, seed), no código (src/provbias/a9 e o que ele importa), em configs/sources_a9.* ou nos artefatos abaixo são DESVIOS (§7).
+status: frozen
 addendum: A9
+frozen_utc: "2026-12-30T21:39:10+00:00"
+frozen_commit: c5077d04540f4f37b5885bba2cfdeb56cc202e28   # texto, parâmetros, código, fontes e testes congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-30"
+advisor_review: "revisão formal do texto: pendente"
+prior_knowledge: "nas fontes novas, só contagens, rótulos, tamanhos, datas, sobreposição com o treino e alguns textos (§0.1); nenhum desempenho de modelo"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A5: d8e886e067b037c2afa9a28351ae2d433dbbfa54
+  A6: c62f653a6f4251ad61e74a6d07b840d78f86b9b2
+  A8: f405583549206267fb2bb34433673b3a33b86f0b
 studies: [a9-embed, a9-linear, a9-gpu, a9-analysis]
+corpus_sha256: e1b0f8dfce2cacc0d3e02990118cf42b4eff8cb7a6be8519f453b2fd5db04d96     # data/processed/a9/corpus.parquet
+splits_sha256: 53321988e3b760c52f5d145536e789e9e450482ea3471b833a23760d005c06e3     # data/processed/a9/splits.parquet
+content_sha256:   # conteúdo canônico: é o que vale na GPU, onde os dados são reconstruídos
+  corpus.parquet: e5de7f4baf3d1d88b4a52a4adfb97cb8e3c70e663cacf1deec7b542c80711a36
+  splits.parquet: eb79b9662c331ad4ea7fa74394e1cbee6fd184170e3ceb355b4d0b3ff80a1121
+artifacts_sha256:
+  data/processed/embeddings/bertimbau_base/L0.npy: 66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0
+  data/processed/embeddings/bertimbau_base/L0_index.parquet: 3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45
+  data/processed/a8/l/predictions.parquet: 48762d9237daa417c25cc2ad655b2bdbe19a9a6d8091a1138a8875efc50d507e
+  data/processed/corpus.parquet: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+  data/processed/splits.parquet: 2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210
