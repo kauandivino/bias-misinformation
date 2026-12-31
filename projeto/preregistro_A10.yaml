@@ -1,5 +1,27 @@
 # Estado máquina-legível do adendo A10 (lido por provbias.e3.common.require_frozen_e3).
-status: draft
+# CONGELADO: mudanças em projeto/preregistro_A10.md, params.yaml (e3, encoders.bertimbau_base, seed), no código
+# (src/provbias/e3 e o que ele importa) ou nos artefatos abaixo são DESVIOS (§7).
+status: frozen
 addendum: A10
+study: E3
+frozen_utc: "2026-12-31T08:42:12+00:00"
+frozen_commit: 06245830ca1563b4166b4a1a97676a571b9fe574   # texto, parâmetros, código e testes congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-31"
+advisor_review: "revisão formal do texto: pendente"
+prior_knowledge: "desempenho no texto original e cobertura dos artefatos (§0.1); nenhum desempenho em texto neutralizado"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A9: c5077d04540f4f37b5885bba2cfdeb56cc202e28
 studies: [e3-tfidf, e3-bert, e3-analysis]
-artifacts_sha256: {}
+part_g: "desenho e critérios congelados neste ato (§4.2); o código da GPU será congelado em commit próprio antes de rodar"
+artifacts_sha256:
+  data/processed/corpus.parquet: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+  data/processed/splits.parquet: 2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210
+  data/processed/a9/corpus.parquet: e1b0f8dfce2cacc0d3e02990118cf42b4eff8cb7a6be8519f453b2fd5db04d96
+  data/processed/a9/splits.parquet: 53321988e3b760c52f5d145536e789e9e450482ea3471b833a23760d005c06e3
+  data/processed/e3/texts.parquet: a7be82147c7b313b8bde77cba67bf2612a745fbcab65f980d57ba6ff846140f1
+  data/processed/e3/coverage.parquet: 4b2b99f1a2ba045bc29280c7407d0e00cecb7de30f08da3ddea7a7cbc4664c68
+  data/processed/embeddings/bertimbau_base/L0.npy: 66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0
+  data/processed/embeddings/bertimbau_base/L0_index.parquet: 3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45
+  data/processed/predictions/e2.parquet: 1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5
+  data/processed/encoders/bertimbau_base/predictions/e2.parquet: 5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c
