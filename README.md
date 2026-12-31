@@ -32,7 +32,7 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **Adendo A8: a soma de escores em detectores novos** — pré-registro [projeto/preregistro_A8.md](projeto/preregistro_A8.md); parte L (lineares, CPU) e parte G (sementes novas do BERTimbau, XLM-R e RoBERTaCrawlPT; GPU no Kaggle ou no Colab, ver [kaggle/README.md](kaggle/README.md)); com 20 rótulos, a soma supera só os rótulos e o detector nos três modelos ajustados (soma confirmada; o ganho sobre só os rótulos depende da fonte), e fica inconclusiva nos lineares; H10c e H11 refutadas ([achados L](achados/2026-12-29_A8L_soma_detectores_lineares.md), [achados G](achados/2026-12-30_A8G_soma_detectores_ajustados.md))
 - [x] **Adendo A9: a soma de escores em fontes nunca usadas** — pré-registro [projeto/preregistro_A9.md](projeto/preregistro_A9.md); 4 fontes novas (WhaVax, FakeTweet.Br, FakeTrue.Br e BRACE.br; [ADR 0010](projeto/decisoes/0010-fontes-novas-a9.md)); parte L (lineares, CPU) e parte G (ajuste fino, GPU, ver [kaggle/README.md](kaggle/README.md)); com 20 rótulos, a soma supera o detector (H12b suportada), mas perde para só os rótulos (H12a refutada) nas duas partes; ganho do PoE suportado nos lineares, dependente do BRACE.br, e inconclusivo nos ajustados ([achados L](achados/2026-12-30_A9L_soma_fontes_novas_lineares.md), [achados G](achados/2026-12-31_A9G_soma_fontes_novas_ajustados.md), [panorama geral](achados/2026-12-31_panorama_geral.md))
 - [x] **Adendo A10, parte L: Estudo 3, efeito de cada artefato (CPU)** — pré-registro [projeto/preregistro_A10.md](projeto/preregistro_A10.md); remoção de comprimento, metatexto de checagem, marcas de plataforma e entidades, com placebo de mesma dose ([ADR 0011](projeto/decisoes/0011-neutralizacao-e-placebo.md)); as quatro hipóteses (H4a–H4d) refutadas nos detectores lineares ([achados](achados/2026-12-31_A10L_artefatos_detectores_lineares.md))
-- [ ] Adendo A10, parte G: os mesmos artefatos no BERTimbau ajustado (GPU; desenho congelado, código a fazer)
+- [ ] **Adendo A10, parte G: os mesmos artefatos no BERTimbau ajustado (GPU)** — [projeto/preregistro_A10G.md](projeto/preregistro_A10G.md); código e notebooks prontos, a rodar (ver [kaggle/README.md](kaggle/README.md))
 - [ ] E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir
@@ -111,6 +111,8 @@ OPENBLAS_NUM_THREADS=4 python -m provbias e3-tfidf             # TF-IDF (≈30 m
 python -m provbias e3-bert                                     # BERTimbau congelado (CPU, ≈7 h; retomável)
 python -m provbias e3-analysis                                 # H4a–H4d, leituras R2–R9, controles
 python -m provbias.exploratory.a10_checks                      # conferências feitas depois dos resultados
+python kaggle/make_notebooks_a10.py                            # notebooks da parte G -> dist/a10_{colab,kaggle}.ipynb
+python -m provbias e3g-analysis --src data/external/a10_gpu    # parte G: H4a–H4d no BERTimbau ajustado
 ```
 
 Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`

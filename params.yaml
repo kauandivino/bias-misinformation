@@ -452,3 +452,17 @@ e3:
   min_touched: 30                  # fonte entra na média de trocas só com >= 30 itens tocados
   criteria: {delta_id: 0.03, gap_reduction: 0.0, flip: 0.10, specific: 0.0, specific_gap: 0.0}   # três do pré-projeto (H4) + superar o placebo
   source_id: {features: word12, c_grid: [0.1, 0.3, 1.0], class_map: {mumin_pt: claims, selau_pfn: claims}}   # R8 (= e1)
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A10, parte G — os mesmos artefatos no BERTimbau ajustado (projeto/preregistro_A10G.md). GPU (e3g-gpu) + CPU
+# (e3g-analysis). Textos, critérios, fontes e bootstrap são os da seção e3; a receita de treino é a de a3.finetune.
+# ------------------------------------------------------------------------------------------------
+e3g:
+  encoder: bertimbau_base          # em a8.encoders (revisão e pesos = A1/A3)
+  rg_folds: [0, 1, 2, 3, 4]        # LODO: as fontes de e3.sources
+  a5_src: data/external/a5_kaggle  # réplicas de semente no LODO (r1 e r2)
+  gpu_src: data/external/a10_gpu
+  reproduction_tol: {RG: 0.02, LODO: 0.03}   # V2: |diferença| de macro-F1 médio contra o A3
+  probe_c: 0.01                    # R8: sonda linear de fonte na representação interna
+  weights_check_items: 512         # itens da releitura dos pesos gravados
+  inversion: {encoder: crawlpt_base, replicate: 1, reference_replicates: [1, 2, 3]}   # exploratório (A9, FakeTrue.Br)

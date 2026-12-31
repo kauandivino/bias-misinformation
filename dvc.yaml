@@ -752,3 +752,26 @@ stages:
     outs:
       - results/e3/l:
           cache: false
+
+  # parte G (GPU): as saídas do Colab/Kaggle vão para data/external/a10_gpu antes de rodar este estágio
+  e3g_analysis:
+    cmd: python -m provbias e3g-analysis --src data/external/a10_gpu
+    deps:
+      - data/external/a10_gpu
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/a9/corpus.parquet
+      - data/processed/a9/splits.parquet
+      - data/processed/e3/coverage.parquet
+      - projeto/preregistro_A10G.yaml
+      - src/provbias/e3g
+      - src/provbias/e3
+      - src/provbias/eval
+      - src/provbias/utils
+    params:
+      - seed
+      - e3
+      - e3g
+    outs:
+      - results/e3/g:
+          cache: false

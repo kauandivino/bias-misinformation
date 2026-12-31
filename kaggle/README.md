@@ -164,3 +164,36 @@ já foi salvo é pulado.
 
 **Trazer as saídas:** coloque `bundle.json` e `jobs/` (ou o zip) em `data/external/a9_gpu/`. A análise
 (`a9-analysis`) só roda com as 21 tarefas completas.
+
+---
+
+# Adendo A10, parte G, no Colab e no Kaggle — efeito de cada artefato
+
+Ajusta o BERTimbau sem cada artefato ([projeto/preregistro_A10G.md](../projeto/preregistro_A10G.md)): **50 ajustes**, mais 10
+por placebo que a regra pedir e 5 exploratórios do RoBERTaCrawlPT. Os notebooks são autossuficientes:
+
+```bash
+python kaggle/make_notebooks_a10.py  # gera dist/a10_colab.ipynb e dist/a10_kaggle.ipynb (só código; sem dados)
+```
+
+| | Colab | Kaggle |
+|---|---|---|
+| Arquivo | `dist/a10_colab.ipynb` | `dist/a10_kaggle.ipynb` |
+| GPU | L4 (A100 e T4 também servem) | T4 ×2 (não a P100) |
+| Tempo com um bloco de placebos | ≈ 11 h numa L4 | ≈ 8 h |
+| Saídas (≈ 2 GB) | `MyDrive/provbias_a10` | dataset privado `provbias-a10-saidas` no Hugging Face |
+| Pesos (≈ 14 GB) | Hugging Face `provbias-a10-pesos`, se houver `HF_TOKEN`; senão, `MyDrive/provbias_a10_pesos` | Hugging Face `provbias-a10-pesos` |
+
+Use **uma** das duas plataformas. Se a sessão cair, rode tudo de novo: o que já foi salvo é pulado.
+
+**Pesos.** São opcionais (`PESOS = "nao"` desliga) e a análise não precisa deles. Se o envio falhar, o treino segue. Devem
+continuar privados. Para usar um detector depois:
+
+```python
+from provbias.e3g.weights import load_detector, score
+model, tok, info = load_detector("caminho/comp_RG_0")
+score(model, tok, info, ["texto"])   # P(falsa); passe o texto na condição de info["cond"]
+```
+
+**Trazer as saídas:** coloque `bundle.json` e `jobs/` (ou o zip) em `data/external/a10_gpu/`. A análise (`e3g-analysis`) só
+roda com os 50 ajustes e os placebos pedidos completos.

@@ -587,6 +587,58 @@ def _cmd_e3(args, paths: Paths) -> None:
             rm.note(k, v)
 
 
+def _cmd_e3g(args, paths: Paths) -> None:
+    """Adendo A10, parte G: e3g-gpu (GPU) | e3g-jobs (lista de tarefas de uma fase) | e3g-analysis (CPU)."""
+    import json
+    from pathlib import Path
+
+    from provbias.e3g.common import (
+        addendum_file,
+        artifacts,
+        check_bundle,
+        data_files,
+        phase_jobs,
+        require_frozen_e3g,
+        results_root,
+    )
+
+    params = load_params(paths)
+    if args.cmd == "e3g-jobs":
+        print(json.dumps([j.id for j in phase_jobs(paths, params, Path(args.out), args.phase)]))
+        return
+    mode = require_frozen_e3g(paths, params, args.cmd, allow_exploratory=args.exploratory)
+    used = {"seed": params["seed"], "e3": params["e3"], "e3g": params["e3g"], "a3_finetune": params["a3"]["finetune"], "a8_encoders": params["a8"]["encoders"]}
+    if args.cmd == "e3g-gpu":
+        from provbias.e3g.gpu import run_gpu
+
+        out = Path(args.out)
+        inputs = [addendum_file(paths), *[f for f, _ in data_files(paths).values()]]
+        with RunManifest(paths.root, f"{args.cmd}:{mode}", out / f"_run_{args.phase}_{args.worker}.json", params=used, inputs=inputs) as rm:
+            notes = run_gpu(paths, params, out, args.phase, max_hours=args.max_hours, only=args.only, exploratory=args.exploratory, worker=args.worker,
+                            limit=args.limit, weights=args.weights)
+            for k, v in notes.items():
+                rm.note(k, v)
+        log.info("E3G %s (%s): concluídas %d, puladas %d, com outro processo %d, falharam %d, faltam %d", args.worker, args.phase, len(notes["done"]),
+                 len(notes["skipped"]), len(notes["taken_by_other"]), len(notes["failed"]), len(notes["remaining"]))
+        if notes["failed"]:
+            sys.exit(2)
+        return
+    from provbias.e3g.analysis import run_analysis
+
+    src, out = Path(args.src), results_root(paths)
+    if mode == "exploratory":
+        out = out.parent / "g_exploratory"
+    else:
+        check_bundle(paths, src)
+    with RunManifest(paths.root, f"{args.cmd}:{mode}", out / "_run.json", params=used,
+                     inputs=[addendum_file(paths), *artifacts(paths, params).values(), *sorted(src.glob("jobs/*/job.json"))]) as rm:
+        outputs, notes = run_analysis(paths, params, src, out)
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+    log.info("E3G (%s): %s", mode, notes["decisoes"])
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="provbias", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -724,6 +776,25 @@ def build_parser() -> argparse.ArgumentParser:
         s = sub.add_parser(name, help=f"Adendo A10 (Estudo 3), {text}")
         s.set_defaults(func=_cmd_e3)
 
+    s = sub.add_parser("e3g-gpu", help="Adendo A10, parte G: BERTimbau ajustado sem cada artefato (Kaggle/Colab); retomável, 1 processo por GPU")
+    s.add_argument("--out", required=True, help="diretório das saídas")
+    s.add_argument("--phase", choices=["principal", "placebo", "inversao"], default="principal", help="placebo exige a fase principal completa")
+    s.add_argument("--max-hours", type=float, default=11.0, help="não inicia tarefa que estoure este orçamento")
+    s.add_argument("--only", nargs="*", help="ids de tarefas (padrão: todas da fase)")
+    s.add_argument("--worker", default="w0", help="nome deste processo (reservas em <out>/claims)")
+    s.add_argument("--weights", choices=["fp16", "fp32", "nao"], default="fp16", help="precisão dos pesos gravados em <out>/pesos")
+    s.add_argument("--limit", type=int, help="itens por parte, para testar o ambiente (só com --exploratory)")
+    s.add_argument("--exploratory", action="store_true", help="modo EXPLORATÓRIO (não confirmatório)")
+    s.set_defaults(func=_cmd_e3g)
+    s = sub.add_parser("e3g-jobs", help="Adendo A10, parte G: lista as tarefas de uma fase (na fase placebo, aplica a regra do §4.2)")
+    s.add_argument("--out", required=True)
+    s.add_argument("--phase", choices=["principal", "placebo", "inversao"], default="principal")
+    s.set_defaults(func=_cmd_e3g)
+    s = sub.add_parser("e3g-analysis", help="Adendo A10, parte G: verificação, decisões H4a–H4d·G e leituras (CPU)")
+    s.add_argument("--src", required=True, help="diretório baixado da GPU (contém jobs/)")
+    s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
+    s.set_defaults(func=_cmd_e3g)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
     ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
@@ -735,6 +806,7 @@ def build_parser() -> argparse.ArgumentParser:
     ph.add_argument("--a8", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A8")
     ph.add_argument("--a9", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A9")
     ph.add_argument("--e3", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A10 (Estudo 3)")
+    ph.add_argument("--e3g", action="store_true", help="imprime os hashes de dados, textos e artefatos da parte G do A10")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -827,6 +899,21 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
 
         print("artifacts_sha256:")
         for name, f in e3_artifacts(paths, load_params(paths)).items():
+            print(f"  {name}: {sha256_file(f)}")
+    if getattr(args, "e3g", False):
+        from provbias.a3.common import content_sha256
+        from provbias.e3g.common import artifacts as e3g_artifacts
+        from provbias.e3g.common import data_files, texts_sha256, used_conditions
+
+        params = load_params(paths)
+        print("content_sha256:")
+        for name, (f, keys) in data_files(paths).items():
+            print(f"  {name}: {content_sha256(f, keys)}")
+        print("texts_sha256:")
+        for name, h in texts_sha256(paths, used_conditions(params)).items():
+            print(f"  {name}: {h}")
+        print("artifacts_sha256:")
+        for name, f in e3g_artifacts(paths, params).items():
             print(f"  {name}: {sha256_file(f)}")
     if args.a2:
         from provbias.e4.common import artifacts
