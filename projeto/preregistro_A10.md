@@ -222,7 +222,7 @@ placebo (§2.4), aplicada pelo código.
 
 | Data | Desvio | Motivo | Impacto |
 |---|---|---|---|
-| — | Nenhum desvio. | — | — |
+| 31/12/2026 | O TF-IDF da parte L foi rodado de novo, com `OPENBLAS_NUM_THREADS=4`. Vale a segunda rodada. Registrado antes de ver qualquer efeito. | A V2 falhou na primeira rodada e a análise parou, como previsto: no BERTimbau a diferença máxima foi 8×10⁻¹⁶, mas no TF-IDF foi 1,2×10⁻⁴. A causa é arredondamento. O E2 rodou com 4 threads de BLAS, e cada processo paralelo do A10 ficou com 1. Em três folds refeitos, 4 threads reproduzem o E2 e 1 thread reproduz a primeira rodada, ambos com diferença 0. | Nenhuma mudança de código, texto, tolerância ou critério. O BERTimbau é reajustado (1 thread, como antes) porque lê a saída do TF-IDF; os embeddings são os mesmos. A primeira rodada fica guardada, e as decisões das duas serão comparadas e relatadas. |
 
 ## 8. Congelamento
 
