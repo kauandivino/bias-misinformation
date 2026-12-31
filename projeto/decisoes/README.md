@@ -16,6 +16,7 @@ resultados confirmatórios. Uma decisão nunca é apagada: se mudar, cria-se um 
 | [0008](0008-implementacao-dos-splits.md) | `StratifiedGroupKFold` do scikit-learn; purga entre fontes | aceita | 2026-11-30 |
 | [0009](0009-representacoes-congeladas.md) | Detector linear sobre embeddings congelados (CPU) como primeira família pré-treinada | aceita | 2026-12-01 |
 | [0010](0010-fontes-novas-a9.md) | Fontes novas para o adendo A9: escolha, regras de rótulo e exclusões | aceita | 2026-12-30 |
+| [0011](0011-neutralizacao-e-placebo.md) | Neutralizar artefatos por remoção, com placebo pareado em dose (Estudo 3) | aceita | 2026-12-31 |
 
 ## Modelo
 

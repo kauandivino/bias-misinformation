@@ -1,0 +1,5 @@
+# Estado máquina-legível do adendo A10 (lido por provbias.e3.common.require_frozen_e3).
+status: draft
+addendum: A10
+studies: [e3-tfidf, e3-bert, e3-analysis]
+artifacts_sha256: {}

@@ -669,3 +669,86 @@ stages:
       - data/processed/a9/g
       - results/a9/g:
           cache: false
+
+  # --- Adendo A10 (Estudo 3: efeito de cada artefato) ----------------------------------------------
+  e3_texts:
+    cmd: python -m provbias e3-texts
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/a9/corpus.parquet
+      - src/provbias/e3/texts.py
+      - src/provbias/text
+    params:
+      - seed
+      - e3.texts
+    outs:
+      - data/processed/e3/texts.parquet
+      - data/processed/e3/coverage.parquet
+      - results/e3/texts:
+          cache: false
+
+  e3_tfidf:
+    cmd: python -m provbias e3-tfidf
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/a9/corpus.parquet
+      - data/processed/a9/splits.parquet
+      - data/processed/e3/texts.parquet
+      - data/processed/e3/coverage.parquet
+      - projeto/preregistro_A10.yaml
+      - src/provbias/e3
+      - src/provbias/models
+      - src/provbias/utils
+    params:
+      - seed
+      - e3
+    outs:
+      - data/processed/e3/tfidf
+      - results/e3/tfidf:
+          cache: false
+
+  e3_bert:
+    cmd: python -m provbias e3-bert
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/splits.parquet
+      - data/processed/e3/texts.parquet
+      - data/processed/e3/coverage.parquet
+      - data/processed/e3/tfidf
+      - data/processed/embeddings/bertimbau_base/L0.npy
+      - data/processed/embeddings/bertimbau_base/L0_index.parquet
+      - projeto/preregistro_A10.yaml
+      - src/provbias/e3
+      - src/provbias/encoders
+      - src/provbias/models
+      - src/provbias/utils
+    params:
+      - seed
+      - e3
+      - encoders.bertimbau_base
+    outs:
+      - data/processed/e3/bert:
+          persist: true            # retomável: os embeddings prontos não são apagados antes de rodar de novo
+      - results/e3/bert:
+          cache: false
+
+  e3_analysis:
+    cmd: python -m provbias e3-analysis
+    deps:
+      - data/processed/corpus.parquet
+      - data/processed/e3/coverage.parquet
+      - data/processed/e3/tfidf
+      - data/processed/e3/bert
+      - data/processed/predictions/e2.parquet
+      - data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      - projeto/preregistro_A10.yaml
+      - src/provbias/e3
+      - src/provbias/eval
+      - src/provbias/utils
+    params:
+      - seed
+      - e3
+    outs:
+      - results/e3/l:
+          cache: false

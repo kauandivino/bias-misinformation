@@ -533,6 +533,60 @@ def _cmd_study(args, paths: Paths) -> None:
         log.info("Decisões: %s", h_notes.get("decisions"))
 
 
+def _cmd_e3(args, paths: Paths) -> None:
+    """Adendo A10 (Estudo 3): e3-texts (sem modelo) | e3-tfidf | e3-bert | e3-analysis, todos em CPU."""
+    from provbias.e3.common import (
+        addendum_file,
+        artifacts,
+        coverage_path,
+        processed_root,
+        require_frozen_e3,
+        results_root,
+        texts_path,
+    )
+
+    params = load_params(paths)
+    used = {"seed": params["seed"], "e3": params["e3"]}
+    if args.cmd == "e3-texts":                                   # sem portão: só textos; nenhum modelo
+        from provbias.a9.common import a9_paths
+        from provbias.e3.fit import run_texts
+        from provbias.e3.texts import build
+
+        with RunManifest(paths.root, args.cmd, results_root(paths, "texts") / "_run.json", params=used, inputs=[paths.corpus, a9_paths(paths).corpus]) as rm:
+            outputs, notes = run_texts(paths, params, build)
+            rm.add_outputs(outputs)
+            for k, v in notes.items():
+                rm.note(k, v)
+        return
+    mode, part = require_frozen_e3(paths, params, args.cmd), args.cmd.removeprefix("e3-")
+    root = processed_root(paths)
+    preds = [root / d / f"{p}.parquet" for d in {"tfidf": [], "bert": ["tfidf"], "analysis": ["tfidf", "bert"]}[part] for p in ("RG", "LODO")]
+    manifest = results_root(paths, "l" if part == "analysis" else part) / "_run.json"
+    with RunManifest(paths.root, args.cmd, manifest, params=used, inputs=[addendum_file(paths), texts_path(paths), coverage_path(paths), *artifacts(paths, params).values(), *preds]) as rm:
+        rm.note("mode", mode)
+        if part == "tfidf":
+            from provbias.e3.fit import run_tfidf
+
+            outputs, notes = run_tfidf(paths, params)
+        elif part == "bert":
+            import pandas as pd
+
+            from provbias.e3.analysis import id_drop
+            from provbias.e3.fit import run_bert
+            from provbias.experiments.common import load_inputs
+
+            items = load_inputs(paths)[0][["rid", "source", "label"]].reset_index(drop=True)
+            tf = pd.read_parquet(root / "tfidf" / "RG.parquet")
+            outputs, notes = run_bert(paths, params, lambda P: id_drop({"tfidf": tf, "bert": P}, items, params["e3"]["sources"]))
+        else:
+            from provbias.e3.analysis import run_analysis
+
+            outputs, notes = run_analysis(paths, params)
+        rm.add_outputs(outputs)
+        for k, v in notes.items():
+            rm.note(k, v)
+
+
 def build_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="provbias", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -663,6 +717,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--exploratory", action="store_true", help="roda sem o portão (resultados NÃO confirmatórios)")
     s.set_defaults(func=_cmd_a9)
 
+    for name, text in (("e3-texts", "textos com cada artefato neutralizado e placebos (sem modelo; não exige portão)"),
+                       ("e3-tfidf", "ajustes do TF-IDF por condição; exige preregistro_A10.yaml"),
+                       ("e3-bert", "BERTimbau congelado por condição (retomável); exige preregistro_A10.yaml"),
+                       ("e3-analysis", "decisões da H4 e leituras; exige preregistro_A10.yaml")):
+        s = sub.add_parser(name, help=f"Adendo A10 (Estudo 3), {text}")
+        s.set_defaults(func=_cmd_e3)
+
     ph = sub.add_parser("prereg-hashes", help="imprime os valores para congelar o pré-registro (ou um adendo)")
     ph.add_argument("--rep", help="inclui pesos e embeddings da representação (adendos)")
     ph.add_argument("--a2", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A2")
@@ -673,6 +734,7 @@ def build_parser() -> argparse.ArgumentParser:
     ph.add_argument("--a7", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A7")
     ph.add_argument("--a8", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A8")
     ph.add_argument("--a9", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A9")
+    ph.add_argument("--e3", action="store_true", help="imprime os hashes dos artefatos lidos pelo adendo A10 (Estudo 3)")
     ph.set_defaults(func=_cmd_prereg_hashes)
     return p
 
@@ -759,6 +821,12 @@ def _cmd_prereg_hashes(args, paths: Paths) -> None:
             print(f"A9 {n}: file {sha256_file(f)} content {content_sha256(f, CONTENT_KEYS[n])}")
         print("artifacts_sha256:")
         for name, f in a9_artifacts(paths, load_params(paths)).items():
+            print(f"  {name}: {sha256_file(f)}")
+    if getattr(args, "e3", False):
+        from provbias.e3.common import artifacts as e3_artifacts
+
+        print("artifacts_sha256:")
+        for name, f in e3_artifacts(paths, load_params(paths)).items():
             print(f"  {name}: {sha256_file(f)}")
     if args.a2:
         from provbias.e4.common import artifacts

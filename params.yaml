@@ -427,3 +427,28 @@ a9:
   matrix:                          # ordem de execução = prioridade (a9.common.jobs)
     encoders: [bertimbau_base, xlmr_base, crawlpt_base]
     replicates: [1, 2, 3]          # 3 sementes: o mesmo detector atende todas as fontes novas
+
+# ------------------------------------------------------------------------------------------------
+# Adendo A10 — Estudo 3: efeito causal de cada artefato (projeto/preregistro_A10.md). Parte L: detectores lineares do
+# E2 e do A1 (CPU). Parte G: ajuste fino do BERTimbau (GPU; desenho fixado aqui, código congelado antes de rodar).
+# ------------------------------------------------------------------------------------------------
+e3:
+  texts:
+    window: 12                     # comp: palavras mantidas (= e1.window_tokens)
+    window_doses: [24, 48]         # R7: doses mais brandas do corte
+    placebo_draws: 3               # sorteios dos placebos de remoção
+    plant: {token: zqxv, rate_fake: 0.6, rate_true: 0.05}   # controle positivo: atalho artificial
+  sources: [covid19br, fakebr, fakewhatsapp_br, llm4br300, selau_pfn]   # fontes elegíveis (= H3a, A4–A8)
+  detectors:                       # os mesmos do E2 (TF-IDF) e do A1 (BERTimbau congelado)
+    tfidf: {features: word12, c_grid: [0.25, 1.0, 4.0], reference: data/processed/predictions/e2.parquet}
+    bert: {c_grid: [0.01, 0.1, 1.0], reference: data/processed/encoders/bertimbau_base/predictions/e2.parquet}
+  bert_placebo_min: 0.03           # placebo do BERTimbau só se a queda média dos dois detectores atingir o critério
+  n_boot: 4000
+  n_boot_auroc: 1000
+  alpha: 0.05
+  family_size: 8                   # Bonferroni: 4 artefatos × 2 partes -> IC de 99,375%
+  n_jobs: 4
+  n_jobs_bert: 3                   # memória: 3 ajustes densos por vez (não muda resultados: liblinear)
+  min_touched: 30                  # fonte entra na média de trocas só com >= 30 itens tocados
+  criteria: {delta_id: 0.03, gap_reduction: 0.0, flip: 0.10, specific: 0.0, specific_gap: 0.0}   # três do pré-projeto (H4) + superar o placebo
+  source_id: {features: word12, c_grid: [0.1, 0.3, 1.0], class_map: {mumin_pt: claims, selau_pfn: claims}}   # R8 (= e1)

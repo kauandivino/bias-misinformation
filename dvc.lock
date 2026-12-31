@@ -7086,3 +7086,50 @@ stages:
       md5: 42706a8495d2bccafb8bca8e54a5d936.dir
       size: 166789
       nfiles: 32
+  e3_texts:
+    cmd: python -m provbias e3-texts
+    deps:
+    - path: data/processed/a9/corpus.parquet
+      hash: md5
+      md5: 4a9b55224710447b2cb65b2d73f6a897
+      size: 38934007
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: src/provbias/e3/texts.py
+      hash: md5
+      md5: 077185b5590cc2d6bd33904f496d3b9b
+      size: 12582
+    - path: src/provbias/text
+      hash: md5
+      md5: 12a0bb22a34e96dea42d2d98e2d0fecd.dir
+      size: 7930
+      nfiles: 4
+    params:
+      params.yaml:
+        e3.texts:
+          window: 12
+          window_doses:
+          - 24
+          - 48
+          placebo_draws: 3
+          plant:
+            token: zqxv
+            rate_fake: 0.6
+            rate_true: 0.05
+        seed: 20261130
+    outs:
+    - path: data/processed/e3/coverage.parquet
+      hash: md5
+      md5: 8b304aa93d1ebf177828c2bd43b32079
+      size: 2199420
+    - path: data/processed/e3/texts.parquet
+      hash: md5
+      md5: 8b7a7688ceddc8398842b564ad2da9fa
+      size: 322041971
+    - path: results/e3/texts
+      hash: md5
+      md5: 29f0d22378662106f2cfbeb2c6e0f7c5.dir
+      size: 16521
+      nfiles: 3
