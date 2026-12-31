@@ -1,0 +1,125 @@
+{
+  "duration_s": 3277.35,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-31T17:06:51+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "f805420b5aea878c9a098c995086d59055d2b069",
+    "dirty": true
+  },
+  "git_dirty_at_end": true,
+  "inputs": {
+    "data/processed/a9/corpus.parquet": "e1b0f8dfce2cacc0d3e02990118cf42b4eff8cb7a6be8519f453b2fd5db04d96",
+    "data/processed/a9/splits.parquet": "53321988e3b760c52f5d145536e789e9e450482ea3471b833a23760d005c06e3",
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/e3/coverage.parquet": "4b2b99f1a2ba045bc29280c7407d0e00cecb7de30f08da3ddea7a7cbc4664c68",
+    "data/processed/e3/texts.parquet": "a7be82147c7b313b8bde77cba67bf2612a745fbcab65f980d57ba6ff846140f1",
+    "data/processed/e3/tfidf/LODO.parquet": "d2d781a8111003a8e3b6d172f8e7bb52c1fb006aecde5e212620e808a98754ed",
+    "data/processed/e3/tfidf/RG.parquet": "c96c1156e8ff1eabe9c2e65df8d7166db0cc7a6ff034b58a91c13dddd56d5d12",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "data/processed/encoders/bertimbau_base/predictions/e2.parquet": "5a093caf419b2f977329321376674b2ee655f18febcb9f105538265ba7c52a5c",
+    "data/processed/predictions/e2.parquet": "1c35c588c4bcbaaa4fa03394fef58fe53dabfe745da102aba041eb43482a6df5",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro_A10.yaml": "149f1ab699241f89b9603995bc0f8a8477155cca39d9efc76be824963bceb393"
+  },
+  "notes": {
+    "minutos_embedding": {},
+    "mode": "confirmatory",
+    "placebos": [
+      "p_comp_0"
+    ]
+  },
+  "outputs": {
+    "data/processed/e3/bert/LODO.parquet": "d60d2fdcd9c616aa2db27a9d0ca18e45023dc3aaa6a74413aa95d265e290c8d2",
+    "data/processed/e3/bert/RG.parquet": "ac52ba2e9a971c508cfab391150154c691bcfb9a9aefb85338f5faa906558ca8"
+  },
+  "params": {
+    "e3": {
+      "alpha": 0.05,
+      "bert_placebo_min": 0.03,
+      "criteria": {
+        "delta_id": 0.03,
+        "flip": 0.1,
+        "gap_reduction": 0.0,
+        "specific": 0.0,
+        "specific_gap": 0.0
+      },
+      "detectors": {
+        "bert": {
+          "c_grid": [
+            0.01,
+            0.1,
+            1.0
+          ],
+          "reference": "data/processed/encoders/bertimbau_base/predictions/e2.parquet"
+        },
+        "tfidf": {
+          "c_grid": [
+            0.25,
+            1.0,
+            4.0
+          ],
+          "features": "word12",
+          "reference": "data/processed/predictions/e2.parquet"
+        }
+      },
+      "family_size": 8,
+      "min_touched": 30,
+      "n_boot": 4000,
+      "n_boot_auroc": 1000,
+      "n_jobs": 4,
+      "n_jobs_bert": 3,
+      "source_id": {
+        "c_grid": [
+          0.1,
+          0.3,
+          1.0
+        ],
+        "class_map": {
+          "mumin_pt": "claims",
+          "selau_pfn": "claims"
+        },
+        "features": "word12"
+      },
+      "sources": [
+        "covid19br",
+        "fakebr",
+        "fakewhatsapp_br",
+        "llm4br300",
+        "selau_pfn"
+      ],
+      "texts": {
+        "placebo_draws": 3,
+        "plant": {
+          "rate_fake": 0.6,
+          "rate_true": 0.05,
+          "token": "zqxv"
+        },
+        "window": 12,
+        "window_doses": [
+          24,
+          48
+        ]
+      }
+    },
+    "seed": 20261130
+  },
+  "stage": "e3-bert",
+  "started_utc": "2026-12-31T16:12:14+00:00",
+  "status": "ok"
+}

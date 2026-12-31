@@ -1,4 +1,4 @@
-# Panorama geral: o que o projeto já responde (E0 a A9, 2026-12-31)
+# Panorama geral: o que o projeto já responde (E0 a A10 parte L, 2026-12-31)
 
 Síntese dos achados em `achados/`. As decisões vêm dos pré-registros; nada aqui é um resultado novo. As perguntas são
 as do [pré-projeto](../projeto/pre-projeto.md), §3.
@@ -8,7 +8,7 @@ as do [pré-projeto](../projeto/pre-projeto.md), §3.
 | Parte | Situação | Resposta até aqui |
 |---|---|---|
 | **Quanto** do desempenho é proveniência? | respondida em três tipos de modelo | cerca de metade do ganho sobre o trivial (PSR 0,52 a 0,58) |
-| **Por onde** entra? | parcial | a fonte está codificada nas representações; o efeito de cada artefato (E3) não foi medido |
+| **Por onde** entra? | parcial | a fonte está codificada nas representações; nos detectores lineares, nenhum dos quatro artefatos testados a explica sozinho (A10) |
 | **Dá para reduzir?** | parcial | sim, um pouco, no treino; o ganho não se confirma em toda fonte nova. Rótulos locais rendem mais |
 
 ## Subperguntas
@@ -17,7 +17,7 @@ as do [pré-projeto](../projeto/pre-projeto.md), §3.
 |---|---|---|---|
 | SP1 | Identificabilidade | respondida | fonte recuperável do texto (macro-F1 0,79 no TF-IDF e 0,70 no congelado, em L4; acaso 0,20) |
 | SP2 | Dependência | respondida | PSR 0,52, 0,58 e 0,55; queda fora da fonte de 0,18, 0,14 e 0,24 de macro-F1 (TF-IDF, congelado, ajustado) |
-| SP3 | Mecanismos | **aberta** | só indícios: comprimento e posição pesam (E1); falta o E3 |
+| SP3 | Mecanismos | respondida nos lineares; **aberta** no ajustado | quatro artefatos removidos, com placebo: dependência difusa (A10, parte L) |
 | SP4 | Representações | respondida em boa parte | fonte linearmente recuperável; apagá-la ajuda o congelado, não o ajustado |
 | SP5 | Famílias de modelos | parcial | lineares, congelado e três encoders ajustados; **faltam LLMs** |
 | SP6 | Mitigação | respondida em boa parte | A5 a A9 |
@@ -31,7 +31,7 @@ as do [pré-projeto](../projeto/pre-projeto.md), §3.
 | H2 — PSR ≥ 0,50 | **suportada** nos três modelos | E2, A1, A3 |
 | H3a — queda fora da fonte ≥ 0,15 | **suportada** (TF-IDF e ajustado); inconclusiva no congelado | E2, A1, A3 |
 | H3b — alguma transferência abaixo do acaso | não suportada nas fontes antigas; o A9 mostra um caso, sem ser teste dela | E2, A1, A9 |
-| H4 — efeito de artefatos | não testada | E3 |
+| H4a a H4d — comprimento, metatexto, plataforma, entidades | **refutadas** nos lineares; ajustado por testar | A10 |
 | H5a — fonte linearmente codificada | **suportada** | A2, A3 |
 | H5b — apagar a fonte afeta mais o ID | **suportada** no congelado; **refutada** no ajustado | A2, A3 |
 | H6 do pré-projeto — LLMs | não testada | E5 |
@@ -57,16 +57,19 @@ original não foi avaliado.
 ## A história que os dados contam
 
 1. Detectores multifonte em português aprendem, em boa parte, de onde o texto veio.
-2. Isso aparece como queda forte fora da fonte. Entre 17% e 44% dela é limiar; o resto é ordenação pior.
-3. Mitigar no treino melhora a ordenação, mas pouco, e em fontes novas o ganho depende do modelo e da fonte.
-4. Com 50 rótulos da fonte nova, treinar só neles rende mais, em média, que o detector mitigado (A6 a A9). Com 20,
+2. Nos detectores lineares, essa dependência é difusa: comprimento, metatexto, marcas de plataforma e entidades não a
+   explicam sozinhos, e tirar as marcas de plataforma até piora fora da fonte.
+3. Isso aparece como queda forte fora da fonte. Entre 17% e 44% dela é limiar; o resto é ordenação pior.
+4. Mitigar no treino melhora a ordenação, mas pouco, e em fontes novas o ganho depende do modelo e da fonte.
+5. Com 50 rótulos da fonte nova, treinar só neles rende mais, em média, que o detector mitigado (A6 a A9). Com 20,
    isso vale nas fontes novas; nas antigas, os dois empatam.
-5. Reaproveitar o detector junto com os rótulos só compensa quando ele é bom naquela fonte. O A8 parecia dar uma
+6. Reaproveitar o detector junto com os rótulos só compensa quando ele é bom naquela fonte. O A8 parecia dar uma
    receita geral; o A9 mostrou o limite dela.
 
 ## O que falta
 
-- **E3 (mecanismos):** é a maior lacuna. O pré-projeto exige o efeito causal de pelo menos três artefatos.
+- **E3 no BERTimbau ajustado (A10, parte G):** desenho congelado; faltam código, notebooks e GPU. A exigência do
+  pré-projeto (efeito de pelo menos três artefatos) já está cumprida nos lineares.
 - **E5 (LLMs):** falta a família inteira.
-- **Causa da inversão no FakeTrue.Br:** aberta; cabe no E3.
+- **Causa da inversão no FakeTrue.Br:** aberta; entra como exploratório na parte G do A10.
 - **Revisão da orientação** dos pré-registros: pendente.

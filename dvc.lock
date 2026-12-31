@@ -7133,3 +7133,370 @@ stages:
       md5: 29f0d22378662106f2cfbeb2c6e0f7c5.dir
       size: 16521
       nfiles: 3
+  e3_tfidf:
+    cmd: python -m provbias e3-tfidf
+    deps:
+    - path: data/processed/a9/corpus.parquet
+      hash: md5
+      md5: 4a9b55224710447b2cb65b2d73f6a897
+      size: 38934007
+    - path: data/processed/a9/splits.parquet
+      hash: md5
+      md5: 805c12db4d71fc765276be1f5aad6819
+      size: 383011
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/e3/coverage.parquet
+      hash: md5
+      md5: 8b304aa93d1ebf177828c2bd43b32079
+      size: 2199420
+    - path: data/processed/e3/texts.parquet
+      hash: md5
+      md5: 8b7a7688ceddc8398842b564ad2da9fa
+      size: 322041971
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A10.yaml
+      hash: md5
+      md5: 2f5d6b0189eea94430c502842273b8a2
+      size: 2190
+    - path: src/provbias/e3
+      hash: md5
+      md5: 30d658cf6b82ed221ba7aca6bddbe5ea.dir
+      size: 57724
+      nfiles: 5
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e3:
+          texts:
+            window: 12
+            window_doses:
+            - 24
+            - 48
+            placebo_draws: 3
+            plant:
+              token: zqxv
+              rate_fake: 0.6
+              rate_true: 0.05
+          sources:
+          - covid19br
+          - fakebr
+          - fakewhatsapp_br
+          - llm4br300
+          - selau_pfn
+          detectors:
+            tfidf:
+              features: word12
+              c_grid:
+              - 0.25
+              - 1.0
+              - 4.0
+              reference: data/processed/predictions/e2.parquet
+            bert:
+              c_grid:
+              - 0.01
+              - 0.1
+              - 1.0
+              reference: 
+                data/processed/encoders/bertimbau_base/predictions/e2.parquet
+          bert_placebo_min: 0.03
+          n_boot: 4000
+          n_boot_auroc: 1000
+          alpha: 0.05
+          family_size: 8
+          n_jobs: 4
+          n_jobs_bert: 3
+          min_touched: 30
+          criteria:
+            delta_id: 0.03
+            gap_reduction: 0.0
+            flip: 0.1
+            specific: 0.0
+            specific_gap: 0.0
+          source_id:
+            features: word12
+            c_grid:
+            - 0.1
+            - 0.3
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+        seed: 20261130
+    outs:
+    - path: data/processed/e3/tfidf
+      hash: md5
+      md5: abac5191ed0f05d16d88a1bfea9e7450.dir
+      size: 67555387
+      nfiles: 5
+    - path: results/e3/tfidf
+      hash: md5
+      md5: 3af263a6f36a9c07d9d73ac5558519b3.dir
+      size: 4073
+      nfiles: 1
+  e3_bert:
+    cmd: python -m provbias e3-bert
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/e3/coverage.parquet
+      hash: md5
+      md5: 8b304aa93d1ebf177828c2bd43b32079
+      size: 2199420
+    - path: data/processed/e3/texts.parquet
+      hash: md5
+      md5: 8b7a7688ceddc8398842b564ad2da9fa
+      size: 322041971
+    - path: data/processed/e3/tfidf
+      hash: md5
+      md5: abac5191ed0f05d16d88a1bfea9e7450.dir
+      size: 67555387
+      nfiles: 5
+    - path: data/processed/embeddings/bertimbau_base/L0.npy
+      hash: md5
+      md5: 0684cd38d7a5c63bd2b5fe032aca8241
+      size: 122655872
+    - path: data/processed/embeddings/bertimbau_base/L0_index.parquet
+      hash: md5
+      md5: 6b640493ba4bd878b33284dce4ef828c
+      size: 344982
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A10.yaml
+      hash: md5
+      md5: 2f5d6b0189eea94430c502842273b8a2
+      size: 2190
+    - path: src/provbias/e3
+      hash: md5
+      md5: 30d658cf6b82ed221ba7aca6bddbe5ea.dir
+      size: 57724
+      nfiles: 5
+    - path: src/provbias/encoders
+      hash: md5
+      md5: 058db75a6174ee93aa8b194024aabce0.dir
+      size: 56783
+      nfiles: 9
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e3:
+          texts:
+            window: 12
+            window_doses:
+            - 24
+            - 48
+            placebo_draws: 3
+            plant:
+              token: zqxv
+              rate_fake: 0.6
+              rate_true: 0.05
+          sources:
+          - covid19br
+          - fakebr
+          - fakewhatsapp_br
+          - llm4br300
+          - selau_pfn
+          detectors:
+            tfidf:
+              features: word12
+              c_grid:
+              - 0.25
+              - 1.0
+              - 4.0
+              reference: data/processed/predictions/e2.parquet
+            bert:
+              c_grid:
+              - 0.01
+              - 0.1
+              - 1.0
+              reference: 
+                data/processed/encoders/bertimbau_base/predictions/e2.parquet
+          bert_placebo_min: 0.03
+          n_boot: 4000
+          n_boot_auroc: 1000
+          alpha: 0.05
+          family_size: 8
+          n_jobs: 4
+          n_jobs_bert: 3
+          min_touched: 30
+          criteria:
+            delta_id: 0.03
+            gap_reduction: 0.0
+            flip: 0.1
+            specific: 0.0
+            specific_gap: 0.0
+          source_id:
+            features: word12
+            c_grid:
+            - 0.1
+            - 0.3
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+        encoders.bertimbau_base:
+          hf_id: neuralmind/bert-base-portuguese-cased
+          revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+          use_safetensors: false
+          max_length: 512
+          pooling: mean
+          levels:
+          - L5
+          - L6
+          - L0
+          - L4
+          batch_tokens: 4096
+          chunk_tokens: 250000
+          num_threads: 4
+          store_layers: true
+        seed: 20261130
+    outs:
+    - path: data/processed/e3/bert
+      hash: md5
+      md5: 5328b09dc167dfe677c0694841addf1e.dir
+      size: 506890692
+      nfiles: 14
+    - path: results/e3/bert
+      hash: md5
+      md5: 2ce8690d1ebee05f6ecfceb2444a3a60.dir
+      size: 3998
+      nfiles: 1
+  e3_analysis:
+    cmd: python -m provbias e3-analysis
+    deps:
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/e3/bert
+      hash: md5
+      md5: 5328b09dc167dfe677c0694841addf1e.dir
+      size: 506890692
+      nfiles: 14
+    - path: data/processed/e3/coverage.parquet
+      hash: md5
+      md5: 8b304aa93d1ebf177828c2bd43b32079
+      size: 2199420
+    - path: data/processed/e3/tfidf
+      hash: md5
+      md5: abac5191ed0f05d16d88a1bfea9e7450.dir
+      size: 67555387
+      nfiles: 5
+    - path: data/processed/encoders/bertimbau_base/predictions/e2.parquet
+      hash: md5
+      md5: f5548f73849d4fb96ff8127de9e233c0
+      size: 8793101
+    - path: data/processed/predictions/e2.parquet
+      hash: md5
+      md5: 596a44ca2ba0db12f0b30a799ffe58c3
+      size: 8809905
+    - path: projeto/preregistro_A10.yaml
+      hash: md5
+      md5: 2f5d6b0189eea94430c502842273b8a2
+      size: 2190
+    - path: src/provbias/e3
+      hash: md5
+      md5: 30d658cf6b82ed221ba7aca6bddbe5ea.dir
+      size: 57724
+      nfiles: 5
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        e3:
+          texts:
+            window: 12
+            window_doses:
+            - 24
+            - 48
+            placebo_draws: 3
+            plant:
+              token: zqxv
+              rate_fake: 0.6
+              rate_true: 0.05
+          sources:
+          - covid19br
+          - fakebr
+          - fakewhatsapp_br
+          - llm4br300
+          - selau_pfn
+          detectors:
+            tfidf:
+              features: word12
+              c_grid:
+              - 0.25
+              - 1.0
+              - 4.0
+              reference: data/processed/predictions/e2.parquet
+            bert:
+              c_grid:
+              - 0.01
+              - 0.1
+              - 1.0
+              reference: 
+                data/processed/encoders/bertimbau_base/predictions/e2.parquet
+          bert_placebo_min: 0.03
+          n_boot: 4000
+          n_boot_auroc: 1000
+          alpha: 0.05
+          family_size: 8
+          n_jobs: 4
+          n_jobs_bert: 3
+          min_touched: 30
+          criteria:
+            delta_id: 0.03
+            gap_reduction: 0.0
+            flip: 0.1
+            specific: 0.0
+            specific_gap: 0.0
+          source_id:
+            features: word12
+            c_grid:
+            - 0.1
+            - 0.3
+            - 1.0
+            class_map:
+              mumin_pt: claims
+              selau_pfn: claims
+        seed: 20261130
+    outs:
+    - path: results/e3/l
+      hash: md5
+      md5: 8aae94757ee05df5822e2200d303dfe3.dir
+      size: 166596
+      nfiles: 34

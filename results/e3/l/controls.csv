@@ -1,0 +1,10 @@
+controle,medida,valor,valor_ic
+positivo: atalho artificial,delta_id,0.05895588991696499,[+0.051; +0.067]
+positivo: atalho artificial,gap_reduction,0.0711209099406872,[+0.059; +0.084]
+negativo: placebo × placebo (metatexto de checagem),delta_id,0.002101402146506892,[-0.003; +0.007]
+negativo: placebo × placebo (metatexto de checagem),delta_id,0.0012438239018769393,[-0.003; +0.005]
+negativo: placebo × placebo (marcas de plataforma e veículo),delta_id,-0.002754909430952024,[-0.008; +0.002]
+negativo: placebo × placebo (marcas de plataforma e veículo),delta_id,-0.006300936896660003,[-0.012; -0.001]
+negativo: placebo × placebo (entidades e datas),delta_id,0.0019777209313180943,[-0.005; +0.009]
+negativo: placebo × placebo (entidades e datas),delta_id,0.0036852438142986887,[-0.003; +0.011]
+positivo: atalho artificial,flip,0.23541836369952146,

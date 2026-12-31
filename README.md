@@ -31,7 +31,9 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **Adendo A7: detector mitigado e rótulos locais juntos** — pré-registro [projeto/preregistro_A7.md](projeto/preregistro_A7.md); só CPU; com 50 rótulos, o escore do detector não acrescenta a quem treina neles (H9a refutada) e a mitigação deixa de importar (H9c refutada); treinar sobre os dois supera só ajustar o limiar (H9b suportada) ([achados](achados/2026-12-29_A7_mitigado_e_rotulos_juntos.md))
 - [x] **Adendo A8: a soma de escores em detectores novos** — pré-registro [projeto/preregistro_A8.md](projeto/preregistro_A8.md); parte L (lineares, CPU) e parte G (sementes novas do BERTimbau, XLM-R e RoBERTaCrawlPT; GPU no Kaggle ou no Colab, ver [kaggle/README.md](kaggle/README.md)); com 20 rótulos, a soma supera só os rótulos e o detector nos três modelos ajustados (soma confirmada; o ganho sobre só os rótulos depende da fonte), e fica inconclusiva nos lineares; H10c e H11 refutadas ([achados L](achados/2026-12-29_A8L_soma_detectores_lineares.md), [achados G](achados/2026-12-30_A8G_soma_detectores_ajustados.md))
 - [x] **Adendo A9: a soma de escores em fontes nunca usadas** — pré-registro [projeto/preregistro_A9.md](projeto/preregistro_A9.md); 4 fontes novas (WhaVax, FakeTweet.Br, FakeTrue.Br e BRACE.br; [ADR 0010](projeto/decisoes/0010-fontes-novas-a9.md)); parte L (lineares, CPU) e parte G (ajuste fino, GPU, ver [kaggle/README.md](kaggle/README.md)); com 20 rótulos, a soma supera o detector (H12b suportada), mas perde para só os rótulos (H12a refutada) nas duas partes; ganho do PoE suportado nos lineares, dependente do BRACE.br, e inconclusivo nos ajustados ([achados L](achados/2026-12-30_A9L_soma_fontes_novas_lineares.md), [achados G](achados/2026-12-31_A9G_soma_fontes_novas_ajustados.md), [panorama geral](achados/2026-12-31_panorama_geral.md))
-- [ ] E3, E5, E6 (e E4 com o encoder ajustado)
+- [x] **Adendo A10, parte L: Estudo 3, efeito de cada artefato (CPU)** — pré-registro [projeto/preregistro_A10.md](projeto/preregistro_A10.md); remoção de comprimento, metatexto de checagem, marcas de plataforma e entidades, com placebo de mesma dose ([ADR 0011](projeto/decisoes/0011-neutralizacao-e-placebo.md)); as quatro hipóteses (H4a–H4d) refutadas nos detectores lineares ([achados](achados/2026-12-31_A10L_artefatos_detectores_lineares.md))
+- [ ] Adendo A10, parte G: os mesmos artefatos no BERTimbau ajustado (GPU; desenho congelado, código a fazer)
+- [ ] E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir
 
@@ -102,6 +104,13 @@ python -m provbias a9-linear                                   # parte L: H12a�
 python kaggle/make_notebooks_a9.py                             # notebooks da parte G -> dist/a9_{colab,kaggle}.ipynb
 python -m provbias a9-analysis --src data/external/a9_gpu      # parte G: H12a–H12c, leituras R1–R8
 python -m provbias.exploratory.a9_length                       # exploratório: papel do tamanho do texto
+
+# Adendo A10 (Estudo 3: efeito de cada artefato), parte L
+python -m provbias e3-texts                                    # textos sem cada artefato e placebos
+OPENBLAS_NUM_THREADS=4 python -m provbias e3-tfidf             # TF-IDF (≈30 min; 4 threads para reproduzir o E2)
+python -m provbias e3-bert                                     # BERTimbau congelado (CPU, ≈7 h; retomável)
+python -m provbias e3-analysis                                 # H4a–H4d, leituras R2–R9, controles
+python -m provbias.exploratory.a10_checks                      # conferências feitas depois dos resultados
 ```
 
 Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`
@@ -109,7 +118,8 @@ sem `-s`: o `-f` força toda a cadeia a montante (inclusive a extração de embe
 
 Reprodução bit a bit de modelos com `lbfgs` multinomial (o B2) exige o mesmo número de threads de BLAS
 da execução original: o A1 rodou com 4 threads; `a2-erasure`/`a2-cgrid` rodam em 4 processos com 1
-thread cada (ver o desvio do adendo A2).
+thread cada (ver o desvio do adendo A2). O TF-IDF com `liblinear` também muda, na quarta casa do escore (desvio do
+adendo A10).
 
 ```mermaid
 graph LR

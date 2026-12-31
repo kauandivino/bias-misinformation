@@ -1,0 +1,29 @@
+{
+  "checks": {
+    "V2_max_abs_diff": {
+      "bert_LODO": 7.771561172376096e-16,
+      "bert_RG": 3.3306690738754696e-16,
+      "tfidf_LODO": 0.0,
+      "tfidf_RG": 0.0
+    },
+    "V3_controle_positivo_ok": true,
+    "V4_controle_negativo_ok": false
+  },
+  "decisoes": {
+    "H4a·L": "refutada",
+    "H4b·L": "refutada",
+    "H4c·L": "refutada",
+    "H4d·L": "refutada"
+  },
+  "detectores": [
+    "tfidf",
+    "bert"
+  ],
+  "fontes": [
+    "covid19br",
+    "fakebr",
+    "fakewhatsapp_br",
+    "llm4br300",
+    "selau_pfn"
+  ]
+}

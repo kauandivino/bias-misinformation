@@ -1,0 +1,6 @@
+medida,artefato,queda_id,queda_id_ic,queda_id_placebo,queda_id_placebo_ic,queda_especifica,queda_especifica_ic,queda_ood,queda_ood_ic,reducao_distancia,reducao_distancia_ic,reducao_distancia_placebo,reducao_distancia_placebo_ic,reducao_especifica,reducao_especifica_ic
+AUROC,comprimento,0.09269471871076063,[+0.084; +0.101],0.1403828229048399,[+0.129; +0.151],-0.04768810419407926,[-0.057; -0.039],0.07152257664432704,[+0.062; +0.081],0.021172142066433586,[+0.015; +0.027],0.025546515299675998,[+0.019; +0.032],-0.004374373233242412,[-0.010; +0.001]
+AUROC,metatexto de checagem,0.0005481109678049378,[-0.001; +0.002],,não calculado,,não calculado,-0.007210924710751521,[-0.009; -0.006],0.0077590356785564585,[+0.006; +0.009],,não calculado,,não calculado
+AUROC,marcas de plataforma e veículo,0.0023273464635032437,[-0.001; +0.005],,não calculado,,não calculado,0.0022184851537743744,[-0.000; +0.005],0.00010886130972886932,[-0.002; +0.002],,não calculado,,não calculado
+AUROC,entidades e datas,0.01392393197476488,[+0.011; +0.017],,não calculado,,não calculado,0.019940929646889094,[+0.017; +0.023],-0.0060169976721242135,[-0.009; -0.003],,não calculado,,não calculado
+AUROC,os quatro juntos,0.09679975830110754,[+0.088; +0.105],,não calculado,,não calculado,0.07376125484398477,[+0.064; +0.083],0.023038503457122772,[+0.016; +0.029],,não calculado,,não calculado
