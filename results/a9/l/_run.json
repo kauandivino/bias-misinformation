@@ -1,0 +1,267 @@
+{
+  "duration_s": 1123.4,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-30T23:35:46+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "774cb0d84e63fb155f98e57946b58e07fc405732",
+    "dirty": true
+  },
+  "git_dirty_at_end": true,
+  "inputs": {
+    "data/processed/a8/l/predictions.parquet": "48762d9237daa417c25cc2ad655b2bdbe19a9a6d8091a1138a8875efc50d507e",
+    "data/processed/a9/corpus.parquet": "e1b0f8dfce2cacc0d3e02990118cf42b4eff8cb7a6be8519f453b2fd5db04d96",
+    "data/processed/a9/embeddings/L0.npy": "461e8d6032e86f0cf8dd624978a1448e996a257e32e08730d858c0b9cfa83b4e",
+    "data/processed/a9/embeddings/L0_index.parquet": "ac4b857d9b712fc2ac5474d34563f3668018c3950ae16933f360463553ad5eb7",
+    "data/processed/a9/splits.parquet": "53321988e3b760c52f5d145536e789e9e450482ea3471b833a23760d005c06e3",
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro_A9.yaml": "9e2591b44e498e3d0fc4aa395ebd5a83e91017d71a9fc9d4506f7828dccdf6f6"
+  },
+  "notes": {
+    "checks": {
+      "N1_placebo_ok": true,
+      "V2_ajuste_linear": {
+        "max_abs_diff": 0.0,
+        "n": 294,
+        "ok": true
+      }
+    },
+    "conclusion": {
+      "depende": {
+        "H12c·L": [
+          "S1: sem BRACE.br"
+        ]
+      },
+      "mitigacao": "suportada",
+      "soma": "refutada"
+    },
+    "decisions": {
+      "H12a·L": "refutada",
+      "H12b·L": "suportada",
+      "H12c·L": "suportada"
+    },
+    "directions": {
+      "H12a·L": "negativo",
+      "H12b·L": "positivo",
+      "H12c·L": "positivo"
+    },
+    "members": [
+      "tfidf",
+      "bert"
+    ],
+    "sources": [
+      "whavax",
+      "faketweet_br",
+      "faketrue_br",
+      "brace_br"
+    ]
+  },
+  "outputs": {
+    "data/processed/a9/l/predictions.parquet": "2b7341b15ee578b84db846b551bdcd467e986a5315cabaffac86783bb173bbb6",
+    "data/processed/a9/l/replicates.parquet": "006e55618fe722cc55d70495b79b4913b14e9efb14cb1712317f35dd2c2ec58a",
+    "data/processed/a9/l/replicates_whavax_untied.parquet": "3030986803ba8308b3beeb1382a2bb3252b4948613eb802ad002e6161e42f04b",
+    "results/a9/l/fig_a9_l.png": "8cf39766d6142d5bc7cc015bf3f7a1af9ff1a359cbbd5bb3d6d8c3ef920e13b3",
+    "results/a9/l/hypotheses.csv": "81c49310c9fe8c9a3c82a6ab7afad77ffd3891f98052bbaf00668d53f96cec9f",
+    "results/a9/l/hypotheses.md": "d26a0e3719c120592b84c5b051196b5488b7feabb4e629493403924f5c818126",
+    "results/a9/l/linear_fits.csv": "7e3795e509ef7fa46f413cf4b4c9805616cdecf1d76825368b560cad62d7bfc7",
+    "results/a9/l/linear_fits.md": "57c0da5b5df9d0a0234b01253ca86ebfefba0a9d3086530c4883ef0f60f3a58c",
+    "results/a9/l/n1_placebo.csv": "5762a321a6087d8a68162b11059aa478833780271ae8afba2a67925d5ade93b7",
+    "results/a9/l/n1_placebo.md": "9d36a361fb1f17c8b1ad08c72984202e765ab86428d4a8e297ec08c042f68710",
+    "results/a9/l/r1_contrasts.csv": "2d3f1b16e3adb31e43dd0190abe7dce9799bd694b59507dd838c5e9e7afc7d2a",
+    "results/a9/l/r1_contrasts.md": "5f72cd4f154f4eb4f9c589990320c7495baa5d55dda21d86661d3c3521585468",
+    "results/a9/l/r1_levels.csv": "cae7e91cf3c0d53248cf1ff40f3c647859af58bc642b6e17363307013910aac1",
+    "results/a9/l/r1_levels.md": "28e3d4e9b1d9021a61d38381ab67d2ebc72381f2371c29878de63d36dd3e304e",
+    "results/a9/l/r2_models.csv": "923decf96cbb74b549ba54191c705254d97c06ee057bd32fa9f1c86bb5cec6a3",
+    "results/a9/l/r2_models.md": "083e9716f963362969a15b944994fd2349d973c97dc945d5f950acb35530e241",
+    "results/a9/l/r3_levels.csv": "d4dc3f7e3dbbb36e44d21a3211461c0abd9a56184e8286eca38f9ab4ccf4d0da",
+    "results/a9/l/r3_levels.md": "22b3745213b145188f9c4e4943ffd8fbf8d07e8302bbf2dc8f1fcc4409ba89fc",
+    "results/a9/l/r3_sources.csv": "eaa22f33028384c4bae2353de9bcac6068203b2401fcc8a78cffb99249d01847",
+    "results/a9/l/r3_sources.md": "9d85c973c7aa60b7c4fe5bc6df5917c36d8e772a9a3c196de536193581b304c8",
+    "results/a9/l/r4_groups.csv": "12faa1bc31f4169e4924bf3645e51a647513575b3953defc26b5bab5c340328c",
+    "results/a9/l/r4_groups.md": "e6290261ed4979ae28a67c6d123897de49937a6c93f63fa8f1dafd5985704bc7",
+    "results/a9/l/r4_levels.csv": "c97ae03a17049d8a2bed525fad62fd47a91ce1381875871f4c5b5e70a55185de",
+    "results/a9/l/r4_levels.md": "f4f0184ac31e879557272fd34be3177a68f5b484b2f5f95ce58d1fb47abd883b",
+    "results/a9/l/r5_auroc_levels.csv": "147156e6cd51f44f07decb883849eb9b30e066e24f168f15d84c08f84e70b0b0",
+    "results/a9/l/r5_auroc_levels.md": "4f96e6a986a991b42273a4ec1450c3ee627776d9a59ae793dfbe7d7d21cfc8ee",
+    "results/a9/l/r6_draw_risk.csv": "303da76ed82361e6c0277d1edff7741297fb5fc92edb12140f92e924b588838e",
+    "results/a9/l/r6_draw_risk.md": "49d52252201c61ed062b24d9e3396a2db1b39ba6cc9c425dd6248fa412f11a9d",
+    "results/a9/l/r7_detectors.csv": "63f71af4fd8768fbb50fff83203a852b48948ef3b09bd348dacfd9c019b3ff43",
+    "results/a9/l/r7_detectors.md": "0c50b8ea76ae6c4621c44baee653828f27a934e2934d89106fde6d0e7c704b9b",
+    "results/a9/l/r8_extra.csv": "50694afeeb1e6b675116ae164b194281a8da3a393ccd124ea3fbc7d354b837bb",
+    "results/a9/l/r8_extra.md": "0840e7cbbe6de64a9f93777f8d07368686626a32754d47fcf8126b9e70cee6c3",
+    "results/a9/l/report.json": "e2777b527529a56701247f2ed5dfc3ba72ad9f1f57f9b67b75ea5be2d2b72e7f",
+    "results/a9/l/report.md": "df88829c997ea292678fea57ab3547fbfbc02042eb3073a5af5aedff2e02c3f4",
+    "results/a9/l/sensitivity.csv": "f962010e07616037b08456d98b8d4fdf41c7fe58f1d89c1f9cfff470a6a95924",
+    "results/a9/l/sensitivity.md": "8851daa1e6b52b96f864155130f194c2e8ced44c6367bd8ada22f053623c8913"
+  },
+  "params": {
+    "a3_finetune": {
+      "batch_size": 16,
+      "dropout": 0.1,
+      "epochs": 3,
+      "eval_token_budget": 16384,
+      "fp16": true,
+      "lr": 2e-05,
+      "max_grad_norm": 1.0,
+      "max_length": 512,
+      "max_restarts": 2,
+      "megabatch": 50,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    },
+    "a5_methods": {
+      "adv": {
+        "dropout": 0.1,
+        "gamma": 10.0,
+        "hidden": 256,
+        "lambda_max": 1.0,
+        "lr_mult": 10.0
+      },
+      "dro": {
+        "eta": 0.01
+      },
+      "poe": {
+        "smoothing": 1.0
+      },
+      "rw": {}
+    },
+    "a6_control": {
+      "alphas": {
+        "log10_max": 3,
+        "log10_min": -3,
+        "n": 13
+      },
+      "embeddings": "data/processed/embeddings/bertimbau_base/L0.npy",
+      "embeddings_index": "data/processed/embeddings/bertimbau_base/L0_index.parquet",
+      "primary": "bert",
+      "sensitivity": [
+        "tfidf"
+      ]
+    },
+    "a8_encoders": {
+      "albertina_100m": {
+        "hf_id": "PORTULAN/albertina-100m-portuguese-ptbr-encoder",
+        "revision": "d2a39d3d82408cc2a2618beb57a4fe908ee44b27",
+        "use_safetensors": true,
+        "weights_sha256": "9d0d08f1027ebbceeade46bf5e6e9ed8f0635e569a1c7e49f2fa3893d43a6b2f"
+      },
+      "bertimbau_base": {
+        "hf_id": "neuralmind/bert-base-portuguese-cased",
+        "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+        "use_safetensors": false,
+        "weights_sha256": "cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955"
+      },
+      "bertimbau_large": {
+        "gradient_checkpointing": true,
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "revision": "aa302f6ea73b759f7df9cad58bd272127b67ec28",
+        "use_safetensors": false,
+        "weights_sha256": "48f211712fdad2263e35c368b0ec79ad635c2df0acb275152e0f7cbd165bb7ca"
+      },
+      "crawlpt_base": {
+        "hf_id": "eduagarcia/RoBERTaCrawlPT-base",
+        "revision": "e15643ed1997d137ec35dba7f40b0b67f358ab2d",
+        "use_safetensors": true,
+        "weights_sha256": "f1c94871146df8d9050419a32dbcac3271b362ab1ae78ba8155b45047da17c44"
+      },
+      "xlmr_base": {
+        "hf_id": "FacebookAI/xlm-roberta-base",
+        "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "use_safetensors": true,
+        "weights_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb"
+      }
+    },
+    "a9": {
+      "alpha": 0.05,
+      "chunk": 125,
+      "draws_per_boot": 10,
+      "family_size": 4,
+      "gpu_src": "data/external/a9_gpu",
+      "groups": {
+        "different_origin": [
+          "faketrue_br",
+          "brace_br"
+        ],
+        "same_origin": [
+          "whavax",
+          "faketweet_br"
+        ]
+      },
+      "hypotheses": {
+        "h12a": {
+          "sesoi": 0.02
+        },
+        "h12b": {
+          "sesoi": 0.02
+        },
+        "h12c": {
+          "sesoi": 0.02
+        }
+      },
+      "k_grid": [
+        10,
+        20,
+        50
+      ],
+      "k_main": 20,
+      "linear": {
+        "check_fold": "llm4br300",
+        "check_predictions": "data/processed/a8/l/predictions.parquet",
+        "detectors": {
+          "bert": {
+            "c_grid": [
+              0.01,
+              0.1,
+              1.0
+            ]
+          },
+          "tfidf": {
+            "c_grid": [
+              0.25,
+              1.0,
+              4.0
+            ],
+            "features": "word12"
+          }
+        },
+        "smoothing": 1.0
+      },
+      "matrix": {
+        "encoders": [
+          "bertimbau_base",
+          "xlmr_base",
+          "crawlpt_base"
+        ],
+        "replicates": [
+          1,
+          2,
+          3
+        ]
+      },
+      "n_boot": 2000,
+      "n_jobs": 4,
+      "n_point_draws": 1000
+    },
+    "seed": 20261130
+  },
+  "stage": "a9-linear:confirmatory",
+  "started_utc": "2026-12-30T23:17:03+00:00",
+  "status": "ok"
+}

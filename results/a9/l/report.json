@@ -1,0 +1,39 @@
+{
+  "checks": {
+    "N1_placebo_ok": true,
+    "V2_ajuste_linear": {
+      "max_abs_diff": 0.0,
+      "n": 294,
+      "ok": true
+    }
+  },
+  "conclusion": {
+    "depende": {
+      "H12c·L": [
+        "S1: sem BRACE.br"
+      ]
+    },
+    "mitigacao": "suportada",
+    "soma": "refutada"
+  },
+  "decisions": {
+    "H12a·L": "refutada",
+    "H12b·L": "suportada",
+    "H12c·L": "suportada"
+  },
+  "directions": {
+    "H12a·L": "negativo",
+    "H12b·L": "positivo",
+    "H12c·L": "positivo"
+  },
+  "members": [
+    "tfidf",
+    "bert"
+  ],
+  "sources": [
+    "whavax",
+    "faketweet_br",
+    "faketrue_br",
+    "brace_br"
+  ]
+}

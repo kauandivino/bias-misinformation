@@ -1,0 +1,5 @@
+representacao,metodo,C,val_macro_f1
+tfidf,erm,4.0,0.7788765092532025
+tfidf,poe,4.0,0.7265211587719614
+bert,erm,1.0,0.7599603808669488
+bert,poe,0.1,0.7262693693513749

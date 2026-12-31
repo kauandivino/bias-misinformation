@@ -6643,3 +6643,446 @@ stages:
       md5: 89bef2faf74b58a5a8f3423d2cebe4ff.dir
       size: 6656
       nfiles: 5
+  a9_embed:
+    cmd: python -m provbias a9-embed
+    deps:
+    - path: data/processed/a9/corpus.parquet
+      hash: md5
+      md5: 4a9b55224710447b2cb65b2d73f6a897
+      size: 38934007
+    - path: projeto/preregistro_A9.yaml
+      hash: md5
+      md5: 9f2bc19774d192dcaf21b68c02e36cfb
+      size: 2231
+    - path: src/provbias/a9/linear.py
+      hash: md5
+      md5: e53d367405b2a075da3434ea89aa79cd
+      size: 5643
+    - path: src/provbias/encoders/embed.py
+      hash: md5
+      md5: a4a8067faeafa9df5fccb73eac854ead
+      size: 13570
+    params:
+      params.yaml:
+        encoders.bertimbau_base:
+          hf_id: neuralmind/bert-base-portuguese-cased
+          revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+          use_safetensors: false
+          max_length: 512
+          pooling: mean
+          levels:
+          - L5
+          - L6
+          - L0
+          - L4
+          batch_tokens: 4096
+          chunk_tokens: 250000
+          num_threads: 4
+          store_layers: true
+    outs:
+    - path: data/processed/a9/embeddings
+      hash: md5
+      md5: 352afbbd0cbe2ec135ed85c6c2aedd7b.dir
+      size: 28273370
+      nfiles: 2
+    - path: results/a9/embed
+      hash: md5
+      md5: 76945b8cfd873d9dd55189fba378371d.dir
+      size: 5755
+      nfiles: 1
+  a9_linear:
+    cmd: python -m provbias a9-linear
+    deps:
+    - path: data/processed/a8/l
+      hash: md5
+      md5: 24bf1573c52f859c240f674017ad63f2.dir
+      size: 14399837
+      nfiles: 2
+    - path: data/processed/a9/corpus.parquet
+      hash: md5
+      md5: 4a9b55224710447b2cb65b2d73f6a897
+      size: 38934007
+    - path: data/processed/a9/embeddings
+      hash: md5
+      md5: 352afbbd0cbe2ec135ed85c6c2aedd7b.dir
+      size: 28273370
+      nfiles: 2
+    - path: data/processed/a9/splits.parquet
+      hash: md5
+      md5: 805c12db4d71fc765276be1f5aad6819
+      size: 383011
+    - path: data/processed/corpus.parquet
+      hash: md5
+      md5: a0486d94bc5c3822badd5ad125b50d3d
+      size: 33712740
+    - path: data/processed/embeddings/bertimbau_base/L0.npy
+      hash: md5
+      md5: 0684cd38d7a5c63bd2b5fe032aca8241
+      size: 122655872
+    - path: data/processed/embeddings/bertimbau_base/L0_index.parquet
+      hash: md5
+      md5: 6b640493ba4bd878b33284dce4ef828c
+      size: 344982
+    - path: data/processed/splits.parquet
+      hash: md5
+      md5: 1621cda927de03ec62863815b79243de
+      size: 2332988
+    - path: projeto/preregistro_A9.yaml
+      hash: md5
+      md5: 9f2bc19774d192dcaf21b68c02e36cfb
+      size: 2231
+    - path: src/provbias/a4
+      hash: md5
+      md5: 657c8305222992f53e7b3bbc2828c94f.dir
+      size: 45138
+      nfiles: 5
+    - path: src/provbias/a6
+      hash: md5
+      md5: bfe2de4657da59933075cd1cdcc04cdb.dir
+      size: 44552
+      nfiles: 5
+    - path: src/provbias/a7
+      hash: md5
+      md5: d82ab8b2d2af620443eda6844a57f1a4.dir
+      size: 33917
+      nfiles: 5
+    - path: src/provbias/a8
+      hash: md5
+      md5: 82810a326597755f6996db0f79de0009.dir
+      size: 59430
+      nfiles: 7
+    - path: src/provbias/a9
+      hash: md5
+      md5: 121562a79dfe0a005b36e9208042f200.dir
+      size: 47188
+      nfiles: 7
+    - path: src/provbias/encoders
+      hash: md5
+      md5: 058db75a6174ee93aa8b194024aabce0.dir
+      size: 56783
+      nfiles: 9
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/models
+      hash: md5
+      md5: e1020c0d144058c8ec6d32e7e9e256dc.dir
+      size: 10134
+      nfiles: 3
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a6:
+          predictions: data/processed/a5/predictions.parquet
+          a5_replicates: data/processed/a5/decomposition_replicates.parquet
+          a5_seed_table: results/a5/seed_variability_lodo.csv
+          min_per_class: 50
+          erm_seeds:
+          - erm
+          - erm_r1
+          - erm_r2
+          methods:
+          - rw
+          - poe
+          descriptive_methods:
+          - adv
+          - dro
+          family_size: 4
+          alpha: 0.05
+          rule: K2
+          rule_sensitivity: K1
+          n_boot: 2000
+          control:
+            primary: bert
+            sensitivity:
+            - tfidf
+            embeddings: data/processed/embeddings/bertimbau_base/L0.npy
+            embeddings_index: 
+              data/processed/embeddings/bertimbau_base/L0_index.parquet
+            alphas:
+              log10_min: -3
+              log10_max: 3
+              n: 13
+          n_jobs: 4
+          chunk: 125
+          hypotheses:
+            h8a:
+              sesoi: 0.03
+            h8b:
+              sesoi: 0.03
+        a9:
+          groups:
+            same_origin:
+            - whavax
+            - faketweet_br
+            different_origin:
+            - faketrue_br
+            - brace_br
+          k_grid:
+          - 10
+          - 20
+          - 50
+          k_main: 20
+          n_point_draws: 1000
+          n_boot: 2000
+          draws_per_boot: 10
+          alpha: 0.05
+          family_size: 4
+          n_jobs: 4
+          chunk: 125
+          hypotheses:
+            h12a:
+              sesoi: 0.02
+            h12b:
+              sesoi: 0.02
+            h12c:
+              sesoi: 0.02
+          linear:
+            smoothing: 1.0
+            detectors:
+              tfidf:
+                features: word12
+                c_grid:
+                - 0.25
+                - 1.0
+                - 4.0
+              bert:
+                c_grid:
+                - 0.01
+                - 0.1
+                - 1.0
+            check_fold: llm4br300
+            check_predictions: data/processed/a8/l/predictions.parquet
+          gpu_src: data/external/a9_gpu
+          matrix:
+            encoders:
+            - bertimbau_base
+            - xlmr_base
+            - crawlpt_base
+            replicates:
+            - 1
+            - 2
+            - 3
+        seed: 20261130
+    outs:
+    - path: data/processed/a9/l
+      hash: md5
+      md5: d266d0e21cdb55d97f9ba33ff344b10d.dir
+      size: 11469347
+      nfiles: 3
+    - path: results/a9/l
+      hash: md5
+      md5: 71e220c8c685718ae1b1237ec2eb7c97.dir
+      size: 148048
+      nfiles: 34
+  a9_analysis:
+    cmd: python -m provbias a9-analysis --src data/external/a9_gpu
+    deps:
+    - path: data/external/a9_gpu
+      hash: md5
+      md5: fa08d4c5ad9ea4b542389e6ad39afae0.dir
+      size: 341035004
+      nfiles: 86
+    - path: data/processed/a9/corpus.parquet
+      hash: md5
+      md5: 4a9b55224710447b2cb65b2d73f6a897
+      size: 38934007
+    - path: data/processed/a9/embeddings
+      hash: md5
+      md5: 352afbbd0cbe2ec135ed85c6c2aedd7b.dir
+      size: 28273370
+      nfiles: 2
+    - path: data/processed/a9/splits.parquet
+      hash: md5
+      md5: 805c12db4d71fc765276be1f5aad6819
+      size: 383011
+    - path: data/processed/embeddings/bertimbau_base/L0.npy
+      hash: md5
+      md5: 0684cd38d7a5c63bd2b5fe032aca8241
+      size: 122655872
+    - path: data/processed/embeddings/bertimbau_base/L0_index.parquet
+      hash: md5
+      md5: 6b640493ba4bd878b33284dce4ef828c
+      size: 344982
+    - path: projeto/preregistro_A9.yaml
+      hash: md5
+      md5: 9f2bc19774d192dcaf21b68c02e36cfb
+      size: 2231
+    - path: src/provbias/a4
+      hash: md5
+      md5: 657c8305222992f53e7b3bbc2828c94f.dir
+      size: 45138
+      nfiles: 5
+    - path: src/provbias/a6
+      hash: md5
+      md5: bfe2de4657da59933075cd1cdcc04cdb.dir
+      size: 44552
+      nfiles: 5
+    - path: src/provbias/a7
+      hash: md5
+      md5: d82ab8b2d2af620443eda6844a57f1a4.dir
+      size: 33917
+      nfiles: 5
+    - path: src/provbias/a8
+      hash: md5
+      md5: 82810a326597755f6996db0f79de0009.dir
+      size: 59430
+      nfiles: 7
+    - path: src/provbias/a9
+      hash: md5
+      md5: 121562a79dfe0a005b36e9208042f200.dir
+      size: 47188
+      nfiles: 7
+    - path: src/provbias/eval
+      hash: md5
+      md5: 009c0f32853b771247cfbbd6ef798195.dir
+      size: 18173
+      nfiles: 6
+    - path: src/provbias/utils
+      hash: md5
+      md5: f909a772a4a0a2928f90d83d24502c30.dir
+      size: 10345
+      nfiles: 6
+    params:
+      params.yaml:
+        a6:
+          predictions: data/processed/a5/predictions.parquet
+          a5_replicates: data/processed/a5/decomposition_replicates.parquet
+          a5_seed_table: results/a5/seed_variability_lodo.csv
+          min_per_class: 50
+          erm_seeds:
+          - erm
+          - erm_r1
+          - erm_r2
+          methods:
+          - rw
+          - poe
+          descriptive_methods:
+          - adv
+          - dro
+          family_size: 4
+          alpha: 0.05
+          rule: K2
+          rule_sensitivity: K1
+          n_boot: 2000
+          control:
+            primary: bert
+            sensitivity:
+            - tfidf
+            embeddings: data/processed/embeddings/bertimbau_base/L0.npy
+            embeddings_index: 
+              data/processed/embeddings/bertimbau_base/L0_index.parquet
+            alphas:
+              log10_min: -3
+              log10_max: 3
+              n: 13
+          n_jobs: 4
+          chunk: 125
+          hypotheses:
+            h8a:
+              sesoi: 0.03
+            h8b:
+              sesoi: 0.03
+        a8.encoders:
+          bertimbau_base:
+            hf_id: neuralmind/bert-base-portuguese-cased
+            revision: 94d69c95f98f7d5b2a8700c420230ae10def0baa
+            use_safetensors: false
+            weights_sha256: 
+              cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955
+          xlmr_base:
+            hf_id: FacebookAI/xlm-roberta-base
+            revision: e73636d4f797dec63c3081bb6ed5c7b0bb3f2089
+            use_safetensors: true
+            weights_sha256: 
+              6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb
+          crawlpt_base:
+            hf_id: eduagarcia/RoBERTaCrawlPT-base
+            revision: e15643ed1997d137ec35dba7f40b0b67f358ab2d
+            use_safetensors: true
+            weights_sha256: 
+              f1c94871146df8d9050419a32dbcac3271b362ab1ae78ba8155b45047da17c44
+          albertina_100m:
+            hf_id: PORTULAN/albertina-100m-portuguese-ptbr-encoder
+            revision: d2a39d3d82408cc2a2618beb57a4fe908ee44b27
+            use_safetensors: true
+            weights_sha256: 
+              9d0d08f1027ebbceeade46bf5e6e9ed8f0635e569a1c7e49f2fa3893d43a6b2f
+          bertimbau_large:
+            hf_id: neuralmind/bert-large-portuguese-cased
+            revision: aa302f6ea73b759f7df9cad58bd272127b67ec28
+            use_safetensors: false
+            weights_sha256: 
+              48f211712fdad2263e35c368b0ec79ad635c2df0acb275152e0f7cbd165bb7ca
+            gradient_checkpointing: true
+        a9:
+          groups:
+            same_origin:
+            - whavax
+            - faketweet_br
+            different_origin:
+            - faketrue_br
+            - brace_br
+          k_grid:
+          - 10
+          - 20
+          - 50
+          k_main: 20
+          n_point_draws: 1000
+          n_boot: 2000
+          draws_per_boot: 10
+          alpha: 0.05
+          family_size: 4
+          n_jobs: 4
+          chunk: 125
+          hypotheses:
+            h12a:
+              sesoi: 0.02
+            h12b:
+              sesoi: 0.02
+            h12c:
+              sesoi: 0.02
+          linear:
+            smoothing: 1.0
+            detectors:
+              tfidf:
+                features: word12
+                c_grid:
+                - 0.25
+                - 1.0
+                - 4.0
+              bert:
+                c_grid:
+                - 0.01
+                - 0.1
+                - 1.0
+            check_fold: llm4br300
+            check_predictions: data/processed/a8/l/predictions.parquet
+          gpu_src: data/external/a9_gpu
+          matrix:
+            encoders:
+            - bertimbau_base
+            - xlmr_base
+            - crawlpt_base
+            replicates:
+            - 1
+            - 2
+            - 3
+        seed: 20261130
+    outs:
+    - path: data/processed/a9/g
+      hash: md5
+      md5: afa62ca7647ff9e96cfb0af48c7a3e43.dir
+      size: 43035303
+      nfiles: 2
+    - path: results/a9/g
+      hash: md5
+      md5: 42706a8495d2bccafb8bca8e54a5d936.dir
+      size: 166789
+      nfiles: 32

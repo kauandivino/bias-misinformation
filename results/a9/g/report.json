@@ -1,0 +1,42 @@
+{
+  "checks": {
+    "N1_placebo_ok": true,
+    "V3_embedding_max_abs_diff": 2.682209014892578e-06,
+    "V4_degenerados": [],
+    "horas_gpu": 4.98
+  },
+  "conclusion": {
+    "depende": {
+      "H12a·G": [
+        "S1: sem FakeTrue.Br"
+      ],
+      "H12c·G": [
+        "S1: sem FakeTweet.Br",
+        "S2: sem RoBERTaCrawlPT"
+      ]
+    },
+    "mitigacao": "inconclusiva",
+    "soma": "refutada"
+  },
+  "decisions": {
+    "H12a·G": "refutada",
+    "H12b·G": "suportada",
+    "H12c·G": "inconclusiva"
+  },
+  "directions": {
+    "H12a·G": "negativo",
+    "H12b·G": "positivo",
+    "H12c·G": "compatível com igualdade"
+  },
+  "members": [
+    "bertimbau_base",
+    "xlmr_base",
+    "crawlpt_base"
+  ],
+  "sources": [
+    "whavax",
+    "faketweet_br",
+    "faketrue_br",
+    "brace_br"
+  ]
+}

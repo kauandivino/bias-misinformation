@@ -1,0 +1,4 @@
+hipotese,estatistica,estimativa,ic_low,ic_high,dp_semente,nivel,sesoi,decisao,direcao
+H12a·L,soma(PoE) − só os rótulos (macro-F1),-0.020235557837711166,-0.035529840711510816,-0.005255795199722503,0.0,0.9875,0.02,refutada,negativo
+H12b·L,soma(PoE) − detector PoE com o limiar ajustado (macro-F1),0.11122556065988157,0.09760312171196266,0.12499221279393949,0.0,0.9875,0.02,suportada,positivo
+H12c·L,"detector PoE − detector ERM, sem rótulos (AUROC)",0.041705099722784654,0.033085995228165035,0.05043267274314653,0.0,0.9875,0.02,suportada,positivo

@@ -1,0 +1,196 @@
+{
+  "duration_s": 4357.34,
+  "environment": {
+    "implementation": "CPython",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.5",
+      "pandas": "3.1.1",
+      "provbias": "0.1.0",
+      "pyarrow": "26.0.1",
+      "pyyaml": "6.0.4",
+      "scikit-learn": "1.9.1",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.22621-SP0",
+    "python": "3.12.10"
+  },
+  "finished_utc": "2026-12-30T23:16:49+00:00",
+  "git": {
+    "branch": "pipeline-e0-e2",
+    "commit": "774cb0d84e63fb155f98e57946b58e07fc405732",
+    "dirty": false
+  },
+  "git_dirty_at_end": false,
+  "inputs": {
+    "data/processed/a8/l/predictions.parquet": "48762d9237daa417c25cc2ad655b2bdbe19a9a6d8091a1138a8875efc50d507e",
+    "data/processed/a9/corpus.parquet": "e1b0f8dfce2cacc0d3e02990118cf42b4eff8cb7a6be8519f453b2fd5db04d96",
+    "data/processed/a9/splits.parquet": "53321988e3b760c52f5d145536e789e9e450482ea3471b833a23760d005c06e3",
+    "data/processed/corpus.parquet": "31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06",
+    "data/processed/embeddings/bertimbau_base/L0.npy": "66cd45befc9e8c9249006d90ccef4b52970e68c7d5172732242519726cb0d5c0",
+    "data/processed/embeddings/bertimbau_base/L0_index.parquet": "3db9d17e0b82e74e15c62fc6de3af4036447cf950ab86cfd5ae63b1689863b45",
+    "data/processed/splits.parquet": "2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210",
+    "projeto/preregistro_A9.yaml": "9e2591b44e498e3d0fc4aa395ebd5a83e91017d71a9fc9d4506f7828dccdf6f6"
+  },
+  "notes": {
+    "n": 9163,
+    "seconds": 4235
+  },
+  "outputs": {
+    "data/processed/a9/embeddings/L0.npy": "461e8d6032e86f0cf8dd624978a1448e996a257e32e08730d858c0b9cfa83b4e",
+    "data/processed/a9/embeddings/L0_index.parquet": "ac4b857d9b712fc2ac5474d34563f3668018c3950ae16933f360463553ad5eb7"
+  },
+  "params": {
+    "a3_finetune": {
+      "batch_size": 16,
+      "dropout": 0.1,
+      "epochs": 3,
+      "eval_token_budget": 16384,
+      "fp16": true,
+      "lr": 2e-05,
+      "max_grad_norm": 1.0,
+      "max_length": 512,
+      "max_restarts": 2,
+      "megabatch": 50,
+      "warmup_ratio": 0.1,
+      "weight_decay": 0.01
+    },
+    "a5_methods": {
+      "adv": {
+        "dropout": 0.1,
+        "gamma": 10.0,
+        "hidden": 256,
+        "lambda_max": 1.0,
+        "lr_mult": 10.0
+      },
+      "dro": {
+        "eta": 0.01
+      },
+      "poe": {
+        "smoothing": 1.0
+      },
+      "rw": {}
+    },
+    "a6_control": {
+      "alphas": {
+        "log10_max": 3,
+        "log10_min": -3,
+        "n": 13
+      },
+      "embeddings": "data/processed/embeddings/bertimbau_base/L0.npy",
+      "embeddings_index": "data/processed/embeddings/bertimbau_base/L0_index.parquet",
+      "primary": "bert",
+      "sensitivity": [
+        "tfidf"
+      ]
+    },
+    "a8_encoders": {
+      "albertina_100m": {
+        "hf_id": "PORTULAN/albertina-100m-portuguese-ptbr-encoder",
+        "revision": "d2a39d3d82408cc2a2618beb57a4fe908ee44b27",
+        "use_safetensors": true,
+        "weights_sha256": "9d0d08f1027ebbceeade46bf5e6e9ed8f0635e569a1c7e49f2fa3893d43a6b2f"
+      },
+      "bertimbau_base": {
+        "hf_id": "neuralmind/bert-base-portuguese-cased",
+        "revision": "94d69c95f98f7d5b2a8700c420230ae10def0baa",
+        "use_safetensors": false,
+        "weights_sha256": "cb1693767adef60abf23d9fde3996f0c1e6310afad103a2db94ad44854568955"
+      },
+      "bertimbau_large": {
+        "gradient_checkpointing": true,
+        "hf_id": "neuralmind/bert-large-portuguese-cased",
+        "revision": "aa302f6ea73b759f7df9cad58bd272127b67ec28",
+        "use_safetensors": false,
+        "weights_sha256": "48f211712fdad2263e35c368b0ec79ad635c2df0acb275152e0f7cbd165bb7ca"
+      },
+      "crawlpt_base": {
+        "hf_id": "eduagarcia/RoBERTaCrawlPT-base",
+        "revision": "e15643ed1997d137ec35dba7f40b0b67f358ab2d",
+        "use_safetensors": true,
+        "weights_sha256": "f1c94871146df8d9050419a32dbcac3271b362ab1ae78ba8155b45047da17c44"
+      },
+      "xlmr_base": {
+        "hf_id": "FacebookAI/xlm-roberta-base",
+        "revision": "e73636d4f797dec63c3081bb6ed5c7b0bb3f2089",
+        "use_safetensors": true,
+        "weights_sha256": "6fd4797bc397c3b8b55d6bb5740366b57e6a3ce91c04c77f22aafc0c128e6feb"
+      }
+    },
+    "a9": {
+      "alpha": 0.05,
+      "chunk": 125,
+      "draws_per_boot": 10,
+      "family_size": 4,
+      "gpu_src": "data/external/a9_gpu",
+      "groups": {
+        "different_origin": [
+          "faketrue_br",
+          "brace_br"
+        ],
+        "same_origin": [
+          "whavax",
+          "faketweet_br"
+        ]
+      },
+      "hypotheses": {
+        "h12a": {
+          "sesoi": 0.02
+        },
+        "h12b": {
+          "sesoi": 0.02
+        },
+        "h12c": {
+          "sesoi": 0.02
+        }
+      },
+      "k_grid": [
+        10,
+        20,
+        50
+      ],
+      "k_main": 20,
+      "linear": {
+        "check_fold": "llm4br300",
+        "check_predictions": "data/processed/a8/l/predictions.parquet",
+        "detectors": {
+          "bert": {
+            "c_grid": [
+              0.01,
+              0.1,
+              1.0
+            ]
+          },
+          "tfidf": {
+            "c_grid": [
+              0.25,
+              1.0,
+              4.0
+            ],
+            "features": "word12"
+          }
+        },
+        "smoothing": 1.0
+      },
+      "matrix": {
+        "encoders": [
+          "bertimbau_base",
+          "xlmr_base",
+          "crawlpt_base"
+        ],
+        "replicates": [
+          1,
+          2,
+          3
+        ]
+      },
+      "n_boot": 2000,
+      "n_jobs": 4,
+      "n_point_draws": 1000
+    },
+    "seed": 20261130
+  },
+  "stage": "a9-embed:confirmatory",
+  "started_utc": "2026-12-30T22:04:12+00:00",
+  "status": "ok"
+}

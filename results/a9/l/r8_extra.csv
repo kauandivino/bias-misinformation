@@ -1,0 +1,10 @@
+grupo,contraste,estimativa,ic_low,ic_high,dp_semente,leitura
+média,soma(PoE) − soma(ERM) (macro-F1),0.013828537166115554,0.009679253374190467,0.018284757683186503,0.0,positivo
+média,soma(PoE) − só os rótulos (AUROC),-0.018261823393388096,-0.041685997893969776,0.021195596024159113,0.0,compatível com igualdade
+média,soma(PoE) − detector PoE (AUROC),0.1380367414917506,0.10599149740406787,0.1616664642492064,0.0,positivo
+mesma origem para os dois rótulos,soma(PoE) − soma(ERM) (macro-F1),0.010608878394270022,0.0027828011384659116,0.018586051937894005,0.0,positivo
+mesma origem para os dois rótulos,soma(PoE) − só os rótulos (AUROC),0.00797904604060301,-0.037191443628508236,0.08692678690059995,0.0,compatível com igualdade
+mesma origem para os dois rótulos,soma(PoE) − detector PoE (AUROC),0.06428455506331499,-0.00018922833403980507,0.10977470339698661,0.0,compatível com igualdade
+origem diferente por rótulo,soma(PoE) − soma(ERM) (macro-F1),0.017048195937961086,0.013621505758202744,0.020944455218288756,0.0,positivo
+origem diferente por rótulo,soma(PoE) − só os rótulos (AUROC),-0.0445026928273792,-0.05604853026085919,-0.030680987612392192,0.0,negativo
+origem diferente por rótulo,soma(PoE) − detector PoE (AUROC),0.21178892792018625,0.19320194843676677,0.22549704619299074,0.0,positivo

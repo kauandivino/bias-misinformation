@@ -1,0 +1,7 @@
+grupo,k,contraste,estimativa,ic_low,ic_high,dp_semente,leitura
+TF-IDF,20,soma(PoE) − só os rótulos (macro-F1),-0.002863514955961516,-0.01495987117661869,0.009284011805112095,0.0,compatível com igualdade
+TF-IDF,20,soma(PoE) − detector PoE com o limiar ajustado (macro-F1),0.09681526828005069,0.08416281677264449,0.11077548200431116,0.0,positivo
+TF-IDF,20,"detector PoE − detector ERM, sem rótulos (AUROC)",0.0317661433900171,0.02283589510123736,0.04031265284848934,0.0,positivo
+BERTimbau congelado,20,soma(PoE) − só os rótulos (macro-F1),-0.037607600719460815,-0.051905723614571096,-0.023388962356506223,0.0,negativo
+BERTimbau congelado,20,soma(PoE) − detector PoE com o limiar ajustado (macro-F1),0.12563585303971245,0.11332376937562509,0.13828661039847223,0.0,positivo
+BERTimbau congelado,20,"detector PoE − detector ERM, sem rótulos (AUROC)",0.05164405605555221,0.04488972258830662,0.05879275488248084,0.0,positivo

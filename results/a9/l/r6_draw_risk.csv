@@ -1,0 +1,25 @@
+membro,fonte,k,frac_abaixo_so_rotulos,frac_abaixo_detector,frac_abaixo_dos_dois,p05_vs_melhor
+TF-IDF,brace_br,10,0.555,0.001,0.0,-0.028707170598683236
+TF-IDF,brace_br,20,0.886,0.0,0.0,-0.03924785583179539
+TF-IDF,brace_br,50,0.999,0.0,0.0,-0.047779510451292015
+TF-IDF,faketrue_br,10,0.926,0.0,0.0,-0.058212657933611314
+TF-IDF,faketrue_br,20,0.99,0.0,0.0,-0.06373642403181273
+TF-IDF,faketrue_br,50,1.0,0.0,0.0,-0.06943435835229333
+TF-IDF,faketweet_br,10,0.271,0.183,0.005,-0.06323013366615654
+TF-IDF,faketweet_br,20,0.424,0.045,0.003,-0.05117067452046881
+TF-IDF,faketweet_br,50,0.752,0.0,0.0,-0.0671401520985318
+TF-IDF,whavax,10,0.017,0.38,0.001,-0.06669508786888345
+TF-IDF,whavax,20,0.066,0.202,0.003,-0.03327285339201579
+TF-IDF,whavax,50,0.199,0.024,0.0,-0.016999265650768508
+BERTimbau congelado,brace_br,10,0.738,0.001,0.0,-0.04386875373871724
+BERTimbau congelado,brace_br,20,0.961,0.0,0.0,-0.05494411813344762
+BERTimbau congelado,brace_br,50,1.0,0.0,0.0,-0.06339624504910207
+BERTimbau congelado,faketrue_br,10,0.999,0.0,0.0,-0.15868461702825207
+BERTimbau congelado,faketrue_br,20,1.0,0.0,0.0,-0.16159936345946285
+BERTimbau congelado,faketrue_br,50,1.0,0.0,0.0,-0.16615207071055899
+BERTimbau congelado,faketweet_br,10,0.731,0.108,0.034,-0.09779690666401392
+BERTimbau congelado,faketweet_br,20,0.863,0.016,0.008,-0.10740797662822817
+BERTimbau congelado,faketweet_br,50,0.99,0.0,0.0,-0.1312020875992778
+BERTimbau congelado,whavax,10,0.006,0.445,0.002,-0.06111644031863928
+BERTimbau congelado,whavax,20,0.026,0.283,0.0,-0.04002349182771426
+BERTimbau congelado,whavax,50,0.142,0.062,0.002,-0.01375382737897473

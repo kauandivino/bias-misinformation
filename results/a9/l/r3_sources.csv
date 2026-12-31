@@ -1,0 +1,13 @@
+grupo,k,contraste,estimativa,ic_low,ic_high,dp_semente,leitura
+WhaVax,20,soma(PoE) − só os rótulos (macro-F1),0.041202456293809975,0.01771889689529747,0.06962107710284086,0.0,positivo
+WhaVax,20,soma(PoE) − detector PoE com o limiar ajustado (macro-F1),0.017271718951148318,-0.006088863343984406,0.03909815372061913,0.0,compatível com igualdade
+WhaVax,20,"detector PoE − detector ERM, sem rótulos (AUROC)",0.02763328261256348,0.014294078173847107,0.04116122795804979,0.0,positivo
+FakeTweet.Br,20,soma(PoE) − só os rótulos (macro-F1),-0.020905661689936295,-0.05404426812625253,0.014431277941115908,0.0,compatível com igualdade
+FakeTweet.Br,20,soma(PoE) − detector PoE com o limiar ajustado (macro-F1),0.0669984279832459,0.03561532443395974,0.09674369096563142,0.0,positivo
+FakeTweet.Br,20,"detector PoE − detector ERM, sem rótulos (AUROC)",0.007508144728450905,-0.014149434617107005,0.029412006419924978,0.0,compatível com igualdade
+FakeTrue.Br,20,soma(PoE) − só os rótulos (macro-F1),-0.07845575696992985,-0.09593096639154035,-0.06205168912977984,0.0,negativo
+FakeTrue.Br,20,soma(PoE) − detector PoE com o limiar ajustado (macro-F1),0.2178890458621361,0.19977415104291044,0.2352345868613974,0.0,positivo
+FakeTrue.Br,20,"detector PoE − detector ERM, sem rótulos (AUROC)",-0.00811680501926873,-0.013801357605512831,-0.002192385015853247,0.0,negativo
+BRACE.br,20,soma(PoE) − só os rótulos (macro-F1),-0.022783268984788496,-0.033492077751674,-0.01302365930945829,0.0,negativo
+BRACE.br,20,soma(PoE) − detector PoE com o limiar ajustado (macro-F1),0.14274304984299596,0.12780715176630075,0.15768020241052425,0.0,positivo
+BRACE.br,20,"detector PoE − detector ERM, sem rótulos (AUROC)",0.13979577656939296,0.13371894584894572,0.14593744571324707,0.0,positivo
