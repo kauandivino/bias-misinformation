@@ -1,0 +1,68 @@
+# Estado máquina-legível da parte G do adendo A10 (lido por provbias.e3g.common.require_frozen_e3g).
+# CONGELADO: mudanças em projeto/preregistro_A10G.md, params.yaml (e3, e3g, a3.finetune, a8.encoders, seed), no código
+# (src/provbias/e3g e o que ele importa) ou nos dados e artefatos abaixo são DESVIOS (§7).
+status: frozen
+addendum: A10G
+study: E3
+frozen_utc: "2026-12-31T20:00:25+00:00"
+frozen_commit: aca8a06059a2021a7182d1bd46a9859001a8914a   # texto, parâmetros, código e testes congelados
+frozen_by: "assistente de pesquisa (Claude), por delegação explícita do discente em 2026-12-31"
+advisor_review: "revisão formal do texto: pendente"
+prior_knowledge: "parte L inteira; BERTimbau ajustado só no texto original (A3, A5); nenhum desempenho dele sem um artefato (§0)"
+base_preregistration: {file: projeto/preregistro.yaml, frozen_commit: 78794f1550e8a09f5e48a7e0f46a8734035ee795}
+base_addenda:
+  A10: 06245830ca1563b4166b4a1a97676a571b9fe574
+studies: [e3g-gpu, e3g-analysis]
+content_sha256:
+  corpus.parquet: bf81bdbd4d1ffd2110978f6d933be6fd194cdfa796f6ebd5f5383926b03544a4
+  splits.parquet: 5923193c6cc94dec83f10414f47956676de46a5af2ad766eea3d88ee04877920
+  a9/corpus.parquet: e5de7f4baf3d1d88b4a52a4adfb97cb8e3c70e663cacf1deec7b542c80711a36
+  a9/splits.parquet: eb79b9662c331ad4ea7fa74394e1cbee6fd184170e3ceb355b4d0b3ff80a1121
+texts_sha256:
+  orig: d784be7569d4a3e2810315f968d5a70c55d218a1499b56b691c83d08470efde9
+  comp: 95cc5799ed562ba7412a4e89b986485afe6132585900fda66218433094943f34
+  meta: c82943e8d0cb7864f96876cb0b00b8d0be0abb9b8c7a89bde81fa69b151f1b9b
+  marc: a0552c49d67b1d7cb78bd0e9ffdab8686f4e4476a71ccc075197d659b9690ef6
+  ent: 35765e878c3fec06e69e3c3ca6a70a0b6777a90209abd5acd9f93f1ac4b25eb6
+  comp+meta+marc+ent: 969b9348b97c55a86f25a0fb9fc513fe2c9fbc4d8b70585edf9ae7c4787afdc8
+  p_comp_0: 41f3a063a46542aad961f605d5b0c2c3279cdab07e267ff0549a17116393ce2e
+  p_meta_0: 5e2c86c503817e905d0e41f3ffdfd0e91e6241bdb2e9e6d072833f3cf12e6b21
+  p_meta_1: 2d278a3f54db250d01394956790ec3636a11f970ab724b3066257982d66976bd
+  p_meta_2: a0d397f75ad1545d670bb1f01ad8d5cc528ecd1b22fbfb15eefdd58fca16f0f1
+  p_marc_0: 007cedca28aac734c9acdf61e45f6443e1e7c0e1a389d1e28cd7b311c686319a
+  p_marc_1: 182fe717b680f2951cec86a5447a5246d2088ac0194016b5bae5a67080d8e2a0
+  p_marc_2: 1ee5397d05f8dce5f267829d1164c0730274a92d601a12ffba5b32a29fe000ba
+  p_ent_0: d27055970077983f46c917fe675e4bbc1fe65d7da3ce66500fc3b2c6bc64f5eb
+  p_ent_1: ddef55cdf459402996fcebc735724035df015f6f68d5c3c3bc9deef998c66ee0
+  p_ent_2: e5d812919ac623d59302ebf609f14452cc255cd33cc026361a8105ea1f9d4559
+artifacts_sha256:
+  data/processed/corpus.parquet: 31d69e03dbcc533f02bf4ec0a8f805b089d89de659279a36705cf04693d4fe06
+  data/processed/splits.parquet: 2991f098897295271b6f4500b1ff5294bb25e8822519bbbc4ee14dab4d9ee210
+  data/processed/a9/corpus.parquet: e1b0f8dfce2cacc0d3e02990118cf42b4eff8cb7a6be8519f453b2fd5db04d96
+  data/processed/a9/splits.parquet: 53321988e3b760c52f5d145536e789e9e450482ea3471b833a23760d005c06e3
+  data/processed/e3/coverage.parquet: 4b2b99f1a2ba045bc29280c7407d0e00cecb7de30f08da3ddea7a7cbc4664c68
+  data/external/a3_kaggle/jobs/RG_0_F1_r0/preds.parquet: 2e5f191c9c38bc419d14849e563179e5ba1f429e3f70b1d5cbf8eb9fea1904f5
+  data/external/a3_kaggle/jobs/RG_1_F1_r0/preds.parquet: f64b7b9589b47cab859298e474d1f4e70cb0708f78cbca592e29f1c1d57b30f7
+  data/external/a3_kaggle/jobs/RG_2_F1_r0/preds.parquet: f455fa3f12a5c73fc2d53081f5702abdd5f3173ca6852f0a127089d18c4da6d3
+  data/external/a3_kaggle/jobs/RG_3_F1_r0/preds.parquet: 061abb217a55d817c651d3001eb4909c29b80de00feaea67557f53777e9e7d85
+  data/external/a3_kaggle/jobs/RG_4_F1_r0/preds.parquet: e29a1e5e89cbd3bdf2d5875bcde799f8106e848a5db1ad0613252956c62f2513
+  data/external/a3_kaggle/jobs/RG_0_F1_r1/preds.parquet: 69b0ae55fbec8a89b60769870880374a8686f5bdb09bb6126782ea32b6b8f0ab
+  data/external/a3_kaggle/jobs/RG_0_F1_r2/preds.parquet: d502764c3262659dce7b500166602ad41640d65dd4f74e8c33da0b80c5fc2783
+  data/external/a3_kaggle/jobs/LODO_covid19br_F1_r0/preds.parquet: 214f714b5d74e40c71147048d6acf673f7a9c12b6979d9f60df425dcc03dc615
+  data/external/a5_kaggle/jobs/erm_LODO_covid19br_r1/preds.parquet: 4d95fdc36ecccdb6ad8013170bb1db3397a92827c2579dd842c98253964bca76
+  data/external/a5_kaggle/jobs/erm_LODO_covid19br_r2/preds.parquet: 740661c502ddecdf87d6a2bff7601c2e81160d6f0dba64736054b1a65f1c8cf2
+  data/external/a3_kaggle/jobs/LODO_fakebr_F1_r0/preds.parquet: 9e2913bb2473197a2e6d41d09c3e7e6829c4a1cd2f341c2412c4168c974e067e
+  data/external/a5_kaggle/jobs/erm_LODO_fakebr_r1/preds.parquet: 0ff3f73770f4e10ddbd2842c0e6c8ae758b74812e916874707651a32807ec06d
+  data/external/a5_kaggle/jobs/erm_LODO_fakebr_r2/preds.parquet: 9836f6224374445975e3de1b835259fb224e15a8abe808bce8082f5f78392db7
+  data/external/a3_kaggle/jobs/LODO_fakewhatsapp_br_F1_r0/preds.parquet: 83de8b4e80dc6a4969ec01f0380c303ddd2fddee2e606dc1f1923136f2629b62
+  data/external/a5_kaggle/jobs/erm_LODO_fakewhatsapp_br_r1/preds.parquet: 50f6db4bd9fa5608bc1c211e771f2f9c6e789a580708f890baa5508084c9a9b5
+  data/external/a5_kaggle/jobs/erm_LODO_fakewhatsapp_br_r2/preds.parquet: 53feaaee76ec31b13c12d17cfb589d67ed7db9ccf064d3c7cad32e75ae3e9dce
+  data/external/a3_kaggle/jobs/LODO_llm4br300_F1_r0/preds.parquet: 6d6620554bebdafd599e33d69214d36b79a4dc8f2cdd93a717e35bf6e06fd850
+  data/external/a5_kaggle/jobs/erm_LODO_llm4br300_r1/preds.parquet: 6b2d4a638e4eefe5b8a10596d1fb05a47b7de8b6d118bea316775242351d09d5
+  data/external/a5_kaggle/jobs/erm_LODO_llm4br300_r2/preds.parquet: efe9161234417f440be24c05751cb40c49a6fda02b413c2ff901817b75b4edaa
+  data/external/a3_kaggle/jobs/LODO_selau_pfn_F1_r0/preds.parquet: 88bbb7e588a689c5b6c883cb23b224b5e11e8dc2fce0ba6b88125187a1b09e13
+  data/external/a5_kaggle/jobs/erm_LODO_selau_pfn_r1/preds.parquet: d9901b7acb3075501738c07227e5c90fa9d21abe3805e0664045fb1aecd16bb9
+  data/external/a5_kaggle/jobs/erm_LODO_selau_pfn_r2/preds.parquet: e35299bc970f1851041b1b12909fc957ca9e79646a10b5feb7d563b50d07a1e7
+  data/external/a9_gpu/jobs/crawlpt_base_erm_new_r1/preds.parquet: 82b5ec70aa41cb96a9ad149bfe34e911778395ec3970081adfa24f2080c1ca70
+  data/external/a9_gpu/jobs/crawlpt_base_erm_new_r2/preds.parquet: 93db16868b2adc01d047c1ab8b9a51579c24f3cc9cc43a0838a99daa9c4f19f3
+  data/external/a9_gpu/jobs/crawlpt_base_erm_new_r3/preds.parquet: 56b105d0230c823e537d81e092acc725f1540aa91d694db7350337dcdc7a87d3
