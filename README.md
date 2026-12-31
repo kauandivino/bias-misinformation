@@ -30,7 +30,7 @@ ser rastreado até o commit do código, os parâmetros e os hashes das fontes qu
 - [x] **Adendo A6: mitigação no treino + poucos rótulos no limiar** — pré-registro [projeto/preregistro_A6.md](projeto/preregistro_A6.md); só CPU; H8a (a mitigação acrescenta aos rótulos) inconclusiva, com direção positiva; H8b (o detector acrescenta aos rótulos) refutada: com 50 rótulos, treinar só neles rende mais ([achados](achados/2026-12-29_A6_mitigacao_mais_rotulos.md))
 - [x] **Adendo A7: detector mitigado e rótulos locais juntos** — pré-registro [projeto/preregistro_A7.md](projeto/preregistro_A7.md); só CPU; com 50 rótulos, o escore do detector não acrescenta a quem treina neles (H9a refutada) e a mitigação deixa de importar (H9c refutada); treinar sobre os dois supera só ajustar o limiar (H9b suportada) ([achados](achados/2026-12-29_A7_mitigado_e_rotulos_juntos.md))
 - [x] **Adendo A8: a soma de escores em detectores novos** — pré-registro [projeto/preregistro_A8.md](projeto/preregistro_A8.md); parte L (lineares, CPU) e parte G (sementes novas do BERTimbau, XLM-R e RoBERTaCrawlPT; GPU no Kaggle ou no Colab, ver [kaggle/README.md](kaggle/README.md)); com 20 rótulos, a soma supera só os rótulos e o detector nos três modelos ajustados (soma confirmada; o ganho sobre só os rótulos depende da fonte), e fica inconclusiva nos lineares; H10c e H11 refutadas ([achados L](achados/2026-12-29_A8L_soma_detectores_lineares.md), [achados G](achados/2026-12-30_A8G_soma_detectores_ajustados.md))
-- [ ] **Adendo A9: a soma de escores em fontes nunca usadas** — pré-registro [projeto/preregistro_A9.md](projeto/preregistro_A9.md); 4 fontes novas (WhaVax, FakeTweet.Br, FakeTrue.Br e BRACE.br; [ADR 0010](projeto/decisoes/0010-fontes-novas-a9.md)); parte L (CPU) e parte G (GPU, ver [kaggle/README.md](kaggle/README.md))
+- [x] **Adendo A9: a soma de escores em fontes nunca usadas** — pré-registro [projeto/preregistro_A9.md](projeto/preregistro_A9.md); 4 fontes novas (WhaVax, FakeTweet.Br, FakeTrue.Br e BRACE.br; [ADR 0010](projeto/decisoes/0010-fontes-novas-a9.md)); parte L (lineares, CPU) e parte G (ajuste fino, GPU, ver [kaggle/README.md](kaggle/README.md)); com 20 rótulos, a soma supera o detector (H12b suportada), mas perde para só os rótulos (H12a refutada) nas duas partes; ganho do PoE suportado nos lineares, dependente do BRACE.br, e inconclusivo nos ajustados ([achados L](achados/2026-12-30_A9L_soma_fontes_novas_lineares.md), [achados G](achados/2026-12-31_A9G_soma_fontes_novas_ajustados.md), [panorama geral](achados/2026-12-31_panorama_geral.md))
 - [ ] E3, E5, E6 (e E4 com o encoder ajustado)
 
 ## Como reproduzir
@@ -101,6 +101,7 @@ python -m provbias a9-embed                                    # BERTimbau conge
 python -m provbias a9-linear                                   # parte L: H12a–H12c em detectores lineares
 python kaggle/make_notebooks_a9.py                             # notebooks da parte G -> dist/a9_{colab,kaggle}.ipynb
 python -m provbias a9-analysis --src data/external/a9_gpu      # parte G: H12a–H12c, leituras R1–R8
+python -m provbias.exploratory.a9_length                       # exploratório: papel do tamanho do texto
 ```
 
 Com DVC, rode um estágio isolado com `dvc repro -s <estágio>`. **Não** use `dvc repro -f <estágio>`
